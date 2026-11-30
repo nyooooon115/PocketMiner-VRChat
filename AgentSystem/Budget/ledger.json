@@ -1,6 +1,6 @@
 {
   "cap_usd": 5.0,
-  "spent_usd": 0.1723264,
+  "spent_usd": 0.2273064,
   "entries": [
     {
       "ts": "2026-12-01",
@@ -50,7 +50,15 @@
       "out": 4539,
       "usd": 0.047442,
       "task": "Animator generator C# generation"
+    },
+    {
+      "ts": "2026-11-30T22:58:30.680153Z",
+      "tier": "mid",
+      "in": 1605,
+      "out": 5177,
+      "usd": 0.05498,
+      "task": "Purchase (speculative subtraction) generator generation"
     }
   ],
-  "api_calls": 6
+  "api_calls": 7
 }
