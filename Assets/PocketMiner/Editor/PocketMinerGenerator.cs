@@ -40,6 +40,21 @@ namespace PocketMiner.Editor
             new PDef("UI_Sell", 0, false, false),
         };
 
+        private struct BDef
+        {
+            public string name;
+            public bool def;
+            public bool saved;
+            public bool synced;
+            public BDef(string n, bool d, bool s, bool y) { name = n; def = d; saved = s; synced = y; }
+        }
+
+        private static readonly BDef[] BoolDefs = new BDef[]
+        {
+            new BDef("FactoryOpen", false, true, true),
+            new BDef("TabletShow", true, true, true),
+        };
+
         [MenuItem("PocketMiner/Generate Phase1")]
         public static void GeneratePhase1()
         {
@@ -59,7 +74,7 @@ namespace PocketMiner.Editor
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
-            Debug.Log("[PocketMiner] Phase1 generated: " + ParamsPath + " (" + Defs.Length + " params), "
+            Debug.Log("[PocketMiner] Phase1 generated: " + ParamsPath + " (" + (Defs.Length + BoolDefs.Length) + " params), "
                 + ControllerPath + " (" + controller.parameters.Length + " params, "
                 + controller.layers.Length + " layers: Tick, ALU, FX), " + ClipPath);
         }
@@ -84,6 +99,16 @@ namespace PocketMiner.Editor
                 p.name = d.name;
                 p.valueType = VRCExpressionParameters.ValueType.Int;
                 p.defaultValue = d.def;
+                p.saved = d.saved;
+                p.networkSynced = d.synced;
+                list.Add(p);
+            }
+            foreach (var d in BoolDefs)
+            {
+                var p = new VRCExpressionParameters.Parameter();
+                p.name = d.name;
+                p.valueType = VRCExpressionParameters.ValueType.Bool;
+                p.defaultValue = d.def ? 1f : 0f;
                 p.saved = d.saved;
                 p.networkSynced = d.synced;
                 list.Add(p);
@@ -123,6 +148,14 @@ namespace PocketMiner.Editor
                 ap.name = d.name;
                 ap.type = AnimatorControllerParameterType.Int;
                 ap.defaultInt = d.def;
+                controller.AddParameter(ap);
+            }
+            foreach (var d in BoolDefs)
+            {
+                var ap = new AnimatorControllerParameter();
+                ap.name = d.name;
+                ap.type = AnimatorControllerParameterType.Bool;
+                ap.defaultBool = d.def;
                 controller.AddParameter(ap);
             }
             string[] animInts = { "T0", "T1", "T2", "T3", "T_Add", "Op" };

@@ -5,11 +5,9 @@ errors=[]
 for a,b in [("{","}"),("(",")"),("[","]")]:
     if code.count(a)!=code.count(b): errors.append(f"unbalanced {a}{b}: {code.count(a)} vs {code.count(b)}")
 params = json.loads(pathlib.Path("GameDesign/phase1_parameters.json").read_text())
-KNOWN_TODO = {"FactoryOpen","TabletShow"}  # Bool params pending PDef Bool support (TASK_QUEUE P4-1)
 for p in params["expression_parameters"]:
     if f'"{p["name"]}"' not in code:
-        if p["name"] in KNOWN_TODO: print(f"known TODO (not error): {p['name']}")
-        else: errors.append(f"missing param {p['name']}")
+        errors.append(f"missing param {p['name']}")
 for name in params["animator_only_parameters"]:
     if f'"{name}"' not in code: errors.append(f"missing animator-only param {name}")
 for kw in ["MenuItem","PocketMiner/Generate Phase1","VRCExpressionParameters","AnimatorController","VRCAvatarParameterDriver","Carry","Greater","localOnly","TickReq","SaveAssets"]:

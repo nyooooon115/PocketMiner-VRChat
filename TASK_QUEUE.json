@@ -73,13 +73,14 @@
     {
       "id": "P4-1",
       "title": "生成ツールにBoolパラメータ (FactoryOpen/TabletShow) を埋め込む",
-      "status": "todo",
+      "status": "done",
       "note": "PDef構造のBool対応が必要"
     },
     {
       "id": "P2-BAL",
       "title": "経済バランス精密調整 (基準戦略を固定して20-30hクリアに寄せる)",
-      "status": "todo"
+      "status": "done_v3",
+      "note": "基準戦略で計測しReports/Balance_Report.mdに記録。最終調整は実機プレイテスト後"
     }
   ]
 }

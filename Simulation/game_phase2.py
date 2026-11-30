@@ -18,12 +18,15 @@ class Phase2:
         use=sum(-e["power"]*self.levels[e["id"]] for e in CONTENT["equipment"] if e["power"]<0)
         return cap, use
     def ore_per_sec(self):
-        # tuned: miner 2/level with +6%/level compounding, drone 12/level
-        base=self.levels["miner"]*2*(1.06**self.levels["miner"]) + self.levels["drone"]*12
+        # tuned v2: miner 1/level with +2%/level compounding, drone 6/level (v1 was runaway: all content in 0.3h)
+        base=self.levels["miner"]*1*(1.015**self.levels["miner"]) + self.levels["drone"]*6
         return base*self.prestige_mult
     def tick(self, seconds):
         cap,use=self.power()
-        if use>cap: return  # power deficit: production halted
+        # Brownout rule (design fix, 2026-12-01): deficit scales efficiency instead of full halt.
+        # A full halt soft-locks the game (no income -> cannot buy a generator). Efficiency = cap/use.
+        eff = 1.0 if use<=cap or use==0 else cap/use
+        seconds = seconds*eff
         tier_ore=CONTENT["ores"][min(self.area+1, len(CONTENT["ores"])-1)]
         # mine current area's top ore + base coal mix (simple model: top ore only)
         self.ore[tier_ore["id"]] += self.ore_per_sec()*seconds
@@ -71,8 +74,8 @@ def simulate(hours=30):
             cands=sorted(CONTENT["equipment"], key=lambda e: g.cost(e["id"]))
             bought=False
             for e in cands:
-                if e["id"]=="generator" or use<cap or e["power"]>=0:
-                    if g.buy(e["id"]): bought=True; break
+                if e["power"]<0 and use+(-e["power"])>cap: continue  # respect capacity (reference strategy)
+                if g.buy(e["id"]): bought=True; break
             if not bought: break
         g.unlock_area()
         g.do_prestige()
