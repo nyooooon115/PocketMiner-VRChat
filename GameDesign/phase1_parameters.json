@@ -1,0 +1,18 @@
+{
+  "_source": "L1 review (2026-12-01) minimal Phase1 set, 4 limbs base-100",
+  "expression_parameters": [
+    {"name":"C0","type":"Int","default":0,"saved":true,"synced":false},
+    {"name":"C1","type":"Int","default":0,"saved":true,"synced":false},
+    {"name":"C2","type":"Int","default":0,"saved":true,"synced":false},
+    {"name":"C3","type":"Int","default":0,"saved":true,"synced":false},
+    {"name":"P0","type":"Int","default":1,"saved":true,"synced":false},
+    {"name":"P1","type":"Int","default":0,"saved":true,"synced":false},
+    {"name":"LvA","type":"Int","default":0,"saved":true,"synced":false},
+    {"name":"LvB","type":"Int","default":0,"saved":true,"synced":false},
+    {"name":"Fx_Tier","type":"Int","default":0,"saved":true,"synced":true},
+    {"name":"Fx_Flags","type":"Int","default":0,"saved":true,"synced":true},
+    {"name":"UI_Buy","type":"Int","default":0,"saved":false,"synced":false}
+  ],
+  "animator_only_parameters": ["T0","T1","T2","T3","T_Add","Op","Busy","TickReq","Ok"],
+  "_note": "Animator-only params are NOT in Expression Parameters (per L1: temp values must not be saved). Synced bits = Fx_Tier 8 + Fx_Flags 8 = 16/256."
+}
