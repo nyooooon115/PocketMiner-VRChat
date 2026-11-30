@@ -1,0 +1,8 @@
+.env
+*.key
+*secret*
+reference/
+__pycache__/
+Library/
+Temp/
+*.blend1

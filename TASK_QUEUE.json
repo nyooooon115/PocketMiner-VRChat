@@ -1,0 +1,11 @@
+{"phase01_cap_usd":5.0,"spent_usd":0.0,"queue":[
+ {"id":"P0-1","title":"VM実測","status":"done"},
+ {"id":"P0-2","title":"クレジット適用条件の公式確認","status":"done","note":"条件付きで適用可。連携+APIキー必須"},
+ {"id":"P0-3","title":"予算制御実装","status":"done"},
+ {"id":"P0-4","title":"Console組織連携とAPIキー設定 (ユーザー操作)","status":"blocked_user_action"},
+ {"id":"P0-5","title":"GitHub非公開リポジトリ PocketMiner-VRChat 作成","status":"blocked_user_permission"},
+ {"id":"P1-1","title":"多桁演算Python検証 100万回","status":"done"},
+ {"id":"P1-2","title":"Animator自動生成ツール (Unity Editor C#)","status":"pending","note":"Unity環境が必要"},
+ {"id":"P1-3","title":"Animatorでの加減算・比較の実機検証","status":"unverified","note":"Unity/VRChat実機なしでは完了扱いにしない"},
+ {"id":"CODEX-1","title":"Codex復帰後に相互レビュー","status":"queued_do_not_call"}
+]}

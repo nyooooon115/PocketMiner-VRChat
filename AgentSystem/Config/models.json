@@ -1,0 +1,44 @@
+{
+  "_note": "Display names and prices are from secondary summaries of Anthropic official pricing read 2026-12-01. Exact API model IDs MUST be verified via GET /v1/models with a linked Console API key before any API call. Do not guess IDs.",
+  "_sources": [
+    "https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan (2026-10-30, official)",
+    "Official pricing summaries read 2026-11-02: Fable 5.1 $10/$50, Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50 per MTok"
+  ],
+  "_verified_date": "2026-12-01",
+  "tiers": {
+    "top": {
+      "display": "Claude Opus 5.5 / Fable 5.x",
+      "input_usd_per_mtok": 4.0,
+      "output_usd_per_mtok": 20.0,
+      "model_id": null,
+      "use": "重大な設計判断のみ"
+    },
+    "mid": {
+      "display": "Claude Sonnet 5.5",
+      "input_usd_per_mtok": 2.0,
+      "output_usd_per_mtok": 10.0,
+      "model_id": null,
+      "use": "通常の実装・レビュー"
+    },
+    "light": {
+      "display": "Claude Haiku 5.5 (<=100k prompt)",
+      "input_usd_per_mtok": 0.1,
+      "output_usd_per_mtok": 0.5,
+      "model_id": null,
+      "use": "定型・分類"
+    },
+    "python": {
+      "display": "Local Python (no LLM)",
+      "input_usd_per_mtok": 0,
+      "output_usd_per_mtok": 0,
+      "model_id": null,
+      "use": "計算・テスト・検証は原則これ"
+    }
+  },
+  "limits": {
+    "max_parallel": 2,
+    "max_retries": 2,
+    "max_turns_per_task": 8,
+    "per_agent_token_cap": 20000
+  }
+}
