@@ -57,6 +57,12 @@
       "title": "腕装着端末モデル PC/Quest",
       "status": "done",
       "note": "PC 2152 tris/3mat, Quest 536 tris/1mat, render確認済み"
+    },
+    {
+      "id": "P3-2",
+      "title": "タブレット型端末モデル (設計変更)",
+      "status": "done",
+      "note": "PC 2432 tris/3mat, Quest 608 tris/1mat。腕装着版は代替として残置"
     }
   ]
 }

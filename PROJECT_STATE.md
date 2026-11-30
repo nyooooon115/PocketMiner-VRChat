@@ -18,3 +18,4 @@
 - 腕装着端末モデル v1: PC版 2,152 tris / 3マテリアル, Quest版 536 tris / 1マテリアル (Tools/blender/build_terminal.py で再生成可能)。レンダリング確認済み。Unity取り込み・Quest実機は未検証
 - 購入生成ツール追加済み (PocketMinerPurchaseGenerator.cs, 静的検証合格, Unity未検証)
 - API累計: $0.227306 / 残り $4.772694
+- 設計変更: 端末はタブレット型に変更 (ユーザー決定 2026-12-01)。タブレット v1: PC 2,432 tris/3mat, Quest 608 tris/1mat、レンダリング確認済み

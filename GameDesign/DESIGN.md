@@ -13,3 +13,8 @@
 - 変数加算 (生産量など) は2進分解が必要で約7 states/limb。Phase1は扱うlimbを絞る。
 - 演算は単一ALUレイヤーに直列化 (Busy/Op)。Temp系はExpression Parametersに載せない。
 - Phase1は4 limb (最大10^8) から始める。全文: Reports/agent_outputs/L1_animator_review.md
+
+## 設計変更 (2026-12-01 ユーザー決定)
+- 操作端末は腕装着型ではなく「手持ちタブレット型」に変更。片手で持ち、もう片方の指で側面ボタン/画面に触れて操作する想定。
+- 腕装着版モデルは代替案としてリポジトリに残すが、正式採用はタブレット版 (tablet_PC / tablet_Quest)。
+- ゲームロジック・パラメータ設計への影響なし。
