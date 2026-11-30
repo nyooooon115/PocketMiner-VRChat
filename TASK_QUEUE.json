@@ -81,6 +81,12 @@
       "title": "経済バランス精密調整 (基準戦略を固定して20-30hクリアに寄せる)",
       "status": "done_v3",
       "note": "基準戦略で計測しReports/Balance_Report.mdに記録。最終調整は実機プレイテスト後"
+    },
+    {
+      "id": "ENDLESS-1",
+      "title": "無限コンテンツ (深層エリア/シャード/契約/反復研究)",
+      "status": "done_python",
+      "note": "Animator実装は未検証。200hシム検証済み"
     }
   ]
 }
