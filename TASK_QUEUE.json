@@ -1,6 +1,6 @@
 {
   "phase01_cap_usd": 5.0,
-  "spent_usd": 0.227306,
+  "spent_usd": 0.24956,
   "queue": [
     {
       "id": "P0-1",
@@ -69,6 +69,17 @@
       "title": "ミニチュア工場モデル",
       "status": "done",
       "note": "PC 2988 / Quest 964 tris。合計でも目標内"
+    },
+    {
+      "id": "P4-1",
+      "title": "生成ツールにBoolパラメータ (FactoryOpen/TabletShow) を埋め込む",
+      "status": "todo",
+      "note": "PDef構造のBool対応が必要"
+    },
+    {
+      "id": "P2-BAL",
+      "title": "経済バランス精密調整 (基準戦略を固定して20-30hクリアに寄せる)",
+      "status": "todo"
     }
   ]
 }

@@ -10,7 +10,7 @@ class Phase2:
         self.money=0.0; self.ore={o["id"]:0.0 for o in CONTENT["ores"]}
         self.ingots={}; self.levels={e["id"]:0 for e in CONTENT["equipment"]}
         self.levels["generator"]=1; self.levels["miner"]=1
-        self.area=0; self.research=set(); self.prestige_tier=0; self.total_earned=0.0
+        self.area=0; self.research=set(); self.prestige_tier=0; self.total_earned=0.0; self.lifetime_earned=0.0
     @property
     def prestige_mult(self): return 1.0 if self.prestige_tier==0 else CONTENT["prestige"][self.prestige_tier-1]["bonus_mult"]
     def power(self):
@@ -18,7 +18,8 @@ class Phase2:
         use=sum(-e["power"]*self.levels[e["id"]] for e in CONTENT["equipment"] if e["power"]<0)
         return cap, use
     def ore_per_sec(self):
-        base=self.levels["miner"]*1 + self.levels["drone"]*5
+        # tuned: miner 2/level with +6%/level compounding, drone 12/level
+        base=self.levels["miner"]*2*(1.06**self.levels["miner"]) + self.levels["drone"]*12
         return base*self.prestige_mult
     def tick(self, seconds):
         cap,use=self.power()
@@ -33,9 +34,9 @@ class Phase2:
                 self.ore["iron"]-=can*2; self.ingots["iron_ingot"]=self.ingots.get("iron_ingot",0)+can
     def sell_all(self):
         gain=sum(self.ore[o["id"]]*o["sell"] for o in CONTENT["ores"])
-        ingot_price={"iron_ingot":12,"copper_ingot":26,"gold_ingot":150}
+        ingot_price={s["output"]:s["output_sell"] for s in CONTENT["smelting"]}
         gain+=sum(q*ingot_price.get(k,0) for k,q in self.ingots.items())
-        self.money+=gain; self.total_earned+=gain
+        self.money+=gain; self.total_earned+=gain; self.lifetime_earned+=gain
         for k in self.ore: self.ore[k]=0.0
         self.ingots={}
         return gain
@@ -56,8 +57,8 @@ class Phase2:
         if self.prestige_tier>=len(CONTENT["prestige"]): return False
         req=CONTENT["prestige"][self.prestige_tier]["required_money"]
         if self.total_earned<req: return False
-        keep_tier=self.prestige_tier+1
-        self.__init__(); self.prestige_tier=keep_tier; return True
+        keep_tier=self.prestige_tier+1; keep_life=self.lifetime_earned
+        self.__init__(); self.prestige_tier=keep_tier; self.lifetime_earned=keep_life; return True
 
 def simulate(hours=30):
     """Greedy auto-player: tick 60s steps, sell, buy cheapest useful, unlock areas, prestige when eligible."""
@@ -80,7 +81,7 @@ def simulate(hours=30):
 if __name__=="__main__":
     g=simulate(30)
     cap,use=g.power()
-    print(f"after 30h sim: money={g.money:,.0f} total_earned={g.total_earned:,.0f} area={g.area} prestige={g.prestige_tier} power={use}/{cap}")
+    print(f"after 30h sim: money={g.money:,.0f} lifetime_earned={g.lifetime_earned:,.0f} area={g.area} prestige={g.prestige_tier} power={use}/{cap}")
     print("levels:", g.levels)
     assert g.money>=0 and all(v>=0 for v in g.ore.values())
     print("no negative balances OK")

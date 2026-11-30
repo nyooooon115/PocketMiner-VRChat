@@ -37,6 +37,7 @@ namespace PocketMiner.Editor
             new PDef("Fx_Tier", 0, true, true),
             new PDef("Fx_Flags", 0, true, true),
             new PDef("UI_Buy", 0, false, false),
+            new PDef("UI_Sell", 0, false, false),
         };
 
         [MenuItem("PocketMiner/Generate Phase1")]

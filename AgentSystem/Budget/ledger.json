@@ -1,6 +1,6 @@
 {
   "cap_usd": 5.0,
-  "spent_usd": 0.2273064,
+  "spent_usd": 0.2495604,
   "entries": [
     {
       "ts": "2026-12-01",
@@ -58,7 +58,15 @@
       "out": 5177,
       "usd": 0.05498,
       "task": "Purchase (speculative subtraction) generator generation"
+    },
+    {
+      "ts": "2026-11-30T23:15:23.782366Z",
+      "tier": "mid",
+      "in": 612,
+      "out": 2103,
+      "usd": 0.022254,
+      "task": "Expressions Menu generator generation"
     }
   ],
-  "api_calls": 7
+  "api_calls": 8
 }

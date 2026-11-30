@@ -3,37 +3,37 @@
     {
       "id": "coal",
       "name": "石炭",
-      "sell": 1,
+      "sell": 3,
       "unlock_area": 0
     },
     {
       "id": "iron",
       "name": "鉄鉱石",
-      "sell": 4,
+      "sell": 12,
       "unlock_area": 0
     },
     {
       "id": "copper",
       "name": "銅鉱石",
-      "sell": 9,
+      "sell": 27,
       "unlock_area": 1
     },
     {
       "id": "silver",
       "name": "銀鉱石",
-      "sell": 22,
+      "sell": 66,
       "unlock_area": 2
     },
     {
       "id": "gold",
       "name": "金鉱石",
-      "sell": 55,
+      "sell": 165,
       "unlock_area": 3
     },
     {
       "id": "crystal",
       "name": "クリスタル原石",
-      "sell": 140,
+      "sell": 420,
       "unlock_area": 4
     }
   ],
@@ -42,15 +42,15 @@
       "id": "miner",
       "name": "採掘機",
       "base_cost": 50,
-      "cost_mult": 1.55,
+      "cost_mult": 1.48,
       "power": -2,
-      "effect": "ore_per_sec +1"
+      "effect": "ore_per_sec +2 per level, compounding +6%/level"
     },
     {
       "id": "smelter",
       "name": "精錬炉",
       "base_cost": 200,
-      "cost_mult": 1.6,
+      "cost_mult": 1.53,
       "power": -3,
       "effect": "smelt_per_sec +1"
     },
@@ -58,7 +58,7 @@
       "id": "conveyor",
       "name": "ベルトコンベア",
       "base_cost": 120,
-      "cost_mult": 1.5,
+      "cost_mult": 1.43,
       "power": -1,
       "effect": "auto_sell rate +10%"
     },
@@ -66,7 +66,7 @@
       "id": "generator",
       "name": "発電機",
       "base_cost": 150,
-      "cost_mult": 1.55,
+      "cost_mult": 1.48,
       "power": 10,
       "effect": "power capacity +10"
     },
@@ -74,15 +74,15 @@
       "id": "drone",
       "name": "採掘ドローン",
       "base_cost": 800,
-      "cost_mult": 1.65,
+      "cost_mult": 1.58,
       "power": -4,
-      "effect": "ore_per_sec +5"
+      "effect": "ore_per_sec +12 per level"
     },
     {
       "id": "storage",
       "name": "倉庫",
       "base_cost": 100,
-      "cost_mult": 1.45,
+      "cost_mult": 1.38,
       "power": 0,
       "effect": "storage cap x1.5"
     },
@@ -90,7 +90,7 @@
       "id": "lab",
       "name": "研究所",
       "base_cost": 1500,
-      "cost_mult": 1.7,
+      "cost_mult": 1.63,
       "power": -5,
       "effect": "research speed +1"
     }
@@ -469,19 +469,19 @@
       "input": "iron",
       "input_qty": 2,
       "output": "iron_ingot",
-      "output_sell": 12
+      "output_sell": 36
     },
     {
       "input": "copper",
       "input_qty": 2,
       "output": "copper_ingot",
-      "output_sell": 26
+      "output_sell": 78
     },
     {
       "input": "gold",
       "input_qty": 2,
       "output": "gold_ingot",
-      "output_sell": 150
+      "output_sell": 450
     }
   ]
 }
