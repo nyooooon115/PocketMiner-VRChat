@@ -1,6 +1,16 @@
 {
   "cap_usd": 5.0,
-  "spent_usd": 0.0,
-  "entries": [],
-  "api_calls": 0
+  "spent_usd": 4e-06,
+  "entries": [
+    {
+      "ts": "2026-12-01",
+      "tier": "light",
+      "model": "claude-haiku-5-5",
+      "in": 16,
+      "out": 4,
+      "usd": 4e-06,
+      "task": "ping verification (first real call)"
+    }
+  ],
+  "api_calls": 1
 }

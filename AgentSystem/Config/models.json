@@ -1,5 +1,5 @@
 {
-  "_note": "Display names and prices are from secondary summaries of Anthropic official pricing read 2026-12-01. Exact API model IDs MUST be verified via GET /v1/models with a linked Console API key before any API call. Do not guess IDs.",
+  "_note": "Model IDs now verified via live /v1/models. Do not use other IDs without re-verifying.",
   "_sources": [
     "https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan (2026-10-30, official)",
     "Official pricing summaries read 2026-11-02: Fable 5.1 $10/$50, Opus 5.5 $4/$20, Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50 per MTok"
@@ -10,21 +10,21 @@
       "display": "Claude Opus 5.5 / Fable 5.x",
       "input_usd_per_mtok": 4.0,
       "output_usd_per_mtok": 20.0,
-      "model_id": null,
+      "model_id": "claude-opus-5-5",
       "use": "重大な設計判断のみ"
     },
     "mid": {
       "display": "Claude Sonnet 5.5",
       "input_usd_per_mtok": 2.0,
       "output_usd_per_mtok": 10.0,
-      "model_id": null,
+      "model_id": "claude-sonnet-5-5",
       "use": "通常の実装・レビュー"
     },
     "light": {
       "display": "Claude Haiku 5.5 (<=100k prompt)",
       "input_usd_per_mtok": 0.1,
       "output_usd_per_mtok": 0.5,
-      "model_id": null,
+      "model_id": "claude-haiku-5-5",
       "use": "定型・分類"
     },
     "python": {
@@ -40,5 +40,6 @@
     "max_retries": 2,
     "max_turns_per_task": 8,
     "per_agent_token_cap": 20000
-  }
+  },
+  "_verified_by": "GET /v1/models with the user's linked Console API key on 2026-12-01 returned HTTP 200 and these IDs as active. Ping via claude-haiku-5-5: 16 in / 4 out tokens, est $0.000004."
 }

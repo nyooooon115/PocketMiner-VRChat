@@ -1,6 +1,6 @@
 {
   "phase01_cap_usd": 5.0,
-  "spent_usd": 0.0,
+  "spent_usd": 4e-06,
   "queue": [
     {
       "id": "P0-1",
@@ -21,7 +21,8 @@
     {
       "id": "P0-4",
       "title": "Console組織連携とAPIキー設定 (ユーザー操作)",
-      "status": "blocked_user_action"
+      "status": "done",
+      "note": "APIキー設定済み (Secure Vault経由)、/v1/models 200、モデルID実在確認済み、Haiku ping成功 16in/4out"
     },
     {
       "id": "P0-5",

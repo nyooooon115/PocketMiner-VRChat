@@ -1,8 +1,8 @@
 # PROJECT_STATE
 - 更新: 2026-12-01 07:09 JST時点の作業
 - Phase: 0完了, 1はPython検証まで完了 / Unity以降は未着手・未検証
-- API消費: 0 USD / 0 calls（クレジット連携がこのVMで確認できないため呼び出し停止）
-- 予算残: 5.00 USD (Phase0+1 cap)
+- API消費: 0.000004 USD / 1 call (Haiku ping検証のみ)。APIキー設定済み、/v1/modelsでモデルID実在確認済み (opus-5-5 / sonnet-5-5 / haiku-5-5)。ただし請求が付属クレジットから引かれたかはAPI側で照合できず、ConsoleのUsage/Billing画面での目視確認が残る
+- 予算残: 4.999996 USD (Phase0+1 cap)
 - テスト: 境界値 OK / 100万回加算 OK (5.8s) / 経済シミュレーション OK
 - Blender: 現在のVMでは未導入（VM置換で消失、setup.shは ~/workspace/3d-poc/setup.sh にあり再導入可能）
 - Unity: このVMでは利用不可。Unity作業はWindows側が必要
