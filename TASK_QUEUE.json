@@ -63,6 +63,12 @@
       "title": "タブレット型端末モデル (設計変更)",
       "status": "done",
       "note": "PC 2432 tris/3mat, Quest 608 tris/1mat。腕装着版は代替として残置"
+    },
+    {
+      "id": "P3-3",
+      "title": "ミニチュア工場モデル",
+      "status": "done",
+      "note": "PC 2988 / Quest 964 tris。合計でも目標内"
     }
   ]
 }

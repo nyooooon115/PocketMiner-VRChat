@@ -19,3 +19,4 @@
 - 購入生成ツール追加済み (PocketMinerPurchaseGenerator.cs, 静的検証合格, Unity未検証)
 - API累計: $0.227306 / 残り $4.772694
 - 設計変更: 端末はタブレット型に変更 (ユーザー決定 2026-12-01)。タブレット v1: PC 2,432 tris/3mat, Quest 608 tris/1mat、レンダリング確認済み
+- ミニチュア工場 v1: PC 2,988 tris/3mat, Quest 964 tris/1mat。合計 (タブレット+工場): PC 5,420 tris (目標15,000以下 OK), Quest 1,572 tris (目標2,000以下 OK)。レンダリング確認済み
