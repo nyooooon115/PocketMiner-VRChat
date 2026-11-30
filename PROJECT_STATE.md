@@ -14,3 +14,7 @@
 - API累計消費: 0.124884 USD / 残り 4.875116 USD。Sonnetの思考トークンで空振り2回 ($0.0563) を含む。今後mid/topは max_tokens 8000 前提
 - Animator生成ツール: Assets/PocketMiner/Editor/PocketMinerGenerator.cs をSonnetで生成 (219行)。L3静的検証合格 (括弧バランス、全パラメータ、必須API)。TickドライバのlocalOnlyをL1指導に合わせて修正済み。Unityコンパイル・実機動作は未検証 (Windows Unity 2022.3 + SDK3が必要)
 - API累計: $0.172326 / 残り $4.827674
+- Blender: aptがシステム側aptロックで使えず、公式ミラーから Blender 4.0.2 を ~/opt/blender-4.0.2 に導入 (ホーム永続なのでVM置換でも残る)
+- 腕装着端末モデル v1: PC版 2,152 tris / 3マテリアル, Quest版 536 tris / 1マテリアル (Tools/blender/build_terminal.py で再生成可能)。レンダリング確認済み。Unity取り込み・Quest実機は未検証
+- 購入生成ツール追加済み (PocketMinerPurchaseGenerator.cs, 静的検証合格, Unity未検証)
+- API累計: $0.227306 / 残り $4.772694

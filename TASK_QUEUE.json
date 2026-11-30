@@ -1,6 +1,6 @@
 {
   "phase01_cap_usd": 5.0,
-  "spent_usd": 0.172326,
+  "spent_usd": 0.227306,
   "queue": [
     {
       "id": "P0-1",
@@ -51,6 +51,12 @@
       "id": "CODEX-1",
       "title": "Codex復帰後に相互レビュー",
       "status": "queued_do_not_call"
+    },
+    {
+      "id": "P3-1",
+      "title": "腕装着端末モデル PC/Quest",
+      "status": "done",
+      "note": "PC 2152 tris/3mat, Quest 536 tris/1mat, render確認済み"
     }
   ]
 }
