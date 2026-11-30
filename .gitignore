@@ -6,3 +6,5 @@ __pycache__/
 Library/
 Temp/
 *.blend1
+.venv/
+AgentSystem/.venv/

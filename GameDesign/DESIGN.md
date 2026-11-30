@@ -6,3 +6,10 @@
 - Saved: 公式仕様でパラメータはローカル保存・avatar ID単位。デフォルトで saved 有効、個別に無効化可。
 - できないこと（正直に記録）: ログアウト中の生産はアバター単体では不可。次回起動時に「経過時間で補填」もVRChat内に信頼できる時計がないため Phase1では実装しない。
 - PC/Quest: パラメータは名前でなく「リスト位置+型」で同期されるため、PC/Questで同一 Expression Parameters 資産を使うこと。
+
+## L1レビューで判明したAnimator制約 (2026-12-01, Sonnet 5.5レビュー + 要実機検証)
+- ParameterDriverのAddは定数のみ。パラメータ同士の加算はできない (Copyのみがパラメータ間)。
+- 定数加算+carry: 約9 statesで可能。購入は「TempへCopy→定数減算→借り正規化→最上位が負なら破棄、でなければ確定」の投機実行にする。
+- 変数加算 (生産量など) は2進分解が必要で約7 states/limb。Phase1は扱うlimbを絞る。
+- 演算は単一ALUレイヤーに直列化 (Busy/Op)。Temp系はExpression Parametersに載せない。
+- Phase1は4 limb (最大10^8) から始める。全文: Reports/agent_outputs/L1_animator_review.md
