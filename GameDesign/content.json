@@ -1,0 +1,487 @@
+{
+  "ores": [
+    {
+      "id": "coal",
+      "name": "石炭",
+      "sell": 1,
+      "unlock_area": 0
+    },
+    {
+      "id": "iron",
+      "name": "鉄鉱石",
+      "sell": 4,
+      "unlock_area": 0
+    },
+    {
+      "id": "copper",
+      "name": "銅鉱石",
+      "sell": 9,
+      "unlock_area": 1
+    },
+    {
+      "id": "silver",
+      "name": "銀鉱石",
+      "sell": 22,
+      "unlock_area": 2
+    },
+    {
+      "id": "gold",
+      "name": "金鉱石",
+      "sell": 55,
+      "unlock_area": 3
+    },
+    {
+      "id": "crystal",
+      "name": "クリスタル原石",
+      "sell": 140,
+      "unlock_area": 4
+    }
+  ],
+  "equipment": [
+    {
+      "id": "miner",
+      "name": "採掘機",
+      "base_cost": 50,
+      "cost_mult": 1.55,
+      "power": -2,
+      "effect": "ore_per_sec +1"
+    },
+    {
+      "id": "smelter",
+      "name": "精錬炉",
+      "base_cost": 200,
+      "cost_mult": 1.6,
+      "power": -3,
+      "effect": "smelt_per_sec +1"
+    },
+    {
+      "id": "conveyor",
+      "name": "ベルトコンベア",
+      "base_cost": 120,
+      "cost_mult": 1.5,
+      "power": -1,
+      "effect": "auto_sell rate +10%"
+    },
+    {
+      "id": "generator",
+      "name": "発電機",
+      "base_cost": 150,
+      "cost_mult": 1.55,
+      "power": 10,
+      "effect": "power capacity +10"
+    },
+    {
+      "id": "drone",
+      "name": "採掘ドローン",
+      "base_cost": 800,
+      "cost_mult": 1.65,
+      "power": -4,
+      "effect": "ore_per_sec +5"
+    },
+    {
+      "id": "storage",
+      "name": "倉庫",
+      "base_cost": 100,
+      "cost_mult": 1.45,
+      "power": 0,
+      "effect": "storage cap x1.5"
+    },
+    {
+      "id": "lab",
+      "name": "研究所",
+      "base_cost": 1500,
+      "cost_mult": 1.7,
+      "power": -5,
+      "effect": "research speed +1"
+    }
+  ],
+  "equipment_max_level": 30,
+  "research": [
+    {
+      "id": "R01",
+      "name": "効率採掘I",
+      "cost": 300,
+      "effect": "採掘+25%"
+    },
+    {
+      "id": "R02",
+      "name": "効率採掘II",
+      "cost": 1200,
+      "effect": "採掘+25%"
+    },
+    {
+      "id": "R03",
+      "name": "精錬効率I",
+      "cost": 500,
+      "effect": "精錬速度+25%"
+    },
+    {
+      "id": "R04",
+      "name": "精錬効率II",
+      "cost": 2000,
+      "effect": "精錬速度+25%"
+    },
+    {
+      "id": "R05",
+      "name": "省電力回路",
+      "cost": 700,
+      "effect": "消費電力-15%"
+    },
+    {
+      "id": "R06",
+      "name": "高出力発電",
+      "cost": 2500,
+      "effect": "発電+50%"
+    },
+    {
+      "id": "R07",
+      "name": "自動売却AI",
+      "cost": 900,
+      "effect": "自動売却100%"
+    },
+    {
+      "id": "R08",
+      "name": "合金精錬",
+      "cost": 4000,
+      "effect": "鉄->合金 解放"
+    },
+    {
+      "id": "R09",
+      "name": "深層ドリル",
+      "cost": 6000,
+      "effect": "エリア採掘速度+50%"
+    },
+    {
+      "id": "R10",
+      "name": "ドローン制御",
+      "cost": 8000,
+      "effect": "ドローン+50%"
+    },
+    {
+      "id": "R11",
+      "name": "量子倉庫",
+      "cost": 10000,
+      "effect": "容量x3"
+    },
+    {
+      "id": "R12",
+      "name": "クリスタル共鳴",
+      "cost": 15000,
+      "effect": "クリスタル価格x2"
+    },
+    {
+      "id": "R13",
+      "name": "惑星探査",
+      "cost": 20000,
+      "effect": "移転ボーナス+20%"
+    },
+    {
+      "id": "R14",
+      "name": "ナノ精錬",
+      "cost": 30000,
+      "effect": "精錬速度x2"
+    },
+    {
+      "id": "R15",
+      "name": "反物質触媒",
+      "cost": 50000,
+      "effect": "全生産+50%"
+    },
+    {
+      "id": "R16",
+      "name": "恒星炉",
+      "cost": 80000,
+      "effect": "精錬で電力消費なし"
+    },
+    {
+      "id": "R17",
+      "name": "軌道エレベーター",
+      "cost": 120000,
+      "effect": "移転条件緩和"
+    },
+    {
+      "id": "R18",
+      "name": "ダークマター採掘",
+      "cost": 200000,
+      "effect": "最上位鉱石解放"
+    },
+    {
+      "id": "R19",
+      "name": "テラフォーミング",
+      "cost": 350000,
+      "effect": "全生産x2"
+    },
+    {
+      "id": "R20",
+      "name": "銀河経済学",
+      "cost": 500000,
+      "effect": "売却価格x2"
+    }
+  ],
+  "areas": [
+    {
+      "id": 0,
+      "name": "浅層採掘場",
+      "unlock_cost": 0,
+      "ore_tier": 0
+    },
+    {
+      "id": 1,
+      "name": "鉄鉱脈",
+      "unlock_cost": 1000,
+      "ore_tier": 1
+    },
+    {
+      "id": 2,
+      "name": "銅銀鉱山",
+      "unlock_cost": 8000,
+      "ore_tier": 2
+    },
+    {
+      "id": 3,
+      "name": "金鉱山",
+      "unlock_cost": 50000,
+      "ore_tier": 3
+    },
+    {
+      "id": 4,
+      "name": "クリスタル洞窟",
+      "unlock_cost": 250000,
+      "ore_tier": 4
+    }
+  ],
+  "achievements": [
+    {
+      "id": "A01",
+      "name": "実績1",
+      "condition": "初売却"
+    },
+    {
+      "id": "A02",
+      "name": "実績2",
+      "condition": "鉱石100個"
+    },
+    {
+      "id": "A03",
+      "name": "実績3",
+      "condition": "鉱石10000個"
+    },
+    {
+      "id": "A04",
+      "name": "実績4",
+      "condition": "設備10台"
+    },
+    {
+      "id": "A05",
+      "name": "実績5",
+      "condition": "設備50台"
+    },
+    {
+      "id": "A06",
+      "name": "実績6",
+      "condition": "レベル10到達"
+    },
+    {
+      "id": "A07",
+      "name": "実績7",
+      "condition": "レベル30到達"
+    },
+    {
+      "id": "A08",
+      "name": "実績8",
+      "condition": "初精錬"
+    },
+    {
+      "id": "A09",
+      "name": "実績9",
+      "condition": "精錬1000回"
+    },
+    {
+      "id": "A10",
+      "name": "実績10",
+      "condition": "電力黒字"
+    },
+    {
+      "id": "A11",
+      "name": "実績11",
+      "condition": "エリア2解放"
+    },
+    {
+      "id": "A12",
+      "name": "実績12",
+      "condition": "エリア3解放"
+    },
+    {
+      "id": "A13",
+      "name": "実績13",
+      "condition": "エリア4解放"
+    },
+    {
+      "id": "A14",
+      "name": "実績14",
+      "condition": "エリア5解放"
+    },
+    {
+      "id": "A15",
+      "name": "実績15",
+      "condition": "所持金1万"
+    },
+    {
+      "id": "A16",
+      "name": "実績16",
+      "condition": "所持金100万"
+    },
+    {
+      "id": "A17",
+      "name": "実績17",
+      "condition": "所持金1億"
+    },
+    {
+      "id": "A18",
+      "name": "実績18",
+      "condition": "ドローン初購入"
+    },
+    {
+      "id": "A19",
+      "name": "実績19",
+      "condition": "研究5件"
+    },
+    {
+      "id": "A20",
+      "name": "実績20",
+      "condition": "研究10件"
+    },
+    {
+      "id": "A21",
+      "name": "実績21",
+      "condition": "研究20件"
+    },
+    {
+      "id": "A22",
+      "name": "実績22",
+      "condition": "初移転"
+    },
+    {
+      "id": "A23",
+      "name": "実績23",
+      "condition": "移転3回"
+    },
+    {
+      "id": "A24",
+      "name": "実績24",
+      "condition": "移転5回"
+    },
+    {
+      "id": "A25",
+      "name": "実績25",
+      "condition": "移転10回"
+    },
+    {
+      "id": "A26",
+      "name": "実績26",
+      "condition": "24時間分生産"
+    },
+    {
+      "id": "A27",
+      "name": "実績27",
+      "condition": "クリスタル初入手"
+    },
+    {
+      "id": "A28",
+      "name": "実績28",
+      "condition": "金100個売却"
+    },
+    {
+      "id": "A29",
+      "name": "実績29",
+      "condition": "無借金経営"
+    },
+    {
+      "id": "A30",
+      "name": "実績30",
+      "condition": "工場フル稼働"
+    }
+  ],
+  "prestige": [
+    {
+      "tier": 1,
+      "name": "惑星移転 1",
+      "required_money": 10000,
+      "bonus_mult": 1.5
+    },
+    {
+      "tier": 2,
+      "name": "惑星移転 2",
+      "required_money": 100000,
+      "bonus_mult": 2.0
+    },
+    {
+      "tier": 3,
+      "name": "惑星移転 3",
+      "required_money": 1000000,
+      "bonus_mult": 2.5
+    },
+    {
+      "tier": 4,
+      "name": "惑星移転 4",
+      "required_money": 10000000,
+      "bonus_mult": 3.0
+    },
+    {
+      "tier": 5,
+      "name": "惑星移転 5",
+      "required_money": 100000000,
+      "bonus_mult": 3.5
+    },
+    {
+      "tier": 6,
+      "name": "惑星移転 6",
+      "required_money": 1000000000,
+      "bonus_mult": 4.0
+    },
+    {
+      "tier": 7,
+      "name": "惑星移転 7",
+      "required_money": 10000000000,
+      "bonus_mult": 4.5
+    },
+    {
+      "tier": 8,
+      "name": "惑星移転 8",
+      "required_money": 100000000000,
+      "bonus_mult": 5.0
+    },
+    {
+      "tier": 9,
+      "name": "惑星移転 9",
+      "required_money": 1000000000000,
+      "bonus_mult": 5.5
+    },
+    {
+      "tier": 10,
+      "name": "惑星移転 10",
+      "required_money": 10000000000000,
+      "bonus_mult": 6.0
+    }
+  ],
+  "smelting": [
+    {
+      "input": "iron",
+      "input_qty": 2,
+      "output": "iron_ingot",
+      "output_sell": 12
+    },
+    {
+      "input": "copper",
+      "input_qty": 2,
+      "output": "copper_ingot",
+      "output_sell": 26
+    },
+    {
+      "input": "gold",
+      "input_qty": 2,
+      "output": "gold_ingot",
+      "output_sell": 150
+    }
+  ]
+}
