@@ -136,5 +136,5 @@
   "TickReq",
   "Ok"
  ],
- "_note": "Synced bits total = 18/256 (Fx_Tier 8 + Fx_Flags 8 + FactoryOpen 1 + TabletShow 1). UI_Sell added for menu. Bool params FactoryOpen/TabletShow are NOT yet in PocketMinerGenerator.cs embedded list (its PDef is Int-only) - TODO for Unity phase."
+ "_note": "Synced bits total = 34/256 (Fx_Tier 8 + Fx_Flags 8 + Fx_Prestige 8 + Fx_Theme 8 + FactoryOpen 1 + TabletShow 1). UI_Sell added for menu. All parameters in this file are covered by PocketMinerGenerator.cs (Defs for Int, BoolDefs for Bool)."
 }

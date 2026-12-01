@@ -82,14 +82,18 @@ d=mathutils.Vector((0,0,0.03))-cam.location; cam.rotation_euler=d.to_track_quat(
 scene.render.engine='CYCLES'; scene.cycles.samples=24; scene.cycles.device='CPU'
 scene.render.resolution_x=832; scene.render.resolution_y=624
 THEMES = [
- ("theme0", (0.85,0.20,0.01), (0.0,0.9,1.0), (1.0,0.30,0.02), (0.012,0.014,0.02), (1,1,1), 0),
- ("theme1", (0.55,0.12,0.05), (1.0,0.62,0.10), (1.0,0.45,0.05), (0.020,0.010,0.008), (0.85,0.62,0.5), 1),
- ("theme2", (0.35,0.65,0.80), (0.55,0.85,1.0), (0.6,0.8,1.0), (0.008,0.014,0.022), (0.75,0.88,1.0), 2),
- ("theme5", (0.90,0.65,0.15), (1.0,0.80,0.25), (1.0,0.55,0.10), (0.016,0.013,0.006), (1.0,0.9,0.7), 3),
+ ("theme0", (0.85,0.20,0.01), (0.0,0.9,1.0), (1.0,0.30,0.02), (0.012,0.014,0.02), (1,1,1), 0, (0.55,0.25,0.10), (0.55,0.42,0.15)),
+ ("theme1", (0.55,0.12,0.05), (1.0,0.62,0.10), (1.0,0.45,0.05), (0.020,0.010,0.008), (0.85,0.62,0.5), 1, (0.42,0.16,0.07), (0.50,0.34,0.13)),
+ ("theme2", (0.35,0.65,0.80), (0.55,0.85,1.0), (0.6,0.8,1.0), (0.008,0.014,0.022), (0.75,0.88,1.0), 2, (0.50,0.62,0.74), (0.72,0.84,0.95)),
+ ("theme5", (0.90,0.65,0.15), (1.0,0.80,0.25), (1.0,0.55,0.10), (0.016,0.013,0.006), (1.0,0.9,0.7), 3, (0.85,0.58,0.18), (1.0,0.78,0.30)),
 ]
-for name, accent, glow, furn, bg, tint, lvl in THEMES:
+for name, accent, glow, furn, bg, tint, lvl, copper, brass in THEMES:
     set_col("WarningOrange", color=accent)
     set_col("CargoGold", color=accent)
+    # Evolution trim (T2/T3 parts + TS1 copper pipes) follows the theme too
+    set_col("Copper", color=copper, metallic=0.95, rough=0.30)
+    set_col("Brass", color=brass, metallic=0.95, rough=0.32)
+    _gb.inputs["Base Color"].default_value = (*brass, 1)  # PP3 trim ring uses the theme brass
     set_col("ScreenCyan", emission=glow)
     set_col("FurnaceGlow", emission=furn)
     _tb.inputs["Base Color"].default_value=(*glow,1); _tb.inputs["Emission Color"].default_value=(*glow,1); _tb.inputs["Emission Strength"].default_value=1.6

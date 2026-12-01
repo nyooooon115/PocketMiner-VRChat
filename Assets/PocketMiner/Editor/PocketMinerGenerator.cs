@@ -38,6 +38,9 @@ namespace PocketMiner.Editor
             new PDef("Fx_Flags", 0, true, true),
             new PDef("UI_Buy", 0, false, false),
             new PDef("UI_Sell", 0, false, false),
+            new PDef("OreTier", 0, false, false),
+            new PDef("Fx_Prestige", 0, true, true),
+            new PDef("Fx_Theme", 0, true, true),
         };
 
         private struct BDef
