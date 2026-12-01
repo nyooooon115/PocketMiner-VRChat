@@ -123,6 +123,14 @@
    "saved": true,
    "synced": true,
    "purpose": "表示テーマ手動選択 0=標準 1=ラスト 2=アイス 3=トキシック 4=ラヴァ 5=ゴールド 6=未来(シャード解放)。Animatorで解放分にクランプ"
+  },
+  {
+   "name": "TabletAttach",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": true,
+   "purpose": "タブレットの取り付け先 0=左手 1=右手 2=ホルスター(腰)。FXレイヤーがマウントを切り替える"
   }
  ],
  "animator_only_parameters": [
@@ -136,5 +144,5 @@
   "TickReq",
   "Ok"
  ],
- "_note": "Synced bits total = 34/256 (Fx_Tier 8 + Fx_Flags 8 + Fx_Prestige 8 + Fx_Theme 8 + FactoryOpen 1 + TabletShow 1). UI_Sell added for menu. All parameters in this file are covered by PocketMinerGenerator.cs (Defs for Int, BoolDefs for Bool)."
+ "_note": "synced bits total: 42/256 (Fx_Theme/TabletAttach追加後)"
 }

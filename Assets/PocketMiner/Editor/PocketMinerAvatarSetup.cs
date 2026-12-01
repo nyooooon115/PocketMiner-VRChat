@@ -54,16 +54,16 @@ namespace PocketMiner.Editor
             Undo.RegisterCreatedObjectUndo(pm, "PocketMiner setup");
             pm.transform.SetParent(root.transform, false);
 
-            // --- Tablet: left hand via Bone Proxy ---
-            var tablet = InstantiateModel(TabletPath, "Tablet", pm.transform);
-            if (tablet != null)
-            {
-                tablet.transform.localPosition = new Vector3(0.01f, 0.03f, 0.02f);
-                tablet.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-                var proxy = tablet.AddComponent(maBoneProxy) as Component;
-                SetProp(proxy, "boneReference", HumanBodyBones.LeftHand);
-                SetProp(proxy, "attachmentMode", 1); // AsChildKeepWorldPose 相当は環境により異なるため既定値運用
-            }
+            // --- Tablet: 3 mounts (left hand / right hand / holster), each with a GripAdjust node ---
+            // 持ち方の切り替えは TabletAttach (0=左手 1=右手 2=ホルスター) を FX レイヤーが見て
+            // マウントの有効/無効を切り替える。細かい位置合わせは各 GripAdjust の Transform を
+            // Scene ビューでドラッグするだけでよい (モデル本体は原点のまま)。
+            CreateTabletMount(pm.transform, maBoneProxy, "TabletMount_L", HumanBodyBones.LeftHand,
+                new Vector3(0.01f, 0.03f, 0.02f), new Vector3(90f, 0f, 0f));
+            CreateTabletMount(pm.transform, maBoneProxy, "TabletMount_R", HumanBodyBones.RightHand,
+                new Vector3(-0.01f, 0.03f, 0.02f), new Vector3(90f, 0f, 0f));
+            CreateTabletMount(pm.transform, maBoneProxy, "TabletMount_Holster", HumanBodyBones.Hips,
+                new Vector3(0.16f, -0.05f, 0.05f), new Vector3(0f, 0f, -15f));
             // --- Factory: hips via Bone Proxy (足元前方に展開する浮遊ジオラマ) ---
             var factory = InstantiateModel(FactoryPath, "Factory", pm.transform);
             if (factory != null)
@@ -99,6 +99,21 @@ namespace PocketMiner.Editor
             }
             Selection.activeGameObject = pm;
             Debug.Log("[PocketMiner] セットアップ完了。Modular Avatar がアップロード時に自動でマージします。位置の微調整は Tablet / Factory の Transform で行ってください。");
+        }
+
+
+        static void CreateTabletMount(Transform parent, Type maBoneProxy, string name, HumanBodyBones bone, Vector3 pos, Vector3 rot)
+        {
+            var mount = new GameObject(name);
+            Undo.RegisterCreatedObjectUndo(mount, "PocketMiner tablet mount");
+            mount.transform.SetParent(parent, false);
+            var proxy = mount.AddComponent(maBoneProxy) as Component;
+            SetProp(proxy, "boneReference", bone);
+            var grip = new GameObject("GripAdjust");
+            grip.transform.SetParent(mount.transform, false);
+            grip.transform.localPosition = pos;
+            grip.transform.localRotation = Quaternion.Euler(rot);
+            InstantiateModel(TabletPath, "Tablet", grip.transform);
         }
 
         static GameObject InstantiateModel(string path, string name, Transform parent)
