@@ -32,3 +32,9 @@
 - テクスチャ5種を生成 (床ダイヤモンドプレート/警告ストライプ/操作パネル/危険看板/木箱)。
 - ポリ数: PC 20,924 tris / Quest 9,776 tris。
 - Questポリ予算はユーザーの指示で 70,000 まで引き上げ (2026-12-01)。ただしVRChat公式のQuestパフォーマンスランクでは低く評価される可能性があるため、最終判断はSDKの表示を見て行う。
+
+## Quest版のシェーダー方針 (2026-12-01, 公式ドキュメント確認)
+- Quest/Android のアバターで使えるのは SDK 同梱の VRChat/Mobile 系シェーダーのみ (Toon Standard / Standard Lite / Diffuse / Bumped Diffuse / Matcap Lit / Toon Lit 等)。lilToon や Poiyomi 等のカスタムシェーダーは使えず、ピンク表示/フォールバックになる。
+- 本作のUIは「画面テクスチャ方式」なので問題なし: タブレット画面は UI テクスチャを許可シェーダーの Albedo に載せるだけ。数字表示も数字ストリップのUVオフセットを Animator で動かす方式で、カスタムシェーダーは不要。
+- 画面マテリアルは Quest では VRChat/Mobile/Toon Standard (Emission map 対応) を第一候補、Standard Lite を代替とする。発光に頼りすぎず Albedo 側でも読める明るさにしておく。
+- Blender の Principled マテリアルは Unity には持ち込まない前提 (Unity 側でマテリアルを作り直す)。PC版は任意のシェーダー、Quest版は Mobile 系に差し替える。
