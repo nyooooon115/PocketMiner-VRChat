@@ -139,6 +139,54 @@
    "saved": true,
    "synced": true,
    "purpose": "次回転生までの進捗バー 0-10。ローカル計算して同期し、工場のショーケースパネルに表示 (フレンドにも見える)"
+  },
+  {
+   "name": "Fx_MoneyMant",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": true,
+   "purpose": "所持金の仮数 10-99 (有効数字2桁)。フレンド表示用"
+  },
+  {
+   "name": "Fx_MoneyExp",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": true,
+   "purpose": "所持金の指数 0-16。表示は 仮数 E 指数 (例 34E11 = 3.4e11)"
+  },
+  {
+   "name": "Fx_LifeMant",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": true,
+   "purpose": "生涯獲得の仮数 10-99"
+  },
+  {
+   "name": "Fx_LifeExp",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": true,
+   "purpose": "生涯獲得の指数"
+  },
+  {
+   "name": "Fx_LvTotal",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": true,
+   "purpose": "設備レベル合計 0-210 (7設備x30)"
+  },
+  {
+   "name": "Fx_Area",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": true,
+   "purpose": "現在エリア番号 (深層は継続, 255でキャップ)"
   }
  ],
  "animator_only_parameters": [
@@ -152,5 +200,5 @@
   "TickReq",
   "Ok"
  ],
- "_note": "synced bits total: 50/256"
+ "_note": "synced bits total: 98/256 (ユーザーの上限100bit以内)"
 }
