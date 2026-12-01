@@ -157,36 +157,12 @@
    "purpose": "所持金の指数 0-16。表示は 仮数 E 指数 (例 34E11 = 3.4e11)"
   },
   {
-   "name": "Fx_LifeMant",
-   "type": "Int",
-   "default": 0,
-   "saved": true,
-   "synced": true,
-   "purpose": "生涯獲得の仮数 10-99"
-  },
-  {
-   "name": "Fx_LifeExp",
-   "type": "Int",
-   "default": 0,
-   "saved": true,
-   "synced": true,
-   "purpose": "生涯獲得の指数"
-  },
-  {
    "name": "Fx_LvTotal",
    "type": "Int",
    "default": 0,
    "saved": true,
    "synced": true,
    "purpose": "設備レベル合計 0-210 (7設備x30)"
-  },
-  {
-   "name": "Fx_Area",
-   "type": "Int",
-   "default": 0,
-   "saved": true,
-   "synced": true,
-   "purpose": "現在エリア番号 (深層は継続, 255でキャップ)"
   },
   {
    "name": "FactoryPlaceA",
@@ -203,6 +179,30 @@
    "saved": true,
    "synced": true,
    "purpose": "工場の配置プリセット選択 bit1"
+  },
+  {
+   "name": "Fx_AdjX",
+   "type": "Float",
+   "default": 0.0,
+   "saved": true,
+   "synced": true,
+   "purpose": "工場のVR内位置調整 左右 -1..1 (→ ±0.60m)。メニューの4軸パペットで操作"
+  },
+  {
+   "name": "Fx_AdjY",
+   "type": "Float",
+   "default": 0.0,
+   "saved": true,
+   "synced": true,
+   "purpose": "工場のVR内位置調整 高さ -1..1 (→ -0.30..+0.90m)。メニューの2軸パペットで操作"
+  },
+  {
+   "name": "Fx_AdjZ",
+   "type": "Float",
+   "default": 0.0,
+   "saved": true,
+   "synced": true,
+   "purpose": "工場のVR内位置調整 前後 -1..1 (→ -0.20..+0.80m)。メニューの4軸パペットで操作"
   }
  ],
  "animator_only_parameters": [
@@ -216,5 +216,5 @@
   "TickReq",
   "Ok"
  ],
- "_note": "synced bits total: 100/256 (ユーザーの上限100bitちょうど)"
+ "_note": "synced bits total: 100/256 (ユーザーの上限100bitちょうど)。生涯獲得とエリアの数字同期は、VR内位置調整float x3 と引き換えに廃止 (ランク/進捗バーで代替)"
 }

@@ -135,7 +135,11 @@ namespace PocketMiner.Editor
             adjust.transform.SetParent(anchor.transform, false);
             adjust.transform.localPosition = pos;
             adjust.transform.localScale = Vector3.one * scale;
-            return adjust.transform;
+            // UserAdjust: VR内のメニュー調整 (Fx_AdjX/Y/Z) で Animator が動かすノード。
+            // Constraint のソースはこのノードにする。
+            var user = new GameObject("UserAdjust");
+            user.transform.SetParent(adjust.transform, false);
+            return user.transform;
         }
 
         // VRCParentConstraint をリフレクションで追加し、4アンカーをソースに登録する。
