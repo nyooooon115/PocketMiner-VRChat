@@ -41,11 +41,7 @@ for i,(gx,gy) in enumerate([(180,180),(512,180),(844,180)]):
         d.line([x1,y1,x2,y2], fill=(20,20,20), width=4)
     import math; ang=math.radians(210- (i*3+4)*24); d.line([gx,gy,gx+78*math.cos(ang),gy+78*math.sin(ang)], fill=(220,40,30), width=8)
     d.ellipse([gx-14,gy-14,gx+14,gy+14], fill=(30,30,30))
-cols=[(220,40,30),(30,200,80),(240,180,30),(30,140,255)]
-for i,c in enumerate(cols):
-    x=140+i*250; y=440; d.ellipse([x-45,y-45,x+45,y+45], fill=c, outline=(12,12,12), width=5)
-    d.ellipse([x-45,y-45,x+10,y-5], fill=(255,255,255))
-d.rectangle([90,545,934,600], fill=(16,90,100)); d.text((110,558),"POCKET MINER  CONTROL", font=font(36), fill=(120,255,255))
+# label strip removed: text lives on the nameplate texture (fix_panel_face.py)
 grunge(img, 1200, 40); img.save(f"{OUT}/panel.png")
 
 # Warning sign

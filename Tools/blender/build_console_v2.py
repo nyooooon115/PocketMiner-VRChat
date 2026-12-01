@@ -16,7 +16,7 @@ BTN_GRN = solid("BtnGreen",(0.10,0.65,0.25),0.3,0.2,emission=(0.05,0.5,0.15),es=
 BTN_YEL = solid("BtnYellow",(0.90,0.70,0.10),0.3,0.2)
 BTN_CYN = solid("BtnCyan",(0.05,0.6,0.75),0.3,0.2,emission=(0.0,0.7,0.9),es=1.0)
 BTN_BLK = solid("BtnBlack",(0.05,0.05,0.06),0.35,0.3)
-TILT = -0.42  # deck slant (radians around X)
+TILT = 0.42  # deck slant: far side higher, surface faces the operator
 CX, CY, CZ = 0.21, -0.222, 0.052  # deck center, in front of GenPanel
 def box(name, loc, scale, material, bevel=0.0015, rot=(0,0,0)):
     bpy.ops.mesh.primitive_cube_add(location=loc, rotation=rot); o=bpy.context.object; o.name=name
