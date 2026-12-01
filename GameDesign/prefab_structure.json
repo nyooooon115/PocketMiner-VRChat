@@ -1,24 +1,78 @@
 {
-  "root": "PocketMiner",
-  "children": [
-    {"name": "TabletMount_L", "attach": {"component": "ModularAvatarBoneProxy", "bone": "LeftHand"},
-     "children": [{"name": "GripAdjust", "note": "持ち位置の微調整はこの Transform をドラッグ",
-                   "localPosition": [0.01, 0.03, 0.02], "localRotationEuler": [90, 0, 0],
-                   "children": [{"name": "Tablet", "model": "Models/PC/tablet_v2_PC.fbx"}]}]},
-    {"name": "TabletMount_R", "attach": {"component": "ModularAvatarBoneProxy", "bone": "RightHand"},
-     "children": [{"name": "GripAdjust", "localPosition": [-0.01, 0.03, 0.02], "localRotationEuler": [90, 0, 0],
-                   "children": [{"name": "Tablet", "model": "Models/PC/tablet_v2_PC.fbx"}]}]},
-    {"name": "TabletMount_Holster", "attach": {"component": "ModularAvatarBoneProxy", "bone": "Hips"},
-     "children": [{"name": "GripAdjust", "localPosition": [0.16, -0.05, 0.05], "localRotationEuler": [0, 0, -15],
-                   "children": [{"name": "Tablet", "model": "Models/PC/tablet_v2_PC.fbx"}]}]},
-    {"name": "Factory", "model": "Models/PC/factory_v10_PC.fbx",
-     "attach": {"component": "ModularAvatarBoneProxy", "bone": "Hips"},
-     "localPosition": [0, -0.88, 0.38], "localRotationEuler": [0, 0, 0]}
-  ],
-  "switching": "TabletAttach (Int, 同期) 0=左手 1=右手 2=ホルスター。FXレイヤーが該当マウントだけを有効化する",
-  "components": [
-    {"type": "ModularAvatarMergeAnimator", "animator": "Animators/PocketMiner_FX.controller", "layer": "FX"},
-    {"type": "ModularAvatarParameters", "source": "GameDesign/phase1_parameters.json", "syncedBitsTotal": 42},
-    {"type": "ModularAvatarMenuInstaller", "menu": "Animators/PocketMiner_Menu.asset"}
+ "root": "PocketMiner",
+ "tabletMounts": "TabletMount_L/R/Holster (TabletAttachで切替, 各GripAdjustで微調整)",
+ "factoryPlacement": {
+  "method": "工場は1個だけ配置し、VRCParentConstraint のソース重みを切り替えて4つのアンカーに付け替える (コピーを増やさないのでポリゴン数は増えない)",
+  "select": "FactoryPlaceA/B (Bool x2, 同期) の2bitで選択",
+  "anchors": [
+   {
+    "name": "FactoryAnchor_Foot",
+    "bone": "Hips",
+    "adjust": {
+     "pos": [
+      0,
+      -0.88,
+      0.38
+     ],
+     "scale": 1.0
+    },
+    "label": "足元前方"
+   },
+   {
+    "name": "FactoryAnchor_Side",
+    "bone": "Hips",
+    "adjust": {
+     "pos": [
+      0.55,
+      -0.88,
+      0.15
+     ],
+     "scale": 1.8
+    },
+    "label": "横に大きく"
+   },
+   {
+    "name": "FactoryAnchor_Head",
+    "bone": "Head",
+    "adjust": {
+     "pos": [
+      0.28,
+      0.1,
+      0.05
+     ],
+     "scale": 0.45
+    },
+    "label": "頭の横に浮遊"
+   },
+   {
+    "name": "FactoryAnchor_Palm",
+    "bone": "RightHand",
+    "adjust": {
+     "pos": [
+      0,
+      0.04,
+      0.03
+     ],
+     "scale": 0.3
+    },
+    "label": "手のひら"
+   }
   ]
+ },
+ "components": [
+  {
+   "type": "ModularAvatarMergeAnimator",
+   "animator": "Animators/PocketMiner_FX.controller",
+   "layer": "FX"
+  },
+  {
+   "type": "ModularAvatarParameters",
+   "source": "GameDesign/phase1_parameters.json",
+   "syncedBitsTotal": 100
+  },
+  {
+   "type": "ModularAvatarMenuInstaller",
+   "menu": "Animators/PocketMiner_Menu.asset"
+  }
+ ]
 }

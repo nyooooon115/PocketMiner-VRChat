@@ -64,14 +64,21 @@ namespace PocketMiner.Editor
                 new Vector3(-0.01f, 0.03f, 0.02f), new Vector3(90f, 0f, 0f));
             CreateTabletMount(pm.transform, maBoneProxy, "TabletMount_Holster", HumanBodyBones.Hips,
                 new Vector3(0.16f, -0.05f, 0.05f), new Vector3(0f, 0f, -15f));
-            // --- Factory: hips via Bone Proxy (足元前方に展開する浮遊ジオラマ) ---
+            // --- Factory: 1 instance + 4 anchors, switched by a VRC Parent Constraint ---
+            // 配置プリセット (FactoryPlaceA/B の2bitで選択, 同期):
+            //   0 = 足元前方 (Hips), 1 = 横に大きく (Hips, 1.8倍), 2 = 頭の横に浮遊 (Head, 0.45倍), 3 = 手のひら (RightHand, 0.3倍)
+            // 位置の微調整は各アンカーの PositionAdjust をドラッグするだけ。
+            var anchors = new System.Collections.Generic.List<Transform>();
+            anchors.Add(CreateFactoryAnchor(pm.transform, maBoneProxy, "FactoryAnchor_Foot", HumanBodyBones.Hips,
+                new Vector3(0f, -0.88f, 0.38f), 1.0f));
+            anchors.Add(CreateFactoryAnchor(pm.transform, maBoneProxy, "FactoryAnchor_Side", HumanBodyBones.Hips,
+                new Vector3(0.55f, -0.88f, 0.15f), 1.8f));
+            anchors.Add(CreateFactoryAnchor(pm.transform, maBoneProxy, "FactoryAnchor_Head", HumanBodyBones.Head,
+                new Vector3(0.28f, 0.10f, 0.05f), 0.45f));
+            anchors.Add(CreateFactoryAnchor(pm.transform, maBoneProxy, "FactoryAnchor_Palm", HumanBodyBones.RightHand,
+                new Vector3(0f, 0.04f, 0.03f), 0.30f));
             var factory = InstantiateModel(FactoryPath, "Factory", pm.transform);
-            if (factory != null)
-            {
-                factory.transform.localPosition = new Vector3(0f, -0.88f, 0.38f);
-                var proxy = factory.AddComponent(maBoneProxy) as Component;
-                SetProp(proxy, "boneReference", HumanBodyBones.Hips);
-            }
+            if (factory != null) TryAddParentConstraint(factory, anchors);
             // --- FX Animator merge ---
             var fx = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(FxPath);
             if (fx != null)
@@ -114,6 +121,57 @@ namespace PocketMiner.Editor
             grip.transform.localPosition = pos;
             grip.transform.localRotation = Quaternion.Euler(rot);
             InstantiateModel(TabletPath, "Tablet", grip.transform);
+        }
+
+
+        static Transform CreateFactoryAnchor(Transform parent, Type maBoneProxy, string name, HumanBodyBones bone, Vector3 pos, float scale)
+        {
+            var anchor = new GameObject(name);
+            Undo.RegisterCreatedObjectUndo(anchor, "PocketMiner factory anchor");
+            anchor.transform.SetParent(parent, false);
+            var proxy = anchor.AddComponent(maBoneProxy) as Component;
+            SetProp(proxy, "boneReference", bone);
+            var adjust = new GameObject("PositionAdjust");
+            adjust.transform.SetParent(anchor.transform, false);
+            adjust.transform.localPosition = pos;
+            adjust.transform.localScale = Vector3.one * scale;
+            return adjust.transform;
+        }
+
+        // VRCParentConstraint をリフレクションで追加し、4アンカーをソースに登録する。
+        // SDK の型が見つからない場合は手動手順 (AVATAR_SETUP.md) を案内する。
+        static void TryAddParentConstraint(GameObject target, System.Collections.Generic.List<Transform> sources)
+        {
+            Type constraintType = null;
+            foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                constraintType = asm.GetType("VRC.SDK3.Avatars.Components.VRCParentConstraint");
+                if (constraintType != null) break;
+            }
+            if (constraintType == null)
+            {
+                Debug.LogWarning("[PocketMiner] VRCParentConstraint が見つかりません。Factory に手動で追加し、" +
+                                 "ソースに FactoryAnchor_* の PositionAdjust を登録してください (AVATAR_SETUP.md 参照)。");
+                return;
+            }
+            var comp = target.AddComponent(constraintType) as Component;
+            var so = new SerializedObject(comp);
+            var sourcesProp = so.FindProperty("Sources");
+            if (sourcesProp != null)
+            {
+                sourcesProp.arraySize = sources.Count;
+                for (int i = 0; i < sources.Count; i++)
+                {
+                    var elem = sourcesProp.GetArrayElementAtIndex(i);
+                    var tf = elem.FindPropertyRelative("SourceTransform");
+                    var wt = elem.FindPropertyRelative("Weight");
+                    if (tf != null) tf.objectReferenceValue = sources[i];
+                    if (wt != null) wt.floatValue = (i == 0) ? 1f : 0f;
+                }
+                so.ApplyModifiedProperties();
+            }
+            Debug.Log("[PocketMiner] Parent Constraint を追加しました。FX側で FactoryPlaceA/B に応じて " +
+                      "Sources の Weight を切り替える配線をしてください (AVATAR_SETUP.md 参照)。");
         }
 
         static GameObject InstantiateModel(string path, string name, Transform parent)

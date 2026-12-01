@@ -187,6 +187,22 @@
    "saved": true,
    "synced": true,
    "purpose": "現在エリア番号 (深層は継続, 255でキャップ)"
+  },
+  {
+   "name": "FactoryPlaceA",
+   "type": "Bool",
+   "default": false,
+   "saved": true,
+   "synced": true,
+   "purpose": "工場の配置プリセット選択 bit0 (FactoryPlaceBと組み合わせて4通り)"
+  },
+  {
+   "name": "FactoryPlaceB",
+   "type": "Bool",
+   "default": false,
+   "saved": true,
+   "synced": true,
+   "purpose": "工場の配置プリセット選択 bit1"
   }
  ],
  "animator_only_parameters": [
@@ -200,5 +216,5 @@
   "TickReq",
   "Ok"
  ],
- "_note": "synced bits total: 98/256 (ユーザーの上限100bit以内)"
+ "_note": "synced bits total: 100/256 (ユーザーの上限100bitちょうど)"
 }
