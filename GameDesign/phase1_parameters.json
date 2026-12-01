@@ -203,6 +203,38 @@
    "saved": true,
    "synced": true,
    "purpose": "工場のVR内位置調整 前後 -1..1 (→ -0.20..+0.80m)。メニューの4軸パペットで操作"
+  },
+  {
+   "name": "Fx_LifeMant",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": true,
+   "purpose": "生涯獲得の仮数 10-99 (125bit許可で復活)"
+  },
+  {
+   "name": "Fx_LifeExp",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": true,
+   "purpose": "生涯獲得の指数"
+  },
+  {
+   "name": "Fx_Area",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": true,
+   "purpose": "現在エリア番号 (深層は継続, 255でキャップ) (125bit許可で復活)"
+  },
+  {
+   "name": "Fx_ShowNumbers",
+   "type": "Bool",
+   "default": true,
+   "saved": true,
+   "synced": true,
+   "purpose": "フレンド向け数字・進捗表示のON/OFF (ショーケースの数字とバーを隠せる)"
   }
  ],
  "animator_only_parameters": [
@@ -216,5 +248,5 @@
   "TickReq",
   "Ok"
  ],
- "_note": "synced bits total: 100/256 (ユーザーの上限100bitちょうど)。生涯獲得とエリアの数字同期は、VR内位置調整float x3 と引き換えに廃止 (ランク/進捗バーで代替)"
+ "_note": "synced bits total: 125/256 (ユーザー上限125bitちょうど)"
 }
