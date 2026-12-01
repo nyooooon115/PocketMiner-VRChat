@@ -24,10 +24,17 @@ txt(1180,32,"82/120",28,OR)
 # left: ore inventory
 rr(16,104,330,520,fill=PANEL,outline=LINE)
 txt(36,120,"鉱石インベントリ",28,CY)
-ores=[("石炭",842,(90,90,95)),("鉄鉱石",517,(170,120,80)),("銅鉱石",233,(200,110,50)),("銀鉱石",96,(200,200,210)),("金鉱石",41,(250,200,40)),("クリスタル",7,(60,230,255))]
+ores=[("石炭",842,"coal"),("鉄鉱石",517,"iron"),("銅鉱石",233,"copper"),("銀鉱石",96,"silver"),("金鉱石",41,"gold"),("クリスタル",7,"crystal")]
+import os as _os
+ICON_DIR=_os.path.expanduser("~/workspace/PocketMiner-VRChat/Assets/PocketMiner/Icons")
 y=170
-for name,n,c in ores:
-    d.polygon([(56,y+16),(72,y),(88,y+16),(72,y+32)], fill=c, outline=(230,230,230))
+for name,n,key in ores:
+    ip=f"{ICON_DIR}/ore_{key}.png"
+    if _os.path.exists(ip):
+        ic=Image.open(ip).resize((44,44))
+        img.paste(ic,(38,y-6),ic)
+    else:
+        d.polygon([(56,y+16),(72,y),(88,y+16),(72,y+32)], fill=(150,150,150), outline=(230,230,230))
     txt(104,y+2,name,26); txt(320,y+2,f"{n:,}",26,(255,215,80),anchor="ra")
     y+=62
 rr(36,548,290,56,fill=(120,50,0),outline=OR)
