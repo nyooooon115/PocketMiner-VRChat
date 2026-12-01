@@ -21,19 +21,19 @@
     {
       "id": "silver",
       "name": "銀鉱石",
-      "sell": 25,
+      "sell": 30,
       "unlock_area": 2
     },
     {
       "id": "gold",
       "name": "金鉱石",
-      "sell": 55,
+      "sell": 75,
       "unlock_area": 3
     },
     {
       "id": "crystal",
       "name": "クリスタル原石",
-      "sell": 120,
+      "sell": 200,
       "unlock_area": 4
     }
   ],
@@ -42,7 +42,7 @@
       "id": "miner",
       "name": "採掘機",
       "base_cost": 250,
-      "cost_mult": 1.73,
+      "cost_mult": 1.68,
       "power": -2,
       "effect": "ore_per_sec +2 per level, compounding +6%/level"
     },
@@ -58,7 +58,7 @@
       "id": "conveyor",
       "name": "ベルトコンベア",
       "base_cost": 600,
-      "cost_mult": 1.68,
+      "cost_mult": 1.63,
       "power": -1,
       "effect": "auto_sell rate +10%"
     },
@@ -74,7 +74,7 @@
       "id": "drone",
       "name": "採掘ドローン",
       "base_cost": 4000,
-      "cost_mult": 1.83,
+      "cost_mult": 1.76,
       "power": -4,
       "effect": "ore_per_sec +12 per level"
     },
@@ -82,7 +82,7 @@
       "id": "storage",
       "name": "倉庫",
       "base_cost": 500,
-      "cost_mult": 1.63,
+      "cost_mult": 1.58,
       "power": 0,
       "effect": "storage cap x1.5"
     },
@@ -99,123 +99,183 @@
   "research": [
     {
       "id": "R01",
-      "name": "効率採掘I",
-      "cost": 1500,
-      "effect": "採掘+25%"
+      "line": "採掘",
+      "tier": 1,
+      "name": "採掘技術I",
+      "cost": 5000,
+      "effect": "採掘 +15%",
+      "requires": null
     },
     {
       "id": "R02",
-      "name": "効率採掘II",
-      "cost": 6000,
-      "effect": "採掘+25%"
+      "line": "採掘",
+      "tier": 2,
+      "name": "採掘技術II",
+      "cost": 8500,
+      "effect": "採掘 +15%",
+      "requires": "R01"
     },
     {
       "id": "R03",
-      "name": "精錬効率I",
-      "cost": 2500,
-      "effect": "精錬速度+25%"
+      "line": "採掘",
+      "tier": 3,
+      "name": "採掘技術III",
+      "cost": 14450,
+      "effect": "採掘 +15%",
+      "requires": "R02"
     },
     {
       "id": "R04",
-      "name": "精錬効率II",
-      "cost": 10000,
-      "effect": "精錬速度+25%"
+      "line": "採掘",
+      "tier": 4,
+      "name": "採掘技術IV",
+      "cost": 24565,
+      "effect": "採掘 +15%",
+      "requires": "R03"
     },
     {
       "id": "R05",
-      "name": "省電力回路",
-      "cost": 3500,
-      "effect": "消費電力-15%"
+      "line": "採掘",
+      "tier": 5,
+      "name": "採掘キーストーン",
+      "cost": 41760,
+      "effect": "確定採掘 +50%",
+      "requires": "R04"
     },
     {
       "id": "R06",
-      "name": "高出力発電",
-      "cost": 12500,
-      "effect": "発電+50%"
+      "line": "精錬",
+      "tier": 1,
+      "name": "精錬技術I",
+      "cost": 70993,
+      "effect": "精錬 +15%",
+      "requires": null
     },
     {
       "id": "R07",
-      "name": "自動売却AI",
-      "cost": 4500,
-      "effect": "自動売却100%"
+      "line": "精錬",
+      "tier": 2,
+      "name": "精錬技術II",
+      "cost": 120688,
+      "effect": "精錬 +15%",
+      "requires": "R06"
     },
     {
       "id": "R08",
-      "name": "合金精錬",
-      "cost": 20000,
-      "effect": "鉄->合金 解放"
+      "line": "精錬",
+      "tier": 3,
+      "name": "精錬技術III",
+      "cost": 205169,
+      "effect": "精錬 +15%",
+      "requires": "R07"
     },
     {
       "id": "R09",
-      "name": "深層ドリル",
-      "cost": 30000,
-      "effect": "エリア採掘速度+50%"
+      "line": "精錬",
+      "tier": 4,
+      "name": "精錬技術IV",
+      "cost": 348788,
+      "effect": "精錬 +15%",
+      "requires": "R08"
     },
     {
       "id": "R10",
-      "name": "ドローン制御",
-      "cost": 40000,
-      "effect": "ドローン+50%"
+      "line": "精錬",
+      "tier": 5,
+      "name": "精錬キーストーン",
+      "cost": 592939,
+      "effect": "インゴット売値 x2",
+      "requires": "R09"
     },
     {
       "id": "R11",
-      "name": "量子倉庫",
-      "cost": 50000,
-      "effect": "容量x3"
+      "line": "物流",
+      "tier": 1,
+      "name": "物流技術I",
+      "cost": 1007997,
+      "effect": "物流 +15%",
+      "requires": null
     },
     {
       "id": "R12",
-      "name": "クリスタル共鳴",
-      "cost": 75000,
-      "effect": "クリスタル価格x2"
+      "line": "物流",
+      "tier": 2,
+      "name": "物流技術II",
+      "cost": 1713595,
+      "effect": "物流 +15%",
+      "requires": "R11"
     },
     {
       "id": "R13",
-      "name": "惑星探査",
-      "cost": 100000,
-      "effect": "移転ボーナス+20%"
+      "line": "物流",
+      "tier": 3,
+      "name": "物流技術III",
+      "cost": 2913111,
+      "effect": "物流 +15%",
+      "requires": "R12"
     },
     {
       "id": "R14",
-      "name": "ナノ精錬",
-      "cost": 150000,
-      "effect": "精錬速度x2"
+      "line": "物流",
+      "tier": 4,
+      "name": "物流技術IV",
+      "cost": 4952289,
+      "effect": "物流 +15%",
+      "requires": "R13"
     },
     {
       "id": "R15",
-      "name": "反物質触媒",
-      "cost": 250000,
-      "effect": "全生産+50%"
+      "line": "物流",
+      "tier": 5,
+      "name": "物流キーストーン",
+      "cost": 8418891,
+      "effect": "倉庫上限 x3",
+      "requires": "R14"
     },
     {
       "id": "R16",
-      "name": "恒星炉",
-      "cost": 400000,
-      "effect": "精錬で電力消費なし"
+      "line": "電力",
+      "tier": 1,
+      "name": "電力技術I",
+      "cost": 14312115,
+      "effect": "電力 +15%",
+      "requires": null
     },
     {
       "id": "R17",
-      "name": "軌道エレベーター",
-      "cost": 600000,
-      "effect": "移転条件緩和"
+      "line": "電力",
+      "tier": 2,
+      "name": "電力技術II",
+      "cost": 24330596,
+      "effect": "電力 +15%",
+      "requires": "R16"
     },
     {
       "id": "R18",
-      "name": "ダークマター採掘",
-      "cost": 1000000,
-      "effect": "最上位鉱石解放"
+      "line": "電力",
+      "tier": 3,
+      "name": "電力技術III",
+      "cost": 41362013,
+      "effect": "電力 +15%",
+      "requires": "R17"
     },
     {
       "id": "R19",
-      "name": "テラフォーミング",
-      "cost": 1750000,
-      "effect": "全生産x2"
+      "line": "電力",
+      "tier": 4,
+      "name": "電力技術IV",
+      "cost": 70315422,
+      "effect": "電力 +15%",
+      "requires": "R18"
     },
     {
       "id": "R20",
-      "name": "銀河経済学",
-      "cost": 2500000,
-      "effect": "売却価格x2"
+      "line": "電力",
+      "tier": 5,
+      "name": "電力キーストーン",
+      "cost": 119536218,
+      "effect": "消費電力 -30%",
+      "requires": "R19"
     }
   ],
   "areas": [
@@ -228,240 +288,330 @@
     {
       "id": 1,
       "name": "鉄鉱脈",
-      "unlock_cost": 20000,
+      "unlock_cost": 12000,
       "ore_tier": 1
     },
     {
       "id": 2,
       "name": "銅銀鉱山",
-      "unlock_cost": 160000,
+      "unlock_cost": 100000,
       "ore_tier": 2
     },
     {
       "id": 3,
       "name": "金鉱山",
-      "unlock_cost": 1000000,
+      "unlock_cost": 650000,
       "ore_tier": 3
     },
     {
       "id": 4,
       "name": "クリスタル洞窟",
-      "unlock_cost": 5000000,
+      "unlock_cost": 3000000,
       "ore_tier": 4
     }
   ],
   "achievements": [
     {
       "id": "A01",
-      "name": "実績1",
-      "condition": "初売却"
+      "category": "採掘",
+      "tier": 1,
+      "name": "採掘の証 1",
+      "condition": "鉱石採掘数 100",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A02",
-      "name": "実績2",
-      "condition": "鉱石100個"
+      "category": "採掘",
+      "tier": 2,
+      "name": "採掘の証 2",
+      "condition": "鉱石採掘数 10000",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A03",
-      "name": "実績3",
-      "condition": "鉱石10000個"
+      "category": "採掘",
+      "tier": 3,
+      "name": "採掘の証 3",
+      "condition": "鉱石採掘数 1000000",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A04",
-      "name": "実績4",
-      "condition": "設備10台"
+      "category": "採掘",
+      "tier": 4,
+      "name": "採掘の証 4",
+      "condition": "鉱石採掘数 100000000",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A05",
-      "name": "実績5",
-      "condition": "設備50台"
+      "category": "採掘",
+      "tier": 5,
+      "name": "採掘の証 5",
+      "condition": "鉱石採掘数 10000000000",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A06",
-      "name": "実績6",
-      "condition": "レベル10到達"
+      "category": "採掘",
+      "tier": 6,
+      "name": "採掘の証 6",
+      "condition": "鉱石採掘数 1000000000000",
+      "reward": "全体収入 +2% / シャード +5"
     },
     {
       "id": "A07",
-      "name": "実績7",
-      "condition": "レベル30到達"
+      "category": "売上",
+      "tier": 1,
+      "name": "売上の証 1",
+      "condition": "生涯売上 1000",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A08",
-      "name": "実績8",
-      "condition": "初精錬"
+      "category": "売上",
+      "tier": 2,
+      "name": "売上の証 2",
+      "condition": "生涯売上 100000",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A09",
-      "name": "実績9",
-      "condition": "精錬1000回"
+      "category": "売上",
+      "tier": 3,
+      "name": "売上の証 3",
+      "condition": "生涯売上 10000000",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A10",
-      "name": "実績10",
-      "condition": "電力黒字"
+      "category": "売上",
+      "tier": 4,
+      "name": "売上の証 4",
+      "condition": "生涯売上 1000000000",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A11",
-      "name": "実績11",
-      "condition": "エリア2解放"
+      "category": "売上",
+      "tier": 5,
+      "name": "売上の証 5",
+      "condition": "生涯売上 100000000000",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A12",
-      "name": "実績12",
-      "condition": "エリア3解放"
+      "category": "売上",
+      "tier": 6,
+      "name": "売上の証 6",
+      "condition": "生涯売上 10000000000000",
+      "reward": "全体収入 +2% / シャード +5"
     },
     {
       "id": "A13",
-      "name": "実績13",
-      "condition": "エリア4解放"
+      "category": "設備",
+      "tier": 1,
+      "name": "設備の証 1",
+      "condition": "設備合計Lv 10",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A14",
-      "name": "実績14",
-      "condition": "エリア5解放"
+      "category": "設備",
+      "tier": 2,
+      "name": "設備の証 2",
+      "condition": "設備合計Lv 50",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A15",
-      "name": "実績15",
-      "condition": "所持金1万"
+      "category": "設備",
+      "tier": 3,
+      "name": "設備の証 3",
+      "condition": "設備合計Lv 100",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A16",
-      "name": "実績16",
-      "condition": "所持金100万"
+      "category": "設備",
+      "tier": 4,
+      "name": "設備の証 4",
+      "condition": "設備合計Lv 150",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A17",
-      "name": "実績17",
-      "condition": "所持金1億"
+      "category": "設備",
+      "tier": 5,
+      "name": "設備の証 5",
+      "condition": "設備合計Lv 200",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A18",
-      "name": "実績18",
-      "condition": "ドローン初購入"
+      "category": "設備",
+      "tier": 6,
+      "name": "設備の証 6",
+      "condition": "設備合計Lv 210",
+      "reward": "全体収入 +2% / シャード +5"
     },
     {
       "id": "A19",
-      "name": "実績19",
-      "condition": "研究5件"
+      "category": "転生",
+      "tier": 1,
+      "name": "転生の証 1",
+      "condition": "転生回数 1",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A20",
-      "name": "実績20",
-      "condition": "研究10件"
+      "category": "転生",
+      "tier": 2,
+      "name": "転生の証 2",
+      "condition": "転生回数 2",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A21",
-      "name": "実績21",
-      "condition": "研究20件"
+      "category": "転生",
+      "tier": 3,
+      "name": "転生の証 3",
+      "condition": "転生回数 3",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A22",
-      "name": "実績22",
-      "condition": "初移転"
+      "category": "転生",
+      "tier": 4,
+      "name": "転生の証 4",
+      "condition": "転生回数 5",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A23",
-      "name": "実績23",
-      "condition": "移転3回"
+      "category": "転生",
+      "tier": 5,
+      "name": "転生の証 5",
+      "condition": "転生回数 7",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A24",
-      "name": "実績24",
-      "condition": "移転5回"
+      "category": "転生",
+      "tier": 6,
+      "name": "転生の証 6",
+      "condition": "転生回数 10",
+      "reward": "全体収入 +2% / シャード +5"
     },
     {
       "id": "A25",
-      "name": "実績25",
-      "condition": "移転10回"
+      "category": "契約",
+      "tier": 1,
+      "name": "契約の証 1",
+      "condition": "契約完了数 1",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A26",
-      "name": "実績26",
-      "condition": "24時間分生産"
+      "category": "契約",
+      "tier": 2,
+      "name": "契約の証 2",
+      "condition": "契約完了数 10",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A27",
-      "name": "実績27",
-      "condition": "クリスタル初入手"
+      "category": "契約",
+      "tier": 3,
+      "name": "契約の証 3",
+      "condition": "契約完了数 50",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A28",
-      "name": "実績28",
-      "condition": "金100個売却"
+      "category": "契約",
+      "tier": 4,
+      "name": "契約の証 4",
+      "condition": "契約完了数 150",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A29",
-      "name": "実績29",
-      "condition": "無借金経営"
+      "category": "契約",
+      "tier": 5,
+      "name": "契約の証 5",
+      "condition": "契約完了数 400",
+      "reward": "全体収入 +2%"
     },
     {
       "id": "A30",
-      "name": "実績30",
-      "condition": "工場フル稼働"
+      "category": "契約",
+      "tier": 6,
+      "name": "契約の証 6",
+      "condition": "契約完了数 1000",
+      "reward": "全体収入 +2% / シャード +5"
     }
   ],
   "prestige": [
     {
       "tier": 1,
       "name": "惑星移転 1",
-      "required_money": 1000000,
-      "bonus_mult": 1.5
+      "required_money": 300000,
+      "bonus_mult": 2.0
     },
     {
       "tier": 2,
       "name": "惑星移転 2",
-      "required_money": 10000000,
-      "bonus_mult": 2.0
+      "required_money": 1500000,
+      "bonus_mult": 3.0
     },
     {
       "tier": 3,
       "name": "惑星移転 3",
-      "required_money": 20000000,
-      "bonus_mult": 2.5
+      "required_money": 6000000,
+      "bonus_mult": 4.5
     },
     {
       "tier": 4,
       "name": "惑星移転 4",
-      "required_money": 200000000,
-      "bonus_mult": 3.0
+      "required_money": 25000000,
+      "bonus_mult": 6.75
     },
     {
       "tier": 5,
       "name": "惑星移転 5",
-      "required_money": 2000000000,
-      "bonus_mult": 3.5
+      "required_money": 100000000,
+      "bonus_mult": 10.125
     },
     {
       "tier": 6,
       "name": "惑星移転 6",
-      "required_money": 20000000000,
-      "bonus_mult": 4.0
+      "required_money": 400000000,
+      "bonus_mult": 15.1875
     },
     {
       "tier": 7,
       "name": "惑星移転 7",
-      "required_money": 200000000000,
-      "bonus_mult": 4.5
+      "required_money": 1500000000,
+      "bonus_mult": 22.78125
     },
     {
       "tier": 8,
       "name": "惑星移転 8",
-      "required_money": 2000000000000,
-      "bonus_mult": 5.0
+      "required_money": 5000000000,
+      "bonus_mult": 34.171875
     },
     {
       "tier": 9,
       "name": "惑星移転 9",
-      "required_money": 20000000000000,
-      "bonus_mult": 5.5
+      "required_money": 15000000000,
+      "bonus_mult": 51.2578125
     },
     {
       "tier": 10,
       "name": "惑星移転 10",
-      "required_money": 200000000000000,
-      "bonus_mult": 6.0
+      "required_money": 50000000000,
+      "bonus_mult": 76.88671875
     }
   ],
   "smelting": [

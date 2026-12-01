@@ -5,7 +5,16 @@
     "first_deep_cost": 5000000,
     "cost_growth": 8.0,
     "ore_sell_growth_per_tier": 2.2,
-    "ore_names_cycle": ["プラチナ鉱石","ミスリル鉱石","アダマン鉱石","オリハルコン","星核結晶","ダークマター塊","反物質鉱石","時空結晶"],
+    "ore_names_cycle": [
+      "プラチナ鉱石",
+      "ミスリル鉱石",
+      "アダマン鉱石",
+      "オリハルコン",
+      "星核結晶",
+      "ダークマター塊",
+      "反物質鉱石",
+      "時空結晶"
+    ],
     "formula": "cost(N) = 5,000,000 * 8^(N-6) for N>=6; top ore sell = 120 * 2.2^(N-5)"
   },
   "galactic_shards": {
@@ -19,25 +28,100 @@
     }
   },
   "shard_upgrades": [
-    {"id":"prod","name":"生産ブースト","base_cost":1,"cost_growth":1.8,"effect":"+15% all production per level","max_level":null},
-    {"id":"sell","name":"売却ブースト","base_cost":1,"cost_growth":1.8,"effect":"+15% sell prices per level","max_level":null},
-    {"id":"power","name":"電力ブースト","base_cost":2,"cost_growth":2.0,"effect":"+10% power capacity per level","max_level":null},
-    {"id":"start","name":"再出発ブースト","base_cost":2,"cost_growth":2.2,"effect":"start each run with +2 miner levels per level","max_level":null},
-    {"id":"shard","name":"シャード共鳴","base_cost":5,"cost_growth":2.5,"effect":"+20% shards earned per level","max_level":null},
-    {"id":"auto","name":"自動化ブースト","base_cost":3,"cost_growth":2.0,"effect":"+10% smelt speed per level","max_level":null}
+    {
+      "id": "prod",
+      "name": "生産ブースト",
+      "base_cost": 1,
+      "cost_growth": 1.8,
+      "effect": "+15% all production per level",
+      "max_level": null
+    },
+    {
+      "id": "sell",
+      "name": "売却ブースト",
+      "base_cost": 1,
+      "cost_growth": 1.8,
+      "effect": "+15% sell prices per level",
+      "max_level": null
+    },
+    {
+      "id": "power",
+      "name": "電力ブースト",
+      "base_cost": 2,
+      "cost_growth": 2.0,
+      "effect": "+10% power capacity per level",
+      "max_level": null
+    },
+    {
+      "id": "start",
+      "name": "再出発ブースト",
+      "base_cost": 2,
+      "cost_growth": 2.2,
+      "effect": "start each run with +2 miner levels per level",
+      "max_level": null
+    },
+    {
+      "id": "shard",
+      "name": "シャード共鳴",
+      "base_cost": 5,
+      "cost_growth": 2.5,
+      "effect": "+20% shards earned per level",
+      "max_level": null
+    },
+    {
+      "id": "auto",
+      "name": "自動化ブースト",
+      "base_cost": 3,
+      "cost_growth": 2.0,
+      "effect": "+10% smelt speed per level",
+      "max_level": null
+    }
   ],
   "repeatable_research": [
-    {"id":"XR1","name":"採掘最適化 (反復)","base_cost":1000000,"cost_growth":3.0,"effect":"+10% production per level"},
-    {"id":"XR2","name":"市場分析 (反復)","base_cost":1000000,"cost_growth":3.0,"effect":"+10% sell prices per level"},
-    {"id":"XR3","name":"送電最適化 (反復)","base_cost":2000000,"cost_growth":3.5,"effect":"+8% power capacity per level"},
-    {"id":"XR4","name":"精錬最適化 (反復)","base_cost":2000000,"cost_growth":3.5,"effect":"+10% smelt speed per level"}
+    {
+      "id": "XR1",
+      "name": "採掘最適化 (反復)",
+      "base_cost": 1000000,
+      "cost_growth": 3.0,
+      "effect": "+10% production per level"
+    },
+    {
+      "id": "XR2",
+      "name": "市場分析 (反復)",
+      "base_cost": 1000000,
+      "cost_growth": 3.0,
+      "effect": "+10% sell prices per level"
+    },
+    {
+      "id": "XR3",
+      "name": "送電最適化 (反復)",
+      "base_cost": 2000000,
+      "cost_growth": 3.5,
+      "effect": "+8% power capacity per level"
+    },
+    {
+      "id": "XR4",
+      "name": "精錬最適化 (反復)",
+      "base_cost": 2000000,
+      "cost_growth": 3.5,
+      "effect": "+10% smelt speed per level"
+    }
   ],
   "contracts": {
     "_note": "Endless delivery contracts, generated deterministically. Deliver X of current top ore -> bonus money + occasional shard. New contract appears immediately after completion, scaling forever.",
-    "qty_base": 50, "qty_growth": 1.35, "reward_money_mult_of_cargo_value": 3.0, "shard_every_n_contracts": 5
+    "qty_base": 50,
+    "qty_growth": 1.35,
+    "reward_money_mult_of_cargo_value": 1.5,
+    "shard_every_n_contracts": 5,
+    "shard_per_completion": "1-3 (random)",
+    "streak_bonus": "+5% permanent income per 10 consecutive completions, max +25%"
   },
   "milestone_achievements": {
     "_note": "Generated series, never ends: thresholds at 10^k and 5*10^k for lifetime earned / ores mined / contracts done / prestige count milestones every 5.",
-    "series": ["lifetime_earned","ores_mined","contracts_done"]
+    "series": [
+      "lifetime_earned",
+      "ores_mined",
+      "contracts_done"
+    ]
   }
 }

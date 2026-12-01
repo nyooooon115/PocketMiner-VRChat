@@ -98,6 +98,14 @@
       "default": 1,
       "saved": true,
       "synced": true
+    },
+    {
+      "name": "OreTier",
+      "type": "Int",
+      "default": 0,
+      "saved": false,
+      "synced": false,
+      "_note": "改善5: コンベア灯色/Emission制御用 (ローカル演出)"
     }
   ],
   "animator_only_parameters": [

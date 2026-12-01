@@ -1,6 +1,6 @@
 {
   "cap_usd": 5.0,
-  "spent_usd": 0.6348824,
+  "spent_usd": 0.7119264,
   "entries": [
     {
       "ts": "2026-12-01",
@@ -90,7 +90,15 @@
       "out": 12942,
       "usd": 0.13346,
       "task": "L2 detail pass script retry (compact, 16k)"
+    },
+    {
+      "ts": "2026-12-01T01:23:53.922694Z",
+      "tier": "top",
+      "in": 1116,
+      "out": 3629,
+      "usd": 0.07704399999999999,
+      "task": "Quality improvements 2-5 (Opus)"
     }
   ],
-  "api_calls": 11
+  "api_calls": 12
 }

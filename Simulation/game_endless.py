@@ -31,11 +31,13 @@ class Endless:
         self.areas = 1; self.prestige = 0; self.shards = 0
         self.shard_levels = {u["id"]: 0 for u in ENDLESS["shard_upgrades"]}
         self.xr_levels = {r["id"]: 0 for r in ENDLESS["repeatable_research"]}
-        self.contracts_done = 0; self.contract = None; self.ores_mined = 0.0
+        self.contracts_done = 0; self.contract = None; self.ores_mined = 0.0; self.max_areas = 1
         self._new_contract()
     # multipliers
+    def streak_mult(self):
+        return 1.0 + 0.05 * min(5, self.contracts_done // 10)  # Opus #4: streak bonus, max +25%
     def prod_mult(self):
-        m = 1.0
+        m = 1.0 * self.streak_mult()
         if self.prestige: m *= CONTENT["prestige"][min(self.prestige,10)-1]["bonus_mult"] if self.prestige<=10 else 1+0.5*self.prestige
         m *= 1.15 ** self.shard_levels["prod"]
         m *= 1.10 ** self.xr_levels["XR1"]
@@ -71,14 +73,13 @@ class Endless:
             if self.contract["progress"] >= self.contract["qty"]:
                 reward = self.contract["qty"] * top_ore_sell(self.areas) * ENDLESS["contracts"]["reward_money_mult_of_cargo_value"] * self.sell_mult()
                 self.earn(reward); self.contracts_done += 1
-                if self.contracts_done % ENDLESS["contracts"]["shard_every_n_contracts"] == 0:
-                    self.shards += int(1 * self.shard_gain_mult())
+                self.shards += int(self.rng.randint(1, 3) * self.shard_gain_mult())  # Opus #2/#4: shards 1-3 per contract
                 self._new_contract()
         self.earn(mined * top_ore_sell(self.areas) * self.sell_mult())
     def buy_next_area(self):
         cost = area_unlock_cost(self.areas)
         if self.money < cost: return False
-        self.money -= cost; self.areas += 1; return True
+        self.money -= cost; self.areas += 1; self.max_areas = max(self.max_areas, self.areas); return True
     def do_prestige(self):
         req_idx = min(self.prestige, len(CONTENT["prestige"])-1)
         req = CONTENT["prestige"][req_idx]["required_money"] * (100 ** max(0, self.prestige-9))  # beyond tier10: x100 per extra tier

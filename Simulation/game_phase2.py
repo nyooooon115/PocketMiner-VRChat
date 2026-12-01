@@ -13,19 +13,21 @@ class Phase2:
         self.area=0; self.research=set(); self.prestige_tier=0; self.total_earned=0.0; self.lifetime_earned=0.0
     @property
     def prestige_mult(self): return 1.0 if self.prestige_tier==0 else CONTENT["prestige"][self.prestige_tier-1]["bonus_mult"]
+    BASE_CAP = 15  # Opus #2: base capacity so early game is not power-starved
     def power(self):
-        cap=sum(e["power"]*self.levels[e["id"]] for e in CONTENT["equipment"] if e["power"]>0)
+        cap=self.BASE_CAP + sum(e["power"]*self.levels[e["id"]] for e in CONTENT["equipment"] if e["power"]>0)
         use=sum(-e["power"]*self.levels[e["id"]] for e in CONTENT["equipment"] if e["power"]<0)
         return cap, use
     def ore_per_sec(self):
         # tuned v2: miner 1/level with +2%/level compounding, drone 6/level (v1 was runaway: all content in 0.3h)
-        base=self.levels["miner"]*1*(1.015**self.levels["miner"]) + self.levels["drone"]*6
+        def milestone(lv): return 2 ** ((lv>=10) + (lv>=20) + (lv>=30))  # Opus #2: x2 at Lv10/20/30
+        base=self.levels["miner"]*1*(1.015**self.levels["miner"])*milestone(self.levels["miner"]) + self.levels["drone"]*6*milestone(self.levels["drone"])
         return base*self.prestige_mult
     def tick(self, seconds):
         cap,use=self.power()
         # Brownout rule (design fix, 2026-12-01): deficit scales efficiency instead of full halt.
         # A full halt soft-locks the game (no income -> cannot buy a generator). Efficiency = cap/use.
-        eff = 1.0 if use<=cap or use==0 else cap/use
+        eff = 1.0 if use<=cap or use==0 else max(0.4, cap/use)  # Opus #2: brownout floor 0.4 (anti-softlock)
         seconds = seconds*eff
         tier_ore=CONTENT["ores"][min(self.area+1, len(CONTENT["ores"])-1)]
         # mine current area's top ore + base coal mix (simple model: top ore only)

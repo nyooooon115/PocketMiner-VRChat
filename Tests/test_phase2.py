@@ -6,12 +6,18 @@ def test_content_counts():
     assert len(CONTENT["areas"])==5 and len(CONTENT["achievements"])==30 and len(CONTENT["prestige"])==10
     assert CONTENT["equipment_max_level"]==30
 def test_power_gate():
-    # brownout: deficit reduces efficiency to cap/use, never a full halt (soft-lock prevention)
-    g=Phase2(); g.levels["miner"]=10  # use 20, cap 10 -> eff 0.5
-    full=Phase2(); full.levels["miner"]=10; full.levels["generator"]=2  # cap 20, no deficit
+    # brownout: deficit reduces efficiency to cap/use with a 0.4 floor, never a full halt.
+    # BASE_CAP=15: miner20 -> use 40, cap 25 -> eff 0.625. Full: generator3 -> cap 45, no deficit.
+    g=Phase2(); g.levels["miner"]=20
+    full=Phase2(); full.levels["miner"]=20; full.levels["generator"]=3
     g.tick(60); full.tick(60)
     assert 0 < g.ore["iron"] < full.ore["iron"]
-    assert abs(g.ore["iron"] - full.ore["iron"]*0.5) < 1.0
+    assert abs(g.ore["iron"] - full.ore["iron"]*0.625) < 1.5
+    # floor: extreme deficit (use 100 vs cap 25 -> raw 0.25) is floored to 0.4
+    g2=Phase2(); g2.levels["miner"]=30; g2.levels["drone"]=10
+    f2=Phase2(); f2.levels["miner"]=30; f2.levels["drone"]=10; f2.levels["generator"]=9  # cap 105 >= use 100
+    g2.tick(60); f2.tick(60)
+    assert abs(g2.ore["iron"] - f2.ore["iron"]*0.4) < 2.0
 def test_smelting_conservation():
     g=Phase2(); g.levels["smelter"]=1; g.levels["miner"]=0; g.ore["iron"]=10; g.tick(3)  # miner=0 isolates smelting from mining
     assert g.ingots.get("iron_ingot",0)==3 and g.ore["iron"]==4

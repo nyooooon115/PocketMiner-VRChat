@@ -14,7 +14,7 @@ def test_prestige_beyond_10():
     g=Endless(); g.run_earned=10**18; assert g.do_prestige()
     g.run_earned=10**20; assert g.do_prestige()  # tiers continue past 10 via formula
 def test_long():
-    g=simulate(200); assert g.areas>5 and g.prestige>=1
+    g=simulate(200); assert g.max_areas>5 and g.prestige>=1  # max_areas: prestige resets make the final snapshot misleading
 if __name__=="__main__":
     test_scaling_monotonic(); test_overflow_conversion(); test_contracts(); test_prestige_beyond_10(); test_long()
     print("ENDLESS TESTS PASSED")
