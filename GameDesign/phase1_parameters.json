@@ -69,7 +69,8 @@
    "type": "Int",
    "default": 0,
    "saved": true,
-   "synced": true
+   "synced": true,
+   "packing": "bits0-2: RankTier(0-7), bits3-7: 予備"
   },
   {
    "name": "UI_Buy",
@@ -114,6 +115,14 @@
    "saved": true,
    "synced": true,
    "_note": "転生テーマ番号 (0-5+)。工場の配色テーマを他プレイヤーにも共有する"
+  },
+  {
+   "name": "Fx_Theme",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": true,
+   "purpose": "表示テーマ手動選択 0=標準 1=ラスト 2=アイス 3=トキシック 4=ラヴァ 5=ゴールド 6=未来(シャード解放)。Animatorで解放分にクランプ"
   }
  ],
  "animator_only_parameters": [
