@@ -1,131 +1,131 @@
 {
-  "_source": "L1 review (2026-12-01) minimal Phase1 set, 4 limbs base-100",
-  "expression_parameters": [
-    {
-      "name": "C0",
-      "type": "Int",
-      "default": 0,
-      "saved": true,
-      "synced": false
-    },
-    {
-      "name": "C1",
-      "type": "Int",
-      "default": 0,
-      "saved": true,
-      "synced": false
-    },
-    {
-      "name": "C2",
-      "type": "Int",
-      "default": 0,
-      "saved": true,
-      "synced": false
-    },
-    {
-      "name": "C3",
-      "type": "Int",
-      "default": 0,
-      "saved": true,
-      "synced": false
-    },
-    {
-      "name": "P0",
-      "type": "Int",
-      "default": 1,
-      "saved": true,
-      "synced": false
-    },
-    {
-      "name": "P1",
-      "type": "Int",
-      "default": 0,
-      "saved": true,
-      "synced": false
-    },
-    {
-      "name": "LvA",
-      "type": "Int",
-      "default": 0,
-      "saved": true,
-      "synced": false
-    },
-    {
-      "name": "LvB",
-      "type": "Int",
-      "default": 0,
-      "saved": true,
-      "synced": false
-    },
-    {
-      "name": "Fx_Tier",
-      "type": "Int",
-      "default": 0,
-      "saved": true,
-      "synced": true
-    },
-    {
-      "name": "Fx_Flags",
-      "type": "Int",
-      "default": 0,
-      "saved": true,
-      "synced": true
-    },
-    {
-      "name": "UI_Buy",
-      "type": "Int",
-      "default": 0,
-      "saved": false,
-      "synced": false
-    },
-    {
-      "name": "UI_Sell",
-      "type": "Int",
-      "default": 0,
-      "saved": false,
-      "synced": false
-    },
-    {
-      "name": "FactoryOpen",
-      "type": "Bool",
-      "default": 0,
-      "saved": true,
-      "synced": true
-    },
-    {
-      "name": "TabletShow",
-      "type": "Bool",
-      "default": 1,
-      "saved": true,
-      "synced": true
-    },
-    {
-      "name": "OreTier",
-      "type": "Int",
-      "default": 0,
-      "saved": false,
-      "synced": false,
-      "_note": "改善5: コンベア灯色/Emission制御用 (ローカル演出)"
-    },
-    {
-      "name": "Fx_Prestige",
-      "type": "Int",
-      "default": 0,
-      "saved": true,
-      "synced": true,
-      "_note": "転生テーマ番号 (0-5+)。工場の配色テーマを他プレイヤーにも共有する"
-    }
-  ],
-  "animator_only_parameters": [
-    "T0",
-    "T1",
-    "T2",
-    "T3",
-    "T_Add",
-    "Op",
-    "Busy",
-    "TickReq",
-    "Ok"
-  ],
-  "_note": "Synced bits total = 18/256 (Fx_Tier 8 + Fx_Flags 8 + FactoryOpen 1 + TabletShow 1). UI_Sell added for menu. Bool params FactoryOpen/TabletShow are NOT yet in PocketMinerGenerator.cs embedded list (its PDef is Int-only) - TODO for Unity phase."
+ "_source": "L1 review (2026-12-01) minimal Phase1 set, 4 limbs base-100",
+ "expression_parameters": [
+  {
+   "name": "C0",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": false
+  },
+  {
+   "name": "C1",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": false
+  },
+  {
+   "name": "C2",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": false
+  },
+  {
+   "name": "C3",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": false
+  },
+  {
+   "name": "P0",
+   "type": "Int",
+   "default": 1,
+   "saved": true,
+   "synced": false
+  },
+  {
+   "name": "P1",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": false
+  },
+  {
+   "name": "LvA",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": false
+  },
+  {
+   "name": "LvB",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": false
+  },
+  {
+   "name": "Fx_Tier",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": true
+  },
+  {
+   "name": "Fx_Flags",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": true
+  },
+  {
+   "name": "UI_Buy",
+   "type": "Int",
+   "default": 0,
+   "saved": false,
+   "synced": false
+  },
+  {
+   "name": "UI_Sell",
+   "type": "Int",
+   "default": 0,
+   "saved": false,
+   "synced": false
+  },
+  {
+   "name": "FactoryOpen",
+   "type": "Bool",
+   "default": 0,
+   "saved": true,
+   "synced": true
+  },
+  {
+   "name": "TabletShow",
+   "type": "Bool",
+   "default": 1,
+   "saved": true,
+   "synced": true
+  },
+  {
+   "name": "OreTier",
+   "type": "Int",
+   "default": 0,
+   "saved": false,
+   "synced": false,
+   "_note": "改善5: コンベア灯色/Emission制御用 (ローカル演出)"
+  },
+  {
+   "name": "Fx_Prestige",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": true,
+   "_note": "転生テーマ番号 (0-5+)。工場の配色テーマを他プレイヤーにも共有する"
+  }
+ ],
+ "animator_only_parameters": [
+  "T0",
+  "T1",
+  "T2",
+  "T3",
+  "T_Add",
+  "Op",
+  "Busy",
+  "TickReq",
+  "Ok"
+ ],
+ "_note": "Synced bits total = 18/256 (Fx_Tier 8 + Fx_Flags 8 + FactoryOpen 1 + TabletShow 1). UI_Sell added for menu. Bool params FactoryOpen/TabletShow are NOT yet in PocketMinerGenerator.cs embedded list (its PDef is Int-only) - TODO for Unity phase."
 }
