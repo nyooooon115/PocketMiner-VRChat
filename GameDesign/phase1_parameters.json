@@ -131,6 +131,14 @@
    "saved": true,
    "synced": true,
    "purpose": "タブレットの取り付け先 0=左手 1=右手 2=ホルスター(腰)。FXレイヤーがマウントを切り替える"
+  },
+  {
+   "name": "Fx_ProgBar",
+   "type": "Int",
+   "default": 0,
+   "saved": true,
+   "synced": true,
+   "purpose": "次回転生までの進捗バー 0-10。ローカル計算して同期し、工場のショーケースパネルに表示 (フレンドにも見える)"
   }
  ],
  "animator_only_parameters": [
@@ -144,5 +152,5 @@
   "TickReq",
   "Ok"
  ],
- "_note": "synced bits total: 42/256 (Fx_Theme/TabletAttach追加後)"
+ "_note": "synced bits total: 50/256"
 }
