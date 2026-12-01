@@ -1,6 +1,6 @@
 {
   "cap_usd": 5.0,
-  "spent_usd": 0.2495604,
+  "spent_usd": 0.6348824,
   "entries": [
     {
       "ts": "2026-12-01",
@@ -66,7 +66,31 @@
       "out": 2103,
       "usd": 0.022254,
       "task": "Expressions Menu generator generation"
+    },
+    {
+      "ts": "2026-12-01T00:49:55.129846Z",
+      "tier": "top",
+      "in": 1978,
+      "out": 8000,
+      "usd": 0.167912,
+      "task": "Quality review (Opus) for $1 quality pass"
+    },
+    {
+      "ts": "2026-12-01T00:51:26.321456Z",
+      "tier": "mid",
+      "in": 1975,
+      "out": 8000,
+      "usd": 0.08395,
+      "task": "L2 detail pass script from Opus spec"
+    },
+    {
+      "ts": "2026-12-01T00:53:16.166270Z",
+      "tier": "mid",
+      "in": 2020,
+      "out": 12942,
+      "usd": 0.13346,
+      "task": "L2 detail pass script retry (compact, 16k)"
     }
   ],
-  "api_calls": 8
+  "api_calls": 11
 }
