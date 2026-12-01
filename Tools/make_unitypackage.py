@@ -275,7 +275,7 @@ folders = sorted(folders)
 
 with tarfile.open(OUT, "w:gz") as tf:
     # project root folder chain: Assets, Assets/PocketMiner
-    for folder in ["Assets", "Assets/PocketMiner"] + [f"Assets/PocketMiner/{f}" for f in folders]:
+    for folder in ["Assets/PocketMiner"] + [f"Assets/PocketMiner/{f}" for f in folders]:
         guid = uuid.uuid4().hex
         add_entry(tf, guid, "asset.meta", folder_meta(guid).encode())
         add_entry(tf, guid, "pathname", folder.encode())
