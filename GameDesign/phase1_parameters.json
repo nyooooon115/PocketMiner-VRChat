@@ -106,6 +106,14 @@
       "saved": false,
       "synced": false,
       "_note": "改善5: コンベア灯色/Emission制御用 (ローカル演出)"
+    },
+    {
+      "name": "Fx_Prestige",
+      "type": "Int",
+      "default": 0,
+      "saved": true,
+      "synced": true,
+      "_note": "転生テーマ番号 (0-5+)。工場の配色テーマを他プレイヤーにも共有する"
     }
   ],
   "animator_only_parameters": [
