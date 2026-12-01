@@ -1,0 +1,16 @@
+{
+  "root": "PocketMiner",
+  "children": [
+    {"name": "Tablet", "model": "Models/PC/tablet_v2_PC.fbx",
+     "attach": {"component": "ModularAvatarBoneProxy", "bone": "LeftHand"},
+     "localPosition": [0.01, 0.03, 0.02], "localRotationEuler": [90, 0, 0]},
+    {"name": "Factory", "model": "Models/PC/factory_v10_PC.fbx",
+     "attach": {"component": "ModularAvatarBoneProxy", "bone": "Hips"},
+     "localPosition": [0, -0.88, 0.38], "localRotationEuler": [0, 0, 0]}
+  ],
+  "components": [
+    {"type": "ModularAvatarMergeAnimator", "animator": "Animators/PocketMiner_FX.controller", "layer": "FX"},
+    {"type": "ModularAvatarParameters", "source": "GameDesign/phase1_parameters.json", "syncedBitsTotal": 34},
+    {"type": "ModularAvatarMenuInstaller", "menu": "Animators/PocketMiner_Menu.asset"}
+  ]
+}
