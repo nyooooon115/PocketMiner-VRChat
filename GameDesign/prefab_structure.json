@@ -68,11 +68,16 @@
   {
    "type": "ModularAvatarParameters",
    "source": "GameDesign/phase1_parameters.json",
-   "syncedBitsTotal": 100
+   "syncedBitsTotal": 125
   },
   {
    "type": "ModularAvatarMenuInstaller",
    "menu": "Animators/PocketMiner_Menu.asset"
   }
- ]
+ ],
+ "tapReaction": {
+  "sensor": "Factory の子 TapSensor に VRCContactReceiver (allowSelf=false, allowOthers=true, localOnly=true, tags=Hand/Finger, parameter=PM_Tap)",
+  "sync": "Fx_Flags bit3 (TapReact)。同期ビット合計は 125 のまま",
+  "doc": "GameDesign/TAP_REACTION.md"
+ }
 }

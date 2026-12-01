@@ -55,3 +55,8 @@ AvatarRoot
 - 実測: 55,474 tris (全テーマパック込み) / マテリアル18種 (パレット統合済み)。タブレット Quest 版と合わせても 70k 以内。
 - 簡略化の内容: 微細部品59個を削除、大きいメッシュ31個をポリゴン削減、マテリアルを色パレット化 (テーマ切替は Q_Accent / Q_Glow の色変更で表現する想定)。
 - Unity では各マテリアルを VRChat/Mobile 系シェーダーで作ること。さらに軽くしたい場合は、使わないテーマパック (TS*_) を削除すれば約7k tris 削減できる。
+
+## フレンドのタップ反応センサー (2026-12-02 追加)
+- セットアップツールが Factory の子に `TapSensor` (VRC Contact Receiver) を自動で付ける。設定値と仕組みは `GameDesign/TAP_REACTION.md` を参照。
+- 自動追加に失敗した場合は、Factory の子に空オブジェクト `TapSensor` を作り、VRC Contact Receiver を手動で追加する: Parameter=`PM_Tap`、Type=Constant、Radius=0.5、Allow Self=OFF、Allow Others=ON、Local Only=ON、Collision Tags=`Hand` と `Finger`、位置は工場ローカル (0, 0.45, 0.25) を目安に調整する。
+- FX 側の配線 (PM_Tap → Fx_Flags bit3 のタイマー処理と反応アニメ) は Unity 側作業として残る。

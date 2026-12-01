@@ -15,7 +15,7 @@ namespace PocketMiner.Editor
     {
         const string RootName = "PocketMiner";
         const string TabletPath = "Assets/PocketMiner/Models/PC/tablet_v2_PC.fbx";
-        const string FactoryPath = "Assets/PocketMiner/Models/PC/factory_v10_PC.fbx";
+        const string FactoryPath = "Assets/PocketMiner/Models/PC/factory_v11_PC.fbx";
         const string FxPath = "Assets/PocketMiner/Animators/PocketMiner_FX.controller";
         const string ParamsPath = "Assets/PocketMiner/Animators/PocketMiner_Params.asset";
         const string MenuPath = "Assets/PocketMiner/Animators/PocketMiner_Menu.asset";
@@ -78,7 +78,11 @@ namespace PocketMiner.Editor
             anchors.Add(CreateFactoryAnchor(pm.transform, maBoneProxy, "FactoryAnchor_Palm", HumanBodyBones.RightHand,
                 new Vector3(0f, 0.04f, 0.03f), 0.30f));
             var factory = InstantiateModel(FactoryPath, "Factory", pm.transform);
-            if (factory != null) TryAddParentConstraint(factory, anchors);
+            if (factory != null)
+            {
+                TryAddParentConstraint(factory, anchors);
+                TryAddTapSensor(factory);
+            }
             // --- FX Animator merge ---
             var fx = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(FxPath);
             if (fx != null)
@@ -176,6 +180,51 @@ namespace PocketMiner.Editor
             }
             Debug.Log("[PocketMiner] Parent Constraint を追加しました。FX側で FactoryPlaceA/B に応じて " +
                       "Sources の Weight を切り替える配線をしてください (AVATAR_SETUP.md 参照)。");
+        }
+
+        // フレンドのタップ反応用センサー (GameDesign/TAP_REACTION.md)。
+        // Factory の子に TapSensor を作り、VRCContactReceiver をリフレクションで付ける。
+        // 検出は持ち主のクライアントだけ (localOnly) で行い、結果は Fx_Flags bit3 で同期する。
+        static void TryAddTapSensor(GameObject factory)
+        {
+            Type receiverType = null;
+            foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                receiverType = asm.GetType("VRC.SDK3.Avatars.Components.VRCContactReceiver");
+                if (receiverType != null) break;
+            }
+            if (receiverType == null)
+            {
+                Debug.LogWarning("[PocketMiner] VRCContactReceiver が見つかりません。Factory の子に TapSensor を作り、" +
+                                 "手動で追加してください (設定値は TAP_REACTION.md 参照)。");
+                return;
+            }
+            var sensor = new GameObject("TapSensor");
+            Undo.RegisterCreatedObjectUndo(sensor, "PocketMiner tap sensor");
+            sensor.transform.SetParent(factory.transform, false);
+            sensor.transform.localPosition = new Vector3(0f, 0.45f, 0.25f);
+            var comp = sensor.AddComponent(receiverType) as Component;
+            var so = new SerializedObject(comp);
+            void Set(string prop, System.Action<SerializedProperty> apply)
+            {
+                var pr = so.FindProperty(prop);
+                if (pr != null) apply(pr);
+            }
+            Set("parameter", pr => pr.stringValue = "PM_Tap");
+            Set("receiverType", pr => pr.intValue = 0); // ReceiverType.Constant
+            Set("radius", pr => pr.floatValue = 0.5f);
+            Set("allowSelf", pr => pr.boolValue = false);
+            Set("allowOthers", pr => pr.boolValue = true);
+            Set("localOnly", pr => pr.boolValue = true);
+            Set("collisionTags", pr =>
+            {
+                pr.arraySize = 2;
+                pr.GetArrayElementAtIndex(0).stringValue = "Hand";
+                pr.GetArrayElementAtIndex(1).stringValue = "Finger";
+            });
+            so.ApplyModifiedProperties();
+            Debug.Log("[PocketMiner] TapSensor (Contact Receiver) を追加しました。FX側で PM_Tap → " +
+                      "Fx_Flags bit3 (TapReact) の配線をしてください (TAP_REACTION.md 参照)。");
         }
 
         static GameObject InstantiateModel(string path, string name, Transform parent)

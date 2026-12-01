@@ -70,7 +70,8 @@
    "default": 0,
    "saved": true,
    "synced": true,
-   "packing": "bits0-2: RankTier(0-7), bits3-7: 予備"
+   "packing": "bits0-2: RankTier(0-7), bits3-7: 予備",
+   "note": "bits0-2=RankTier(0-7), bit3=TapReact(フレンドのタップ反応), bits4-7=予約。合成は TAP_REACTION.md 参照"
   },
   {
    "name": "UI_Buy",
@@ -246,7 +247,8 @@
   "Op",
   "Busy",
   "TickReq",
-  "Ok"
+  "Ok",
+  "PM_Tap"
  ],
  "_note": "synced bits total: 125/256 (ユーザー上限125bitちょうど)"
 }
