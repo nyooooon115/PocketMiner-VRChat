@@ -41,6 +41,14 @@ namespace PocketMiner.Editor
             new PDef("OreTier", 0, false, false),
             new PDef("Fx_Prestige", 0, true, true),
             new PDef("Fx_Theme", 0, true, true),
+            new PDef("TabletAttach", 0, true, true),
+            new PDef("Fx_ProgBar", 0, true, true),
+            new PDef("Fx_MoneyMant", 0, true, true),
+            new PDef("Fx_MoneyExp", 0, true, true),
+            new PDef("Fx_LvTotal", 0, true, true),
+            new PDef("Fx_LifeMant", 0, true, true),
+            new PDef("Fx_LifeExp", 0, true, true),
+            new PDef("Fx_Area", 0, true, true),
         };
 
         private struct BDef
@@ -56,6 +64,25 @@ namespace PocketMiner.Editor
         {
             new BDef("FactoryOpen", false, true, true),
             new BDef("TabletShow", true, true, true),
+            new BDef("FactoryPlaceA", false, true, true),
+            new BDef("FactoryPlaceB", false, true, true),
+            new BDef("Fx_ShowNumbers", true, true, true),
+        };
+
+        private struct FDef
+        {
+            public string name;
+            public float def;
+            public bool saved;
+            public bool synced;
+            public FDef(string n, float d, bool s, bool y) { name = n; def = d; saved = s; synced = y; }
+        }
+
+        private static readonly FDef[] FloatDefs = new FDef[]
+        {
+            new FDef("Fx_AdjX", 0f, true, true),
+            new FDef("Fx_AdjY", 0f, true, true),
+            new FDef("Fx_AdjZ", 0f, true, true),
         };
 
         [MenuItem("PocketMiner/Generate Phase1")]
@@ -77,7 +104,7 @@ namespace PocketMiner.Editor
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
-            Debug.Log("[PocketMiner] Phase1 generated: " + ParamsPath + " (" + (Defs.Length + BoolDefs.Length) + " params), "
+            Debug.Log("[PocketMiner] Phase1 generated: " + ParamsPath + " (" + (Defs.Length + BoolDefs.Length + FloatDefs.Length) + " params), "
                 + ControllerPath + " (" + controller.parameters.Length + " params, "
                 + controller.layers.Length + " layers: Tick, ALU, FX), " + ClipPath);
         }
@@ -112,6 +139,16 @@ namespace PocketMiner.Editor
                 p.name = d.name;
                 p.valueType = VRCExpressionParameters.ValueType.Bool;
                 p.defaultValue = d.def ? 1f : 0f;
+                p.saved = d.saved;
+                p.networkSynced = d.synced;
+                list.Add(p);
+            }
+            foreach (var d in FloatDefs)
+            {
+                var p = new VRCExpressionParameters.Parameter();
+                p.name = d.name;
+                p.valueType = VRCExpressionParameters.ValueType.Float;
+                p.defaultValue = d.def;
                 p.saved = d.saved;
                 p.networkSynced = d.synced;
                 list.Add(p);
@@ -161,10 +198,18 @@ namespace PocketMiner.Editor
                 ap.defaultBool = d.def;
                 controller.AddParameter(ap);
             }
+            foreach (var d in FloatDefs)
+            {
+                var ap = new AnimatorControllerParameter();
+                ap.name = d.name;
+                ap.type = AnimatorControllerParameterType.Float;
+                ap.defaultFloat = d.def;
+                controller.AddParameter(ap);
+            }
             string[] animInts = { "T0", "T1", "T2", "T3", "T_Add", "Op" };
             foreach (var n in animInts)
                 controller.AddParameter(n, AnimatorControllerParameterType.Int);
-            string[] animBools = { "Busy", "TickReq", "Ok" };
+            string[] animBools = { "Busy", "TickReq", "Ok", "PM_Tap" };
             foreach (var n in animBools)
                 controller.AddParameter(n, AnimatorControllerParameterType.Bool);
 
