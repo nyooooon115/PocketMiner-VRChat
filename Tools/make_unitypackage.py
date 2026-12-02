@@ -9,9 +9,9 @@ OUT = os.path.expanduser("~/workspace/PocketMiner.unitypackage")
 
 INCLUDE_FILES = [
     "Models/PC/factory_v11_PC.fbx",
-    "Models/PC/tablet_v2_PC.fbx",
+    "Models/PC/tablet_v3_PC.fbx",
     "Models/Quest/factory_Quest.fbx",
-    "Models/Quest/tablet_v2_Quest.fbx",
+    "Models/Quest/tablet_v3_Quest.fbx",
 ]
 # whole folders of small assets
 for sub in ["Materials", "Icons", "Editor"]:

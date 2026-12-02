@@ -18,7 +18,7 @@ POCKET MINER は Modular Avatar (MA) でアバターに載せる設計。アバ�
 ```
 AvatarRoot
 └─ PocketMiner
-   ├─ Tablet   (tablet_v2_PC.fbx) + MA Bone Proxy → LeftHand
+   ├─ Tablet   (tablet_v3_PC.fbx) + MA Bone Proxy → LeftHand
    ├─ Factory  (factory_v10_PC.fbx) + MA Bone Proxy → Hips (前方・足元に展開)
    ├─ ModularAvatarMergeAnimator → PocketMiner_FX.controller (FX)
    ├─ ModularAvatarParameters    → phase1_parameters.json の17パラメータ

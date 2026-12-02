@@ -14,7 +14,7 @@ namespace PocketMiner.Editor
     public static class PocketMinerAvatarSetup
     {
         const string RootName = "PocketMiner";
-        const string TabletPath = "Assets/PocketMiner/Models/PC/tablet_v2_PC.fbx";
+        const string TabletPath = "Assets/PocketMiner/Models/PC/tablet_v3_PC.fbx";
         const string FactoryPath = "Assets/PocketMiner/Models/PC/factory_v11_PC.fbx";
         const string FxPath = "Assets/PocketMiner/Animators/PocketMiner_FX.controller";
         const string ParamsPath = "Assets/PocketMiner/Animators/PocketMiner_Params.asset";
