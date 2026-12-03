@@ -18,7 +18,7 @@ namespace PocketMiner.Editor
     /// </summary>
     public class PocketMinerAvatarSetup : EditorWindow
     {
-        public const string ProductVersion = "v3.1";
+        public const string ProductVersion = "v3.2";
         private const string RootName = "PocketMiner";
         private const string PcTabletPath = "Assets/PocketMiner/Models/PC/tablet_v5_PC.fbx";
         private const string PcFactoryPath = "Assets/PocketMiner/Models/PC/factory_v13_PC.fbx";
@@ -38,7 +38,7 @@ namespace PocketMiner.Editor
             "Quest (Android) 用軽量モデル (音声なし)"
         };
 
-        [MenuItem("Tools/PocketMiner/選択中のアバターに追加 (v3.1)", false, 100)]
+        [MenuItem("Tools/PocketMiner/選択中のアバターに追加 (v3.2)", false, 100)]
         public static void OpenWindow()
         {
             var win = GetWindow<PocketMinerAvatarSetup>("PocketMiner 導入ツール " + ProductVersion);

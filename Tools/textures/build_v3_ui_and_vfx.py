@@ -18,11 +18,11 @@ OUT_LAYOUT = Path(__file__).resolve().parent / "tablet_touch_layout.json"
 W, H = 1280, 800
 
 # Palette
-BG = (8, 14, 20)
-PANEL = (13, 25, 36)
+BG = (12, 22, 27)
+PANEL = (25, 40, 44)
 PANEL_DARK = (9, 17, 25)
-CY = (0, 224, 255)
-LINE = (0, 125, 160)
+CY = (114, 231, 209)
+LINE = (65, 89, 90)
 DIVIDER = (18, 66, 88)
 GOLD = (255, 205, 65)
 OR = (255, 136, 30)
@@ -171,12 +171,12 @@ def bar(d: ImageDraw.ImageDraw, x, y, w, h, frac, col, bg=(26, 40, 52)):
         rr(d, [x, y, x + fw, y + h], fill=col, r=max(2, h // 2), width=0)
 
 
-def draw_chrome(d: ImageDraw.ImageDraw, active_tab: int, badge_tab: int = 3):
+def draw_chrome(d: ImageDraw.ImageDraw, active_tab: int):
     # Sleek unified frameless top status bar (ZERO inner boxes/outlines around numbers)
     rr(d, [16, 10, W - 16, 102], fill=PANEL, outline=LINE, r=12, width=2)
 
     # Row 1 labels (open flat dark panel space behind every digit quad)
-    txt(d, 32, 34, "POCKET MINER v3.1", 19, CY, anchor="lm")
+    txt(d, 32, 34, "POCKET MINER  3.2", 19, CY, anchor="lm")
     d.line([236, 18, 236, 50], fill=DIVIDER, width=2)
 
     txt(d, 266, 34, "$", 28, GOLD, anchor="rm")
@@ -188,9 +188,8 @@ def draw_chrome(d: ImageDraw.ImageDraw, active_tab: int, badge_tab: int = 3):
     txt(d, 748, 34, "AREA", 19, (165, 225, 255), anchor="rm")
     d.line([824, 18, 824, 50], fill=DIVIDER, width=2)
 
-    txt(d, 936, 34, "FRIEND x2", 16, GREEN, anchor="mm")
-    txt(d, 1068, 34, "TOUCH", 16, CY, anchor="mm")
-    txt(d, 1246, 34, "E98対応", 15, GOLD, anchor="rm")
+    txt(d, 1240, 34, ["採掘", "設備", "研究・超越", "契約・転生", "実績・設定"][active_tab],
+        22, WHITE_TEXT, anchor="rm")
 
     # Hairline separator
     d.line([28, 56, W - 28, 56], fill=DIVIDER, width=1)
@@ -213,10 +212,7 @@ def draw_chrome(d: ImageDraw.ImageDraw, active_tab: int, badge_tab: int = 3):
     txt(d, 864, 78, "%", 18, GOLD, anchor="lm")
     d.line([910, 63, 910, 94], fill=DIVIDER, width=2)
 
-    txt(d, 932, 78, "電網過負荷・鉱脈イベント稼働中", 16, GRAY_TEXT, anchor="lm")
-
-    # Accent line
-    bar(d, 16, 109, W - 32, 7, 0.78, GOLD, bg=(28, 32, 24))
+    txt(d, 1240, 78, "下のタブで画面切替", 17, GRAY_TEXT, anchor="rm")
 
     # Bottom 5-tab bar
     labels = ["採掘", "設備", "研究・超越", "契約・転生", "実績・設定"]
@@ -234,68 +230,56 @@ def draw_chrome(d: ImageDraw.ImageDraw, active_tab: int, badge_tab: int = 3):
         cx = (rect[0] + rect[2]) // 2
         cy = (rect[1] + rect[3]) // 2
         txt(d, cx, cy, lb, 24, CY if is_act else WHITE_TEXT, anchor="mm")
-        if i == badge_tab and not is_act:
-            d.ellipse([rect[2] - 26, rect[1] + 10, rect[2] - 12, rect[1] + 24], fill=(255, 70, 70))
+        if is_act:
+            d.rounded_rectangle([cx - 24, rect[3] - 10, cx + 24, rect[3] - 6], radius=2, fill=CY)
 
 
 def draw_action_buttons(d: ImageDraw.ImageDraw, specs):
-    for i, (title, sub, fill_c, out_c, title_col) in enumerate(specs):
-        rect = ACT_RECTS[i]
-        rr(d, rect, fill=fill_c, outline=out_c, r=14, width=3)
-        cx = (rect[0] + rect[2]) // 2
-        txt(d, cx, rect[1] + 38, title, 24, title_col, anchor="mm")
-        txt(d, cx, rect[1] + 78, sub, 17, WHITE_TEXT, anchor="mm")
+    for rect, (title, sub, fill_c, out_c, title_col) in zip(ACT_RECTS, specs):
+        x, y, right, bottom = rect
+        rr(d, rect, fill=fill_c, r=12)
+        d.rounded_rectangle([x + 1, y + 18, x + 5, bottom - 18], radius=2, fill=out_c)
+        txt(d, x + 22, y + 42, title, 26, title_col, anchor="lm")
+        txt(d, x + 22, y + 83, sub, 17, WHITE_TEXT, anchor="lm")
 
 
 def make_tab0_mine():
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     draw_chrome(d, active_tab=0)
+    rr(d, [16, 128, 872, 500], fill=(25, 52, 53), r=14)
+    # Geological contours around the mineral specimen.
+    for ring in range(8):
+        pts = []
+        for step in range(145):
+            angle = step * math.tau / 144
+            radius = 50 + ring * 14 + 10 * math.sin(3 * angle) + 6 * math.cos(5 * angle)
+            pts.append((650 + radius * 1.25 * math.cos(angle), 306 + radius * math.sin(angle)))
+        d.line(pts, fill=(44, 77, 75), width=2)
+    txt(d, 48, 164, "鉱石図鑑   /   AREA 14", 22, CY)
+    txt(d, 42, 230, "時空結晶", 76, WHITE_TEXT)
+    txt(d, 48, 352, "深層エリアの最終標本", 25, WHITE_TEXT)
+    txt(d, 48, 421, "採掘で資金を集め、次の鉱区へ。", 20, (176, 205, 198))
+    ore = Image.open(ICONS_DIR / "ore_spacetime.png").convert("RGBA")
+    img.paste(ore, (522, 176), ore)
 
-    rr(d, [16, 124, 300, 696], fill=PANEL, outline=LINE, r=12)
-    txt(d, 34, 144, "採掘・鉱石一覧", 22, CY)
-    ores = [
-        ("石炭", "Area 1", "coal"),
-        ("鉄鉱石", "Area 2 (x3.16)", "iron"),
-        ("銅鉱石", "Area 3 (x10)", "copper"),
-        ("銀鉱石", "Area 4 (x31)", "silver"),
-        ("金鉱石", "Area 5 (x100)", "gold"),
-        ("時空結晶", "Area 14 (究極)", "spacetime"),
-    ]
-    y = 186
-    for name, val, key in ores:
-        ip = ICONS_DIR / f"ore_{key}.png"
-        if ip.is_file():
-            ic = Image.open(ip).convert("RGBA").resize((50, 50), Image.Resampling.LANCZOS)
-            img.paste(ic, (28, y), ic)
-        txt(d, 90, y + 6, name, 20, WHITE_TEXT)
-        txt(d, 282, y + 26, val, 16, GOLD, anchor="rm")
-        y += 82
-
-    rr(d, [316, 124, 872, 696], fill=PANEL, outline=LINE, r=12)
-    txt(d, 340, 144, "ポケット鉱山 v3 — 本格放置モデル", 23, CY)
-    rr(d, [340, 190, 848, 336], fill=PANEL_DARK, outline=(0, 100, 130), r=12, width=2)
-    txt(d, 594, 226, "$1 → $99 E98 (グーゴル) 1000時間設計", 22, GOLD, anchor="mm")
-    txt(d, 594, 266, "電力負荷(停電/過負荷)・60秒ランダム鉱脈イベント搭載", 17, WHITE_TEXT, anchor="mm")
-    txt(d, 594, 302, "フレンドが工場にタッチすると 60秒間 収益2倍＋ハート!", 18, GREEN, anchor="mm")
-
-    cards = [
-        ("条件付き 納品契約 ＆ ゴールデンラッシュ", "画面上部の 契約/ラッシュ が 99% 到達で発動可能", CY),
-        ("全7設備シナジー ＆ 生きた工場演出", "発電機で停電回避し、余裕電力+6で過負荷1.58倍！", OR),
-        ("3段階転生: 惑星移転 → ◆シャード → ★次元超越", "転生4回＋高収入で極限★リセット＆無限成長へ", PURPLE),
-    ]
-    cy = 358
-    for t_str, s_str, col in cards:
-        rr(d, [340, cy, 848, cy + 96], fill=PANEL_DARK, outline=LINE, r=10, width=2)
-        txt(d, 362, cy + 28, t_str, 20, col)
-        txt(d, 362, cy + 64, s_str, 17, GRAY_TEXT)
-        cy += 110
-
+    rr(d, [16, 516, 872, 690], fill=PANEL, r=12)
+    txt(d, 38, 527, "序盤の鉱石", 21, CY)
+    ores = [("coal", "石炭"), ("iron", "鉄鉱石"), ("copper", "銅鉱石"),
+            ("silver", "銀鉱石"), ("gold", "金鉱石")]
+    for index, (key, name) in enumerate(ores):
+        x = 35 + index * 166
+        if index:
+            d.line([x - 8, 576, x - 8, 666], fill=LINE)
+        ore = Image.open(ICONS_DIR / f"ore_{key}.png").convert("RGBA").resize((66, 66), Image.Resampling.LANCZOS)
+        img.paste(ore, (x, 586), ore)
+        txt(d, x + 68, 588, f"AREA {index + 1}", 16, GRAY_TEXT)
+        txt(d, x + 68, 621, name, 22)
     draw_action_buttons(d, [
-        ("手動採掘・売却", "生産連動加算 + 契約/ラッシュ充填", GREEN_DARK, GREEN, (220, 255, 235)),
-        ("次エリアへ進出", "指数コスト解放・鉱石価値 x3.16倍", BLUE_DARK, CY, WHITE_TEXT),
-        ("ゴールデンラッシュ", "99%到達で発動・30秒間 収益4倍", GOLD_DARK, GOLD, GOLD),
-        ("自慢モード切替", "頭上ホログラム ON / OFF", PURPLE_DARK, PURPLE, (240, 220, 255)),
+        ("手動採掘", "売却して資金と進捗を獲得", (25, 93, 77), GREEN, WHITE_TEXT),
+        ("次のエリアへ", "資金を使って鉱区を開放", BLUE_DARK, CY, WHITE_TEXT),
+        ("ラッシュ発動", "99%で発動・30秒間 収益4倍", GOLD_DARK, GOLD, GOLD),
+        ("自慢モード切替", "頭上ホログラムを表示・非表示", PURPLE_DARK, PURPLE, WHITE_TEXT),
     ])
     img.save(MAT_DIR / "tablet_tab0_mine.png")
     img.save(MAT_DIR / "tablet_ui_main.png")
@@ -323,15 +307,15 @@ def make_tab1_equip():
         rr(d, [32, y, 854, y + 66], fill=PANEL_DARK, outline=(25, 70, 95), r=10, width=2)
         txt(d, 48, y + 18, title, 20, WHITE_TEXT)
         txt(d, 48, y + 46, desc, 15, GRAY_TEXT)
-        bar(d, 560, y + 26, 170, 14, frac, col)
+
         txt(d, 838, y + 32, cost, 19, GOLD, anchor="rm")
         y += 72
 
     draw_action_buttons(d, [
         ("採掘機を強化", "主力生産アップ (Lv連動指数価格)", GREEN_DARK, GREEN, (220, 255, 235)),
         ("精錬炉を強化", "精錬ラインアップ (Lv連動指数価格)", GREEN_DARK, GREEN, (220, 255, 235)),
-        ("コンベア / 発電", "契約速度 ＆ 停電回避・過負荷強化", BLUE_DARK, CY, WHITE_TEXT),
-        ("ドローン・倉庫・研", "ラッシュ加速・報酬・研究上限開放", PURPLE_DARK, PURPLE, (240, 220, 255)),
+        ("コンベアを強化", "納品契約の進行を加速", BLUE_DARK, CY, WHITE_TEXT),
+        ("ドローンを強化", "ラッシュの充填を加速", PURPLE_DARK, PURPLE, (240, 220, 255)),
     ])
     img.save(MAT_DIR / "tablet_tab1_equip.png")
 
@@ -354,7 +338,7 @@ def make_tab2_research():
         rr(d, [32, y, 854, y + 48], fill=PANEL_DARK, outline=(25, 70, 95), r=8, width=2)
         txt(d, 48, y + 14, title, 19, col)
         txt(d, 252, y + 24, desc, 16, GRAY_TEXT, anchor="lm")
-        bar(d, 648, y + 17, 188, 14, frac, col)
+
         y += 54
 
     rr(d, [16, 418, 872, 696], fill=PANEL, outline=(160, 110, 40), r=12)
@@ -372,10 +356,10 @@ def make_tab2_research():
         y += 68
 
     draw_action_buttons(d, [
-        ("採掘/精錬 研究", "研究所Lvに応じた先端研究を実行", BLUE_DARK, CY, WHITE_TEXT),
-        ("物流/電力 研究", "物流効率化 ＆ 送電網拡張を実行", BLUE_DARK, CY, WHITE_TEXT),
-        ("◆ 銀河シャード強化", "シャード消費 (累積価格 2+3xLv)", PURPLE_DARK, PURPLE, (240, 220, 255)),
-        ("★ スターコア強化", "超越コア消費・永続極限倍率強化", GOLD_DARK, GOLD, GOLD),
+        ("採掘を研究", "採掘倍率を強化", BLUE_DARK, CY, WHITE_TEXT),
+        ("物流を研究", "供給ラインを強化", BLUE_DARK, CY, WHITE_TEXT),
+        ("生産コアを強化", "シャード消費 (累積価格 2+3xLv)", PURPLE_DARK, PURPLE, (240, 220, 255)),
+        ("無限生産コアを強化", "スターコアを使って生産を強化", GOLD_DARK, GOLD, GOLD),
     ])
     img.save(MAT_DIR / "tablet_tab2_research.png")
 
@@ -383,7 +367,7 @@ def make_tab2_research():
 def make_tab3_contract():
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    draw_chrome(d, active_tab=3, badge_tab=-1)
+    draw_chrome(d, active_tab=3)
 
     rr(d, [16, 124, 872, 412], fill=PANEL, outline=LINE, r=12)
     txt(d, 36, 144, "条件付き納品契約 / フィーバー / ランダム鉱脈イベント", 22, CY)

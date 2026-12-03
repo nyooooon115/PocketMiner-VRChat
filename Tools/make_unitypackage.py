@@ -183,7 +183,7 @@ def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Build clean PocketMiner .unitypackage")
     parser.add_argument("--source", type=Path, default=repo_root / "Assets" / "PocketMiner")
-    parser.add_argument("--out", type=Path, default=repo_root / "Release" / "PocketMiner_v3.1.unitypackage")
+    parser.add_argument("--out", type=Path, default=repo_root / "Release" / "PocketMiner_v3.2.unitypackage")
     parser.add_argument("--prefix", type=str, default="Assets/PocketMiner")
     args = parser.parse_args()
     build_unitypackage(args.source, args.out, args.prefix)

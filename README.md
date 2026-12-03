@@ -1,8 +1,12 @@
-# POCKET MINER — VRChat アバター装着型 放置採掘工場＆タブレット (v3.1)
+# POCKET MINER — VRChat アバター装着型 放置採掘工場＆タブレット (v3.2)
 
 腕・腰装着タブレット ＋ アバター連動ミニチュア採掘工場。実行時ロジックはすべて **FX Animator / VRCAvatarParameterDriver / VRC Constraints / VRC Contact Receiver / Modular Avatar** のみで完結し、アバター内 Udon/C# 実行コードはありません（`Assets/PocketMiner/Editor/` 配下は Unity エディタ生成・セットアップ専用）。
 
-## v3.1 現在の主な仕様
+## タブレットの使い方（v3.2）
+
+下の5つのタブで画面を切り替え、右側のボタンで操作します。「採掘」では時空結晶と序盤の鉱石を図鑑形式で紹介します。「設備」と「研究」では各ボタンに強化対象を表示します。
+
+## v3.2 現在の主な仕様
 - **1,000時間超プレイ対応 `$1 → $99 E98` グーゴル経済** (`GameDesign/v3_balance.json`, `Simulation/sim_1000h.py`)
   - 序盤15分の立ち上がりから数時間で初惑星移転（転生）、数十時間で第3階層「★次元超越」、800〜1,200時間で極限 `E98` 到達を想定したロングカーブ設計。
 - **多層転生 ＆ 全7設備シナジー**
