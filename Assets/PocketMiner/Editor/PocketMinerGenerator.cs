@@ -12,7 +12,7 @@ namespace PocketMiner.Editor
 {
     /// <summary>
     /// PocketMiner v2.0 の ExpressionParameters（同期 125 / 256 bit 厳守）、PC/Quest 用 FX AnimatorController、
-    /// および 14 鉱石・7 設備・4 研究・契約・フィーバー・フレンド応援・実績展示・音声/VFX・直接タッチ制御一式を生成する。
+    /// および 14 鉱石・7 設備・4 研究・契約・地質調査・フレンド応援・実績展示・音声/VFX・直接タッチ制御一式を生成する。
     /// </summary>
     public static class PocketMinerGenerator
     {
@@ -105,7 +105,8 @@ namespace PocketMiner.Editor
             new PDef("ContractProg", 0, true, false),
             new PDef("ContractCount", 0, true, false),
             new PDef("ContractStreak", 0, true, false),
-            new PDef("FeverCharge", 0, true, false),
+            new PDef("SurveyDone", 0, true, false),
+            new PDef("Samples", 0, true, false),
             new PDef("L0", 0, true, false),
             new PDef("L1", 0, true, false),
             new PDef("L2", 0, true, false),
@@ -137,7 +138,6 @@ namespace PocketMiner.Editor
             new BDef("FactoryPlaceB", false, true, true),
             new BDef("Fx_ShowNumbers", true, true, true),
             new BDef("PM_AdjReset", false, false, false),
-            new BDef("UI_PrideToggle", false, true, false),
             new BDef("PM_SoundOn", true, true, false),
             new BDef("UI_TestTap", false, false, false),
         };
@@ -161,8 +161,8 @@ namespace PocketMiner.Editor
         public static readonly string[] AnimatorOnlyBools =
         {
             "Busy", "TickReq", "Ok", "PM_Tap", "PM_TapReact", "IsLocal",
-            "Brownout", "FeverActive", "FriendBoostActive", "FlagsDirty", "PowerDirty",
-            "Vis_TapReact", "Vis_FriendBoost", "Vis_Fever", "Vis_ShowPride",
+            "Brownout", "FriendBoostActive", "FlagsDirty", "PowerDirty",
+            "Vis_TapReact", "Vis_FriendBoost",
             "PM_BuyPulse", "PM_CoinPulse", "PM_PrestigePulse",
             "Touch_Tab0", "Touch_Tab1", "Touch_Tab2", "Touch_Tab3", "Touch_Tab4",
             "Touch_Act0", "Touch_Act1", "Touch_Act2", "Touch_Act3"
@@ -173,7 +173,7 @@ namespace PocketMiner.Editor
             "PM_DigitMantF", "PM_DigitExpF",
             "PM_IncMantF", "PM_IncExpF",
             "PM_LifeMantF", "PM_LifeExpF",
-            "PM_AreaF", "PM_ShardF", "PM_PrestF", "PM_AscF", "PM_ContF", "PM_FeverF",
+            "PM_AreaF", "PM_ShardF", "PM_PrestF", "PM_AscF", "PM_ContF", "PM_SamplesF",
             "PM_HumPitch"
         };
 
@@ -192,7 +192,6 @@ namespace PocketMiner.Editor
             public string portalOuterRoot = "Factory/PortalOuterPivot/PortalOuterAnim";
             public string portalInnerRoot = "Factory/PortalInnerPivot/PortalInnerAnim";
             public string portalCoreRoot = "Factory/PortalCorePivot/PortalCoreAnim";
-            public string prideCrownPivot = "Factory/PrideCrownPivot/PrideCrownAnim";
             public string[] anchorUserAdjusts =
             {
                 "FactoryAnchor_Foot/PositionAdjust/UserAdjust",
@@ -206,7 +205,6 @@ namespace PocketMiner.Editor
             public readonly List<(string path, int slot, string kind)> themeMatTargets = new List<(string, int, string)>();
             public readonly List<(string path, int slot)> beaconFlashTargets = new List<(string, int)>();
             public readonly List<(string path, int slot)> ceilingLampTargets = new List<(string, int)>();
-            public readonly List<(string path, int slot)> feverGoldTargets = new List<(string, int)>();
             public readonly List<(string path, int slot)> oreLightTargets = new List<(string, int)>();
             public readonly List<string> showcaseNumberPaths = new List<string>();
             public readonly List<string> showcaseSegPaths = new List<string>();
@@ -226,7 +224,7 @@ namespace PocketMiner.Editor
             public readonly List<string> tabPrestPaths = new List<string>();
             public readonly List<string> tabAscPaths = new List<string>();
             public readonly List<string> tabContPaths = new List<string>();
-            public readonly List<string> tabFeverPaths = new List<string>();
+            public readonly List<string> tabSamplePaths = new List<string>();
 
             // Factory v12 / v2_Quest new feature paths
             public readonly List<string> beltScrollPaths = new List<string>();
@@ -237,11 +235,6 @@ namespace PocketMiner.Editor
             public readonly List<string> portalPartPaths = new List<string>();
             public readonly List<string> oreSpecPaths = new List<string>();
             public readonly List<string> trophyPaths = new List<string>();
-            public readonly List<string> pridePartPaths = new List<string>();
-            public string prideCrownMeshPath = "Factory/PrideCrownPivot/PrideCrownAnim/V2_Pride_Crown";
-            public string prideLifeMantPath = "Factory/V2_Pride_LifeMant";
-            public string prideLifeExpPath = "Factory/V2_Pride_LifeExp";
-            public string prideAreaPath = "Factory/V2_Pride_AreaNum";
 
             // VFX & Audio
             public string vfxSmokePath = "Factory/VFX/VFX_ChimneySmoke";
@@ -403,7 +396,7 @@ namespace PocketMiner.Editor
                 AddSlotPath("Tab_PrestNum", hp.tabPrestPaths);
                 AddSlotPath("Tab_AscNum", hp.tabAscPaths);
                 AddSlotPath("Tab_ContNum", hp.tabContPaths);
-                AddSlotPath("Tab_FeverNum", hp.tabFeverPaths);
+                AddSlotPath("Tab_FeverNum", hp.tabSamplePaths);
             }
 
             string[] anchorNames = { "FactoryAnchor_Foot", "FactoryAnchor_Side", "FactoryAnchor_Head", "FactoryAnchor_Palm" };
@@ -433,7 +426,6 @@ namespace PocketMiner.Editor
             hp.portalOuterRoot = FindPivotOrFallback("PortalOuterPivot/PortalOuterAnim", "V2_Portal_RingOuter", hp.portalOuterRoot);
             hp.portalInnerRoot = FindPivotOrFallback("PortalInnerPivot/PortalInnerAnim", "V2_Portal_RingInner", hp.portalInnerRoot);
             hp.portalCoreRoot = FindPivotOrFallback("PortalCorePivot/PortalCoreAnim", "V2_Portal_Core", hp.portalCoreRoot);
-            hp.prideCrownPivot = FindPivotOrFallback("PrideCrownPivot/PrideCrownAnim", "V2_Pride_Crown", hp.prideCrownPivot);
 
             foreach (int th in new[] { 1, 2, 5, 6, 7, 8, 9, 10 }) hp.themePackPaths[th] = new List<string>();
             foreach (int ti in new[] { 1, 2, 3 }) hp.tierPartPaths[ti] = new List<string>();
@@ -477,14 +469,7 @@ namespace PocketMiner.Editor
                     oreDict[oi] = rel;
                 else if (n.StartsWith("V2_Trophy_", StringComparison.Ordinal) && n.Length == 11 && char.IsDigit(n[10]))
                     trophyDict[n[10] - '0'] = rel;
-                else if (n.StartsWith("V2_Pride_", StringComparison.Ordinal) && n != "V2_Pride_Crown")
-                    hp.pridePartPaths.Add(rel);
 
-                if (n == "PrideCrownPivot") hp.pridePartPaths.Add(rel);
-                if (n == "V2_Pride_Crown") hp.prideCrownMeshPath = rel;
-                if (n == "V2_Pride_LifeMant") hp.prideLifeMantPath = rel;
-                if (n == "V2_Pride_LifeExp") hp.prideLifeExpPath = rel;
-                if (n == "V2_Pride_AreaNum") hp.prideAreaPath = rel;
 
                 if (n == "Cargo_BeltTop") hp.beltScrollPaths.Add(rel);
 
@@ -523,8 +508,6 @@ namespace PocketMiner.Editor
                             hp.beaconFlashTargets.Add((rel, s));
                         if (n.StartsWith("L2_Bulb_", StringComparison.Ordinal) || n == "WorkLight" || n == "MinerBeacon" || n == "T3_Gen_Beacon")
                             hp.ceilingLampTargets.Add((rel, s));
-                        if (n == "WorkLight" || n == "MinerBeacon" || n == "T2_Miner_Beacon" || n == "T3_Gen_Beacon" || n == "T2_Belt_Lamp" || n == "T3_Belt_SorterEye")
-                            hp.feverGoldTargets.Add((rel, s));
                         if (n == "T2_Belt_Lamp" || n == "T3_Belt_SorterEye")
                             hp.oreLightTargets.Add((rel, s));
                     }
@@ -578,7 +561,6 @@ namespace PocketMiner.Editor
                 var tick1sClip = MakeConstFloatClip($"{ClipsDir}/PM_{pfx}_Tick1s.anim", hp.timerNode, typeof(GameObject), "m_IsActive", 1f, 1.0f);
                 var wait25Clip = MakeConstFloatClip($"{ClipsDir}/PM_{pfx}_Wait025.anim", hp.timerNode, typeof(GameObject), "m_IsActive", 1f, 0.25f);
                 var wait2sClip = MakeConstFloatClip($"{ClipsDir}/PM_{pfx}_Wait2s.anim", hp.timerNode, typeof(GameObject), "m_IsActive", 1f, 2.0f);
-                var wait30sClip = MakeConstFloatClip($"{ClipsDir}/PM_{pfx}_Wait30s.anim", hp.timerNode, typeof(GameObject), "m_IsActive", 1f, 30.0f);
                 var wait60sClip = MakeConstFloatClip($"{ClipsDir}/PM_{pfx}_Wait60s.anim", hp.timerNode, typeof(GameObject), "m_IsActive", 1f, 60.0f);
 
                 BuildTickLayer(ctrl, tick1sClip, stepClip);
@@ -598,10 +580,9 @@ namespace PocketMiner.Editor
                 BuildV2EquipVisLayers(ctrl, hp, pfx);
                 BuildOreCollectionAndLightLayers(ctrl, hp, isQuest, pfx);
                 BuildTrophyShelfLayers(ctrl, hp, pfx);
-                BuildPrideBannerLayers(ctrl, hp, isQuest, pfx);
                 BuildShowcaseLayers(ctrl, hp, isQuest, pfx);
                 BuildLiveFactoryLayer(ctrl, hp, pfx);
-                BuildOverlayFxLayers(ctrl, hp, stepClip, wait2sClip, wait30sClip, wait60sClip, isQuest, pfx);
+                BuildOverlayFxLayers(ctrl, hp, stepClip, wait2sClip, wait60sClip, isQuest, pfx);
                 if (!isQuest && hp.hasAudio)
                     BuildAudioControlLayers(ctrl, hp, pfx);
 
@@ -634,7 +615,7 @@ namespace PocketMiner.Editor
             AddExitTransition(stPulse, stWait, 1f);
         }
 
-        // ---- 2. ALU v3.0 (Exact Integer Match to v3_balance.json: E98 Googol Sliding Window, 7 Equip Synergies, Power Grid, Vein Events, Gated Contracts/Fever, 3 Prestige Tiers) ----
+        // ---- 2. ALU v3.0 (Exact Integer Match to v3_balance.json: E98 Googol Sliding Window, 7 Equip Synergies, Power Grid, Vein Events, Contracts/Surveys, 3 Prestige Tiers) ----
         private static void BuildAluLayer(AnimatorController ctrl, AnimationClip stepClip)
         {
             var sm = AddLayer(ctrl, "ALU");
@@ -783,7 +764,7 @@ namespace PocketMiner.Editor
                 AddExitTransition(stC, hub, 0f);
             }
             EmitCapClamp("ContractProg", 99);
-            EmitCapClamp("FeverCharge", 99);
+            EmitCapClamp("Samples", 99);
             EmitCapClamp("Shards", 99);
             EmitCapClamp("StarCores", 99);
             EmitCapClamp("MaxRes", 20);
@@ -829,7 +810,7 @@ namespace PocketMiner.Editor
             var stV1 = AddState(sm, "Vein_Rich", stepClip);
             var dV1 = NewDriver(stV1); DrvSet(dV1, "VeinEvent", 1f); DrvSet(dV1, "PM_CoinPulse", 1f); EditorUtility.SetDirty(dV1);
             var stV2 = AddState(sm, "Vein_Rift", stepClip);
-            var dV2 = NewDriver(stV2); DrvSet(dV2, "VeinEvent", 2f); DrvAdd(dV2, "FeverCharge", 15f); DrvSet(dV2, "PM_CoinPulse", 1f); EditorUtility.SetDirty(dV2);
+            var dV2 = NewDriver(stV2); DrvSet(dV2, "VeinEvent", 2f); DrvAdd(dV2, "Samples", 15f); DrvSet(dV2, "PM_CoinPulse", 1f); EditorUtility.SetDirty(dV2);
             var stV3 = AddState(sm, "Vein_Storm", stepClip);
             var dV3 = NewDriver(stV3); DrvSet(dV3, "VeinEvent", 3f); EditorUtility.SetDirty(dV3);
 
@@ -1052,7 +1033,7 @@ namespace PocketMiner.Editor
                     DrvSet(dPR, "P0", 1f); DrvSet(dPR, "P1", 0f);
                     DrvSet(dPR, "Fx_LvTotal", 0f); DrvSet(dPR, "Fx_Tier", 0f); DrvSet(dPR, "Fx_Area", 0f); DrvSet(dPR, "OreTier", 0f);
                     DrvSet(dPR, "PowerLoad", 0f); DrvSet(dPR, "PowerCap", 4f); DrvSet(dPR, "MaxRes", 2f); DrvSet(dPR, "PowerDirty", 1f);
-                    DrvAdd(dPR, "FeverCharge", 20f);
+                    DrvAdd(dPR, "Samples", 20f);
                     EditorUtility.SetDirty(dPR);
 
                     var stPRestore = AddState(sm, "Pre_RestoreProd", stepClip);
@@ -1235,7 +1216,6 @@ namespace PocketMiner.Editor
 
             // ---- I. Unified Effective Production + AddWindow (1s Tick, Manual Mine, Gated 99% Contract) ----
             var stModPow = AddState(sm, "ModPow", stepClip);
-            var stModFev = AddState(sm, "ModFev", stepClip);
             var stModFri = AddState(sm, "ModFri", stepClip);
             var stModVein = AddState(sm, "ModVein", stepClip);
             var stNormEff = AddState(sm, "NormEff_Loop", stepClip);
@@ -1246,14 +1226,8 @@ namespace PocketMiner.Editor
             var stMP1 = AddState(sm, "ModPow_Ov", stepClip); var dmp1 = NewDriver(stMP1); DrvAdd(dmp1, "EffR", 2f); EditorUtility.SetDirty(dmp1);
             AddCondTransition(stModPow, stMP2).AddCondition(AnimatorConditionMode.Equals, 2f, "PowerState");
             AddCondTransition(stModPow, stMP1).AddCondition(AnimatorConditionMode.Equals, 1f, "PowerState");
-            AddCondTransition(stModPow, stModFev).AddCondition(AnimatorConditionMode.Equals, 0f, "PowerState");
-            AddExitTransition(stMP2, stModFev, 0f); AddExitTransition(stMP1, stModFev, 0f);
-
-            // Fever & Friend modifiers
-            var stMFOn = AddState(sm, "ModFev_On", stepClip); var dmf = NewDriver(stMFOn); DrvAdd(dmf, "EffR", 6f); EditorUtility.SetDirty(dmf);
-            AddCondTransition(stModFev, stMFOn).AddCondition(AnimatorConditionMode.If, 0f, "FeverActive");
-            AddCondTransition(stModFev, stModFri).AddCondition(AnimatorConditionMode.IfNot, 0f, "FeverActive");
-            AddExitTransition(stMFOn, stModFri, 0f);
+            AddCondTransition(stModPow, stModFri).AddCondition(AnimatorConditionMode.Equals, 0f, "PowerState");
+            AddExitTransition(stMP2, stModFri, 0f); AddExitTransition(stMP1, stModFri, 0f);
 
             var stMFrOn = AddState(sm, "ModFri_On", stepClip); var dmfr = NewDriver(stMFrOn); DrvAdd(dmfr, "EffR", 3f); EditorUtility.SetDirty(dmfr);
             AddCondTransition(stModFri, stMFrOn).AddCondition(AnimatorConditionMode.If, 0f, "FriendBoostActive");
@@ -1395,23 +1369,23 @@ namespace PocketMiner.Editor
             var stTConv1 = AddState(sm, "Tick_Conv1", stepClip); var dtc1 = NewDriver(stTConv1); DrvAdd(dtc1, "ContractProg", 1f); EditorUtility.SetDirty(dtc1);
             var stTConv2 = AddState(sm, "Tick_Conv2", stepClip); var dtc2 = NewDriver(stTConv2); DrvAdd(dtc2, "ContractProg", 2f); EditorUtility.SetDirty(dtc2);
             var stTConv3 = AddState(sm, "Tick_Conv3", stepClip); var dtc3 = NewDriver(stTConv3); DrvAdd(dtc3, "ContractProg", 3f); EditorUtility.SetDirty(dtc3);
-            var stTFevWait = AddState(sm, "Tick_FevDispatch", stepClip);
+            var stSampleDispatch = AddState(sm, "Tick_SampleDispatch", stepClip);
             AddCondTransition(stTickInit, stTConv1).AddCondition(AnimatorConditionMode.Less, 3f, "LvConv");
             var ttc2 = AddCondTransition(stTickInit, stTConv2); ttc2.AddCondition(AnimatorConditionMode.Greater, 2f, "LvConv"); ttc2.AddCondition(AnimatorConditionMode.Less, 8f, "LvConv");
             AddCondTransition(stTickInit, stTConv3).AddCondition(AnimatorConditionMode.Greater, 7f, "LvConv");
-            AddExitTransition(stTConv1, stTFevWait, 0f); AddExitTransition(stTConv2, stTFevWait, 0f); AddExitTransition(stTConv3, stTFevWait, 0f);
+            AddExitTransition(stTConv1, stSampleDispatch, 0f); AddExitTransition(stTConv2, stSampleDispatch, 0f); AddExitTransition(stTConv3, stSampleDispatch, 0f);
 
-            var stTF1 = AddState(sm, "Tick_Fev1", stepClip); var dtf1 = NewDriver(stTF1); DrvAdd(dtf1, "FeverCharge", 1f); EditorUtility.SetDirty(dtf1);
-            var stTF2 = AddState(sm, "Tick_Fev2", stepClip); var dtf2 = NewDriver(stTF2); DrvAdd(dtf2, "FeverCharge", 2f); EditorUtility.SetDirty(dtf2);
-            var stTF3 = AddState(sm, "Tick_Fev3", stepClip); var dtf3 = NewDriver(stTF3); DrvAdd(dtf3, "FeverCharge", 3f); EditorUtility.SetDirty(dtf3);
-            AddCondTransition(stTFevWait, stTF1).AddCondition(AnimatorConditionMode.Less, 2f, "LvDrone");
-            var ttf2 = AddCondTransition(stTFevWait, stTF2); ttf2.AddCondition(AnimatorConditionMode.Greater, 1f, "LvDrone"); ttf2.AddCondition(AnimatorConditionMode.Less, 6f, "LvDrone");
-            AddCondTransition(stTFevWait, stTF3).AddCondition(AnimatorConditionMode.Greater, 5f, "LvDrone");
+            var stTF1 = AddState(sm, "Tick_Sample1", stepClip); var dtf1 = NewDriver(stTF1); DrvAdd(dtf1, "Samples", 1f); EditorUtility.SetDirty(dtf1);
+            var stTF2 = AddState(sm, "Tick_Sample2", stepClip); var dtf2 = NewDriver(stTF2); DrvAdd(dtf2, "Samples", 2f); EditorUtility.SetDirty(dtf2);
+            var stTF3 = AddState(sm, "Tick_Sample3", stepClip); var dtf3 = NewDriver(stTF3); DrvAdd(dtf3, "Samples", 3f); EditorUtility.SetDirty(dtf3);
+            AddCondTransition(stSampleDispatch, stTF1).AddCondition(AnimatorConditionMode.Less, 2f, "LvDrone");
+            var ttf2 = AddCondTransition(stSampleDispatch, stTF2); ttf2.AddCondition(AnimatorConditionMode.Greater, 1f, "LvDrone"); ttf2.AddCondition(AnimatorConditionMode.Less, 6f, "LvDrone");
+            AddCondTransition(stSampleDispatch, stTF3).AddCondition(AnimatorConditionMode.Greater, 5f, "LvDrone");
             AddExitTransition(stTF1, stModPow, 0f); AddExitTransition(stTF2, stModPow, 0f); AddExitTransition(stTF3, stModPow, 0f);
 
             // Manual Mine (UI_Sell == 1)
             var stSellInit = AddState(sm, "SellInit", stepClip);
-            var dSI = NewDriver(stSellInit); DrvSet(dSI, "Op", 90f); DrvSet(dSI, "UI_Sell", 0f); DrvAdd(dSI, "FeverCharge", 4f); DrvAdd(dSI, "ContractProg", 2f); DrvCopy(dSI, "ProdS", "EffS"); DrvCopy(dSI, "ProdR", "EffR"); DrvSet(dSI, "PM_CoinPulse", 1f); EditorUtility.SetDirty(dSI);
+            var dSI = NewDriver(stSellInit); DrvSet(dSI, "Op", 90f); DrvSet(dSI, "UI_Sell", 0f); DrvAdd(dSI, "Samples", 4f); DrvAdd(dSI, "ContractProg", 2f); DrvCopy(dSI, "ProdS", "EffS"); DrvCopy(dSI, "ProdR", "EffR"); DrvSet(dSI, "PM_CoinPulse", 1f); EditorUtility.SetDirty(dSI);
             var tSellIn = AddCondTransition(hub, stSellInit); tSellIn.AddCondition(AnimatorConditionMode.If, 0f, "IsLocal"); tSellIn.AddCondition(AnimatorConditionMode.Equals, 1f, "UI_Sell");
             AddExitTransition(stSellInit, stModPow, 0f);
 
@@ -1427,11 +1401,66 @@ namespace PocketMiner.Editor
             AddCondTransition(stStreakGate, stModPow).AddCondition(AnimatorConditionMode.Less, 4f, "ContractStreak");
             AddExitTransition(stStreakShard, stModPow, 0f);
 
-            // Golden Rush Trigger (UI_Action == 10 && FeverCharge >= 99 && !FeverActive)
-            var stFeverAct = AddState(sm, "TriggerFever", stepClip);
-            var dFev = NewDriver(stFeverAct); DrvSet(dFev, "FeverActive", 1f); DrvSet(dFev, "FeverCharge", 0f); DrvSet(dFev, "UI_Action", 0f); DrvSet(dFev, "FlagsDirty", 1f); DrvSet(dFev, "PM_CoinPulse", 1f); EditorUtility.SetDirty(dFev);
-            var tFevIn = AddCondTransition(hub, stFeverAct); tFevIn.AddCondition(AnimatorConditionMode.If, 0f, "IsLocal"); tFevIn.AddCondition(AnimatorConditionMode.Equals, 10f, "UI_Action"); tFevIn.AddCondition(AnimatorConditionMode.Greater, 98f, "FeverCharge"); tFevIn.AddCondition(AnimatorConditionMode.IfNot, 0f, "FeverActive");
-            AddExitTransition(stFeverAct, stSync, 0f);
+            // Resolve each report in the ALU so ticks and purchases cannot interrupt the debit.
+            var survey = PocketMinerSurvey.Load();
+            var report = AddState(sm, "SurveyReport", stepClip);
+            var startReport = AddCondTransition(hub, report);
+            startReport.AddCondition(AnimatorConditionMode.If, 0f, "IsLocal");
+            startReport.AddCondition(AnimatorConditionMode.Equals, 17f, "UI_Action");
+            var reportDriver = NewDriver(report);
+            DrvSet(reportDriver, "UI_Action", 0f);
+            EditorUtility.SetDirty(reportDriver);
+            for (int area = 0; area < survey.chapters.Length; area++)
+            {
+                var jobs = survey.chapters[area].jobs;
+                for (int i = 0; i < jobs.Length; i++)
+                {
+                    var job = jobs[i];
+                    int index = area * 3 + i;
+                    var award = AddState(sm, $"Survey_{index + 1:00}", stepClip);
+                    var gate = AddCondTransition(report, award);
+                    gate.AddCondition(AnimatorConditionMode.Equals, index, "SurveyDone");
+                    gate.AddCondition(AnimatorConditionMode.Greater, area - 1, "Fx_Area");
+                    gate.AddCondition(AnimatorConditionMode.Greater, job.cost - 1, "Samples");
+                    gate.AddCondition(AnimatorConditionMode.Greater, job.level - 1, job.gear);
+                    gate.AddCondition(AnimatorConditionMode.Less, 100 - job.reward, "Shards");
+                    var driver = NewDriver(award);
+                    DrvAdd(driver, "Samples", -job.cost);
+                    DrvAdd(driver, "Shards", job.reward);
+                    DrvSet(driver, "SurveyDone", index + 1);
+                    DrvSet(driver, "PM_CoinPulse", 1f);
+                    EditorUtility.SetDirty(driver);
+                    AddExitTransition(award, stSync, 0f);
+                }
+            }
+            // Evaluated last, so unmet requirements simply return without a debit.
+            AddExitTransition(report, hub, 1f);
+
+            // Repeatable laboratory recipes unlocked by survey milestones.
+            foreach (var recipe in PocketMinerSurvey.Recipes)
+            {
+                var attempt = AddState(sm, $"Assay_{recipe.action}", stepClip);
+                var start = AddCondTransition(hub, attempt);
+                start.AddCondition(AnimatorConditionMode.If, 0f, "IsLocal");
+                start.AddCondition(AnimatorConditionMode.Equals, recipe.action, "UI_Action");
+                var clear = NewDriver(attempt);
+                DrvSet(clear, "UI_Action", 0f);
+                EditorUtility.SetDirty(clear);
+                var produce = AddState(sm, $"AssayCommit_{recipe.action}", stepClip);
+                var allowed = AddCondTransition(attempt, produce);
+                allowed.AddCondition(AnimatorConditionMode.Greater, recipe.done - 1, "SurveyDone");
+                allowed.AddCondition(AnimatorConditionMode.Greater, recipe.cost - 1, "Samples");
+                allowed.AddCondition(AnimatorConditionMode.Less, 100 - recipe.amount, recipe.output);
+                if (recipe.output == "StarCores")
+                    allowed.AddCondition(AnimatorConditionMode.Greater, 0f, "Ascension");
+                var exchange = NewDriver(produce);
+                DrvAdd(exchange, "Samples", -recipe.cost);
+                DrvAdd(exchange, recipe.output, recipe.amount);
+                DrvSet(exchange, "PM_CoinPulse", 1f);
+                EditorUtility.SetDirty(exchange);
+                AddExitTransition(produce, stSync, 0f);
+                AddExitTransition(attempt, hub, 1f);
+            }
 
             // Theme Cycle (UI_Action == 11)
             var stThemeCycle = AddState(sm, "CycleTheme", stepClip);
@@ -1462,8 +1491,6 @@ namespace PocketMiner.Editor
             foreach (var sh in shardOps) AddStaleAct(sh.aid, t => t.AddCondition(AnimatorConditionMode.Greater, 29f, sh.prop));
             foreach (var sc in starOps) AddStaleAct(sc.aid, t => t.AddCondition(AnimatorConditionMode.Greater, 24f, sc.prop));
             AddStaleAct(9, t => t.AddCondition(AnimatorConditionMode.Less, 99f, "ContractProg"));
-            AddStaleAct(10, t => t.AddCondition(AnimatorConditionMode.Less, 99f, "FeverCharge"));
-            AddStaleAct(10, t => t.AddCondition(AnimatorConditionMode.If, 0f, "FeverActive"));
 
             // Fast FlagsDirty sync
             var tFastFlags = AddCondTransition(hub, stSync);
@@ -1563,38 +1590,24 @@ namespace PocketMiner.Editor
 
             var stPTap = AddState(sm, "FlagPackTap", stepClip);
             var stPFB = AddState(sm, "FlagPackFB", stepClip);
-            var stPFev = AddState(sm, "FlagPackFev", stepClip);
-            var stPPride = AddState(sm, "FlagPackPride", stepClip);
             var stPCommit = AddState(sm, "FlagPackCommit", stepClip);
 
             var dPT = NewDriver(stPTap); DrvAdd(dPT, "FlagsWork", 8f); EditorUtility.SetDirty(dPT);
             var dPF = NewDriver(stPFB); DrvAdd(dPF, "FlagsWork", 16f); EditorUtility.SetDirty(dPF);
-            var dPV = NewDriver(stPFev); DrvAdd(dPV, "FlagsWork", 32f); EditorUtility.SetDirty(dPV);
-            var dPP = NewDriver(stPPride); DrvAdd(dPP, "FlagsWork", 64f); EditorUtility.SetDirty(dPP);
             var dPC = NewDriver(stPCommit); DrvCopy(dPC, "FlagsWork", "Fx_Flags"); EditorUtility.SetDirty(dPC);
 
             AddCondTransition(stPInit, stPTap).AddCondition(AnimatorConditionMode.If, 0f, "PM_TapReact");
             var sk0 = AddCondTransition(stPInit, stPFB); sk0.AddCondition(AnimatorConditionMode.IfNot, 0f, "PM_TapReact"); sk0.AddCondition(AnimatorConditionMode.If, 0f, "FriendBoostActive");
-            var sk0b = AddCondTransition(stPInit, stPFev); sk0b.AddCondition(AnimatorConditionMode.IfNot, 0f, "PM_TapReact"); sk0b.AddCondition(AnimatorConditionMode.IfNot, 0f, "FriendBoostActive"); sk0b.AddCondition(AnimatorConditionMode.If, 0f, "FeverActive");
-            var sk0c = AddCondTransition(stPInit, stPPride); sk0c.AddCondition(AnimatorConditionMode.IfNot, 0f, "PM_TapReact"); sk0c.AddCondition(AnimatorConditionMode.IfNot, 0f, "FriendBoostActive"); sk0c.AddCondition(AnimatorConditionMode.IfNot, 0f, "FeverActive"); sk0c.AddCondition(AnimatorConditionMode.If, 0f, "UI_PrideToggle");
-            var sk0d = AddCondTransition(stPInit, stPCommit); sk0d.AddCondition(AnimatorConditionMode.IfNot, 0f, "PM_TapReact"); sk0d.AddCondition(AnimatorConditionMode.IfNot, 0f, "FriendBoostActive"); sk0d.AddCondition(AnimatorConditionMode.IfNot, 0f, "FeverActive"); sk0d.AddCondition(AnimatorConditionMode.IfNot, 0f, "UI_PrideToggle");
-
+            var skip = AddCondTransition(stPInit, stPCommit);
+            skip.AddCondition(AnimatorConditionMode.IfNot, 0f, "PM_TapReact");
+            skip.AddCondition(AnimatorConditionMode.IfNot, 0f, "FriendBoostActive");
             AddCondTransition(stPTap, stPFB).AddCondition(AnimatorConditionMode.If, 0f, "FriendBoostActive");
-            var sk1b = AddCondTransition(stPTap, stPFev); sk1b.AddCondition(AnimatorConditionMode.IfNot, 0f, "FriendBoostActive"); sk1b.AddCondition(AnimatorConditionMode.If, 0f, "FeverActive");
-            var sk1c = AddCondTransition(stPTap, stPPride); sk1c.AddCondition(AnimatorConditionMode.IfNot, 0f, "FriendBoostActive"); sk1c.AddCondition(AnimatorConditionMode.IfNot, 0f, "FeverActive"); sk1c.AddCondition(AnimatorConditionMode.If, 0f, "UI_PrideToggle");
-            var sk1d = AddCondTransition(stPTap, stPCommit); sk1d.AddCondition(AnimatorConditionMode.IfNot, 0f, "FriendBoostActive"); sk1d.AddCondition(AnimatorConditionMode.IfNot, 0f, "FeverActive"); sk1d.AddCondition(AnimatorConditionMode.IfNot, 0f, "UI_PrideToggle");
-
-            AddCondTransition(stPFB, stPFev).AddCondition(AnimatorConditionMode.If, 0f, "FeverActive");
-            var sk2c = AddCondTransition(stPFB, stPPride); sk2c.AddCondition(AnimatorConditionMode.IfNot, 0f, "FeverActive"); sk2c.AddCondition(AnimatorConditionMode.If, 0f, "UI_PrideToggle");
-            var sk2d = AddCondTransition(stPFB, stPCommit); sk2d.AddCondition(AnimatorConditionMode.IfNot, 0f, "FeverActive"); sk2d.AddCondition(AnimatorConditionMode.IfNot, 0f, "UI_PrideToggle");
-
-            AddCondTransition(stPFev, stPPride).AddCondition(AnimatorConditionMode.If, 0f, "UI_PrideToggle");
-            AddCondTransition(stPFev, stPCommit).AddCondition(AnimatorConditionMode.IfNot, 0f, "UI_PrideToggle");
-            AddExitTransition(stPPride, stPCommit, 0f);
+            AddCondTransition(stPTap, stPCommit).AddCondition(AnimatorConditionMode.IfNot, 0f, "FriendBoostActive");
+            AddExitTransition(stPFB, stPCommit, 0f);
             AddExitTransition(stPCommit, hub, 0f);
         }
 
-        // ---- 3. PM_FlagDecode (localOnly=false binary peeling decoder so BOTH local & remote see Rank, Tap, Boost, Fever, Pride) ----
+        // ---- 3. PM_FlagDecode (localOnly=false binary peeling decoder so BOTH local & remote see Rank, Tap, Boost; ignores two legacy bits) ----
         private static void BuildFlagDecodeLayer(AnimatorController ctrl, AnimationClip stepClip)
         {
             var sm = AddLayer(ctrl, "PM_FlagDecode");
@@ -1608,11 +1621,11 @@ namespace PocketMiner.Editor
 
             var d0 = NewDriver(stStart); d0.localOnly = false;
             DrvCopy(d0, "Fx_Flags", "Dec_Rem");
-            DrvSet(d0, "Vis_ShowPride", 0f); DrvSet(d0, "Vis_Fever", 0f); DrvSet(d0, "Vis_FriendBoost", 0f); DrvSet(d0, "Vis_TapReact", 0f);
+            DrvSet(d0, "Vis_FriendBoost", 0f); DrvSet(d0, "Vis_TapReact", 0f);
             EditorUtility.SetDirty(d0);
 
-            var d64 = NewDriver(stC64); d64.localOnly = false; DrvAdd(d64, "Dec_Rem", -64f); DrvSet(d64, "Vis_ShowPride", 1f); EditorUtility.SetDirty(d64);
-            var d32 = NewDriver(stC32); d32.localOnly = false; DrvAdd(d32, "Dec_Rem", -32f); DrvSet(d32, "Vis_Fever", 1f); EditorUtility.SetDirty(d32);
+            var d64 = NewDriver(stC64); d64.localOnly = false; DrvAdd(d64, "Dec_Rem", -64f); EditorUtility.SetDirty(d64);
+            var d32 = NewDriver(stC32); d32.localOnly = false; DrvAdd(d32, "Dec_Rem", -32f); EditorUtility.SetDirty(d32);
             var d16 = NewDriver(stC16); d16.localOnly = false; DrvAdd(d16, "Dec_Rem", -16f); DrvSet(d16, "Vis_FriendBoost", 1f); EditorUtility.SetDirty(d16);
             var d8 = NewDriver(stC8); d8.localOnly = false; DrvAdd(d8, "Dec_Rem", -8f); DrvSet(d8, "Vis_TapReact", 1f); EditorUtility.SetDirty(d8);
             var df = NewDriver(stDone); df.localOnly = false; DrvCopy(df, "Dec_Rem", "Vis_RankTier"); EditorUtility.SetDirty(df);
@@ -1695,9 +1708,9 @@ namespace PocketMiner.Editor
             Map99("Shards", "PM_ShardF");
             Map99("IncDispMant", "PM_IncMantF");
             Map99("IncDispExp", "PM_IncExpF");
-            Map99("Ascension", "PM_AscF");
+            Map99("SurveyDone", "PM_AscF");
             Map99("ContractProg", "PM_ContF");
-            Map99("FeverCharge", "PM_FeverF");
+            Map99("Samples", "PM_SamplesF");
             EditorUtility.SetDirty(d);
 
             var tFire = AddExitTransition(stWait, stApply, 1f);
@@ -1727,8 +1740,8 @@ namespace PocketMiner.Editor
             {
                 (0, 0, "UI_Sell", 1f, false),
                 (0, 1, "UI_Action", 8f, false),
-                (0, 2, "UI_Action", 10f, false),
-                (0, 3, "UI_PrideToggle", 1f, true),
+                (0, 2, "UI_Tab", 3f, false),
+                (0, 3, "UI_Action", 9f, false),
 
                 (1, 0, "UI_Buy", 1f, false),
                 (1, 1, "UI_Buy", 2f, false),
@@ -1741,11 +1754,11 @@ namespace PocketMiner.Editor
                 (2, 3, "UI_Action", 14f, false), // StarCore Inf upgrade
 
                 (3, 0, "UI_Action", 9f, false),
-                (3, 1, "UI_Action", 10f, false),
+                (3, 1, "UI_Action", 17f, false),
                 (3, 2, "UI_Buy", 3f, false),
                 (3, 3, "UI_Action", 13f, false), // Singularity Ascension
 
-                (4, 0, "UI_PrideToggle", 1f, true),
+                (4, 0, "UI_Tab", 3f, false),
                 (4, 1, "Fx_ShowNumbers", 1f, true),
                 (4, 2, "UI_Action", 11f, false),
                 (4, 3, "PM_SoundOn", 1f, true),
@@ -1826,21 +1839,27 @@ namespace PocketMiner.Editor
         private static void BuildTabletScreenLayer(AnimatorController ctrl, HierarchyPaths hp, AnimationClip stepClip, bool isQuest, string pfx)
         {
             var sm = AddLayer(ctrl, "PM_TabletScreen");
-            var states = new AnimatorState[5];
-            for (int t = 0; t < 5; t++)
+            void Page(int tab, string suffix, string materialName, int chapter = -1)
             {
-                var c = CreateClip($"{ClipsDir}/PM_{pfx}_TabScreen_{t}.anim");
-                SetFloat(c, hp.timerNode, typeof(GameObject), "m_IsActive", 1f);
-                Material mat = PocketMinerMaterials.LoadMat(isQuest, isQuest ? $"PM_Q_TabletScreen_{t}" : $"TabletScreen_{t}");
-                foreach (string p in hp.tabletScreenPaths)
-                    if (mat != null) SetMatRef(c, p, typeof(MeshRenderer), 0, mat);
-                states[t] = AddState(sm, $"TabScreen_{t}", c);
-                var tr = sm.AddAnyStateTransition(states[t]);
+                var clip = CreateClip($"{ClipsDir}/PM_{pfx}_TabScreen_{suffix}.anim");
+                SetFloat(clip, hp.timerNode, typeof(GameObject), "m_IsActive", 1f);
+                var mat = PocketMinerMaterials.LoadMat(isQuest, (isQuest ? "PM_Q_" : "") + materialName);
+                foreach (string path in hp.tabletScreenPaths)
+                    if (mat != null) SetMatRef(clip, path, typeof(MeshRenderer), 0, mat);
+                var state = AddState(sm, $"TabScreen_{suffix}", clip);
+                if (tab == 0) sm.defaultState = state;
+                var tr = sm.AddAnyStateTransition(state);
                 ConfigureAnyState(tr);
-                if (t < 4) tr.AddCondition(AnimatorConditionMode.Equals, t, "UI_Tab");
-                else tr.AddCondition(AnimatorConditionMode.Greater, 3f, "UI_Tab");
+                tr.AddCondition(AnimatorConditionMode.Equals, tab, "UI_Tab");
+                if (chapter < 0) return;
+                tr.AddCondition(AnimatorConditionMode.Greater, chapter * 3 - 1, "SurveyDone");
+                if (chapter < PocketMinerSurvey.ChapterCount)
+                    tr.AddCondition(AnimatorConditionMode.Less, (chapter + 1) * 3, "SurveyDone");
             }
-            sm.defaultState = states[0];
+            for (int tab = 0; tab < 5; tab++)
+                if (tab != 3) Page(tab, tab.ToString(), $"TabletScreen_{tab}");
+            for (int chapter = 0; chapter <= PocketMinerSurvey.ChapterCount; chapter++)
+                Page(3, $"Survey{chapter:00}", chapter == 0 ? "TabletScreen_3" : $"Survey{chapter:00}", chapter);
         }
 
         private static void BuildTabDigitLayers(AnimatorController ctrl, HierarchyPaths hp, string pfx)
@@ -1867,7 +1886,7 @@ namespace PocketMiner.Editor
             BuildMultiDigitLayer("PM_TabPrestNum", "PM_PrestF", hp.tabPrestPaths, "TabPrest");
             BuildMultiDigitLayer("PM_TabAscNum", "PM_AscF", hp.tabAscPaths, "TabAsc");
             BuildMultiDigitLayer("PM_TabContNum", "PM_ContF", hp.tabContPaths, "TabCont");
-            BuildMultiDigitLayer("PM_TabFeverNum", "PM_FeverF", hp.tabFeverPaths, "TabFever");
+            BuildMultiDigitLayer("PM_TabSamplesNum", "PM_SamplesF", hp.tabSamplePaths, "TabFever");
         }
 
         // ---- 7. Factory Visibility, Placement, Adjustment ----
@@ -2111,50 +2130,6 @@ namespace PocketMiner.Editor
             sm.defaultState = states[0];
         }
 
-        // ---- 12. Pride Hologram Banner + Live Lifetime/Area Digits + Crown Color ----
-        private static void BuildPrideBannerLayers(AnimatorController ctrl, HierarchyPaths hp, bool isQuest, string pfx)
-        {
-            var cOff = CreateClip($"{ClipsDir}/PM_{pfx}_Pride_Off.anim");
-            var cOn = CreateClip($"{ClipsDir}/PM_{pfx}_Pride_On.anim");
-            SetFloat(cOff, hp.timerNode, typeof(GameObject), "m_IsActive", 1f);
-            SetFloat(cOn, hp.timerNode, typeof(GameObject), "m_IsActive", 1f);
-            foreach (string p in hp.pridePartPaths)
-            {
-                SetFloat(cOff, p, typeof(GameObject), "m_IsActive", 0f);
-                SetFloat(cOn, p, typeof(GameObject), "m_IsActive", 1f);
-            }
-            BuildBoolPairLayer(ctrl, "PM_PrideBannerVis", "Vis_ShowPride", cOff, cOn, defaultOn: false);
-
-            var smCr = AddLayer(ctrl, "PM_PrideCrown");
-            var crStates = new AnimatorState[8];
-            for (int r = 0; r < 8; r++)
-            {
-                var c = CreateClip($"{ClipsDir}/PM_{pfx}_PrideCrown_{r}.anim");
-                SetFloat(c, hp.timerNode, typeof(GameObject), "m_IsActive", 1f);
-                Material cm = PocketMinerMaterials.LoadMat(isQuest, isQuest ? $"PM_Q_PrideCrown_{r}" : $"PrideCrown_{r}");
-                if (cm != null && !string.IsNullOrEmpty(hp.prideCrownMeshPath))
-                    SetMatRef(c, hp.prideCrownMeshPath, typeof(MeshRenderer), 0, cm);
-                crStates[r] = AddState(smCr, $"Crown_{r}", c);
-                var tr = smCr.AddAnyStateTransition(crStates[r]);
-                ConfigureAnyState(tr);
-                if (r < 7) tr.AddCondition(AnimatorConditionMode.Equals, r, "Vis_RankTier");
-                else tr.AddCondition(AnimatorConditionMode.Greater, 6f, "Vis_RankTier");
-            }
-            smCr.defaultState = crStates[0];
-
-            void BuildPrideDigit(string lname, string param, string target, string suffix)
-            {
-                var c0 = CreateClip($"{ClipsDir}/PM_{pfx}_PrideD_{suffix}_00.anim");
-                var c1 = CreateClip($"{ClipsDir}/PM_{pfx}_PrideD_{suffix}_99.anim");
-                SetFloat(c0, target, typeof(MeshRenderer), "material._MainTex_ST.z", 0.0f);
-                SetFloat(c1, target, typeof(MeshRenderer), "material._MainTex_ST.z", 0.99f);
-                AddBlend1DLayer(ctrl, lname, param, c0, 0f, c1, 0.99f);
-            }
-            BuildPrideDigit("PM_PrideLifeMant", "PM_LifeMantF", hp.prideLifeMantPath, "LMant");
-            BuildPrideDigit("PM_PrideLifeExp", "PM_LifeExpF", hp.prideLifeExpPath, "LExp");
-            BuildPrideDigit("PM_PrideAreaNum", "PM_AreaF", hp.prideAreaPath, "Area");
-        }
-
         // ---- 13. Showcase Panel (ShowNumbers, ProgBar, PrestigePips, RankGem, Factory Digits) ----
         private static void BuildShowcaseLayers(AnimatorController ctrl, HierarchyPaths hp, bool isQuest, string pfx)
         {
@@ -2213,7 +2188,7 @@ namespace PocketMiner.Editor
             }
             smPips.defaultState = pipStates[0];
 
-            // Rank Gem 0..7 using decoded Vis_RankTier (supports Fever + FriendBoost + Pride bits cleanly!)
+            // Rank Gem 0..7 using decoded Vis_RankTier
             var smGem = AddLayer(ctrl, "PM_RankGem");
             var gemStates = new AnimatorState[8];
             for (int r = 0; r < 8; r++)
@@ -2243,7 +2218,7 @@ namespace PocketMiner.Editor
             BuildScDigit("PM_DigitExp", "PM_DigitExpF", hp.digitExpPath, "Exp");
         }
 
-        // ---- 14. Living Factory Motion Loop (Belt UV, Drill Spin, Drones 2/3 Hover, Lab Dish Sweep, Portal Rings, Pride Crown) ----
+        // ---- 14. Living Factory Motion Loop (Belt UV, Drill Spin, Drones 2/3 Hover, Lab Dish Sweep, Portal Rings) ----
         private static void BuildLiveFactoryLayer(AnimatorController ctrl, HierarchyPaths hp, string pfx)
         {
             var idleClip = CreateClip($"{ClipsDir}/PM_{pfx}_Live_Idle.anim");
@@ -2299,7 +2274,6 @@ namespace PocketMiner.Editor
             AddSpinY(hp.portalOuterRoot, 1f);
             AddSpinY(hp.portalInnerRoot, -1f);
             AddBobY(hp.portalCoreRoot, 0.010f, 1.0f);
-            AddSpinY(hp.prideCrownPivot, 1f);
             runClip.EnsureQuaternionContinuity();
             EditorUtility.SetDirty(runClip);
 
@@ -2316,10 +2290,10 @@ namespace PocketMiner.Editor
             AddCondTransition(stRun, stIdle).AddCondition(AnimatorConditionMode.If, 0f, "Brownout");
         }
 
-        // ---- 15. Overlay FX: Brownout, Golden Rush Fever, Friend Boost, Tap Reaction, Smoke/Sparks/Burst VFX ----
+        // ---- 15. Overlay FX: Brownout, Friend Boost, Tap Reaction, Smoke/Sparks/Burst VFX ----
         private static void BuildOverlayFxLayers(
             AnimatorController ctrl, HierarchyPaths hp,
-            AnimationClip stepClip, AnimationClip wait2sClip, AnimationClip wait30sClip, AnimationClip wait60sClip,
+            AnimationClip stepClip, AnimationClip wait2sClip, AnimationClip wait60sClip,
             bool isQuest, string pfx)
         {
             // Brownout ceiling flicker
@@ -2356,41 +2330,7 @@ namespace PocketMiner.Editor
             AddCondTransition(stBrOn, stBrOff).AddCondition(AnimatorConditionMode.IfNot, 0f, "FactoryOpen");
             AddCondTransition(stBrOn, stBrOff).AddCondition(AnimatorConditionMode.IfNot, 0f, "Brownout");
 
-            // Golden Rush Fever Timer (30s local timer)
-            var smFevCtrl = AddLayer(ctrl, "PM_FeverCtrl");
-            var stFIdle = AddState(smFevCtrl, "FeverCtrl_Idle", stepClip);
-            var stFAct = AddState(smFevCtrl, "FeverCtrl_Active", wait30sClip);
-            var stFEnd = AddState(smFevCtrl, "FeverCtrl_End", stepClip);
-            smFevCtrl.defaultState = stFIdle;
-            var dFE = NewDriver(stFEnd); DrvSet(dFE, "FeverActive", 0f); DrvSet(dFE, "FlagsDirty", 1f); EditorUtility.SetDirty(dFE);
-            var tFA = AddCondTransition(stFIdle, stFAct);
-            tFA.AddCondition(AnimatorConditionMode.If, 0f, "IsLocal");
-            tFA.AddCondition(AnimatorConditionMode.If, 0f, "FeverActive");
-            AddExitTransition(stFAct, stFEnd, 1f);
-            AddExitTransition(stFEnd, stFIdle, 0f);
-
-            // Golden Rush Fever FX (all clients via Vis_Fever)
-            var cFevOff = MakeConstFloatClip($"{ClipsDir}/PM_{pfx}_FeverFX_Off.anim", hp.vfxStarsPath, typeof(GameObject), "m_IsActive", 0f);
-            var cFevOn = CreateClip($"{ClipsDir}/PM_{pfx}_FeverFX_On.anim", loop: true);
-            SetFloat(cFevOn, hp.vfxStarsPath, typeof(GameObject), "m_IsActive", 1f);
-            Material mGoldGlow = PocketMinerMaterials.LoadMat(isQuest, isQuest ? "PM_Q_FeverGoldGlow" : "FeverGoldGlow");
-            if (mGoldGlow != null)
-            {
-                foreach (var target in hp.feverGoldTargets)
-                    SetMatRef(cFevOn, target.path, typeof(MeshRenderer), target.slot, mGoldGlow);
-            }
-            EditorUtility.SetDirty(cFevOn);
-            var smFevFx = AddLayer(ctrl, "PM_FeverFX");
-            var stFFOff = AddState(smFevFx, "FeverFX_Off", cFevOff);
-            var stFFOn = AddState(smFevFx, "FeverFX_On", cFevOn);
-            smFevFx.defaultState = stFFOff;
-            var tFF1 = AddCondTransition(stFFOff, stFFOn);
-            tFF1.AddCondition(AnimatorConditionMode.If, 0f, "FactoryOpen");
-            tFF1.AddCondition(AnimatorConditionMode.If, 0f, "Vis_Fever");
-            AddCondTransition(stFFOn, stFFOff).AddCondition(AnimatorConditionMode.IfNot, 0f, "FactoryOpen");
-            AddCondTransition(stFFOn, stFFOff).AddCondition(AnimatorConditionMode.IfNot, 0f, "Vis_Fever");
-
-            // Tap Ctrl (2s flash + triggers 60s FriendBoost & +25 FeverCharge)
+            // Tap Ctrl (2s flash + triggers 60s FriendBoost & +25 Samples)
             var smTapC = AddLayer(ctrl, "PM_TapCtrl");
             var stTIdle = AddState(smTapC, "TapCtrl_Idle", stepClip);
             var stTAct = AddState(smTapC, "TapCtrl_Active", wait2sClip);
@@ -2402,7 +2342,7 @@ namespace PocketMiner.Editor
             DrvSet(dTOn, "FriendBoostActive", 1f);
             DrvSet(dTOn, "UI_TestTap", 0f);
             DrvSet(dTOn, "FlagsDirty", 1f);
-            DrvAdd(dTOn, "FeverCharge", 25f);
+            DrvAdd(dTOn, "Samples", 25f);
             EditorUtility.SetDirty(dTOn);
 
             var dTOff = NewDriver(stTCool);

@@ -14,16 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Parameters: {fileID: 0}
   controls:
-  - name: "\u81EA\u6162\u30DB\u30ED\u30B0\u30E9\u30E0\u3092\u8868\u793A"
-    icon: {fileID: 0}
-    type: 102
-    parameter:
-      name: UI_PrideToggle
-    value: 1
-    style: 0
-    subMenu: {fileID: 0}
-    subParameters: []
-    labels: []
   - name: "\u30D5\u30EC\u30F3\u30C9\u5411\u3051\u6570\u5B57\u8868\u793A"
     icon: {fileID: 0}
     type: 102

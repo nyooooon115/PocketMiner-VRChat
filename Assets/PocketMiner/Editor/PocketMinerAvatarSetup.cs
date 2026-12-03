@@ -18,7 +18,7 @@ namespace PocketMiner.Editor
     /// </summary>
     public class PocketMinerAvatarSetup : EditorWindow
     {
-        public const string ProductVersion = "v3.2";
+        public const string ProductVersion = "v4.0";
         private const string RootName = "PocketMiner";
         private const string PcTabletPath = "Assets/PocketMiner/Models/PC/tablet_v5_PC.fbx";
         private const string PcFactoryPath = "Assets/PocketMiner/Models/PC/factory_v13_PC.fbx";
@@ -38,7 +38,7 @@ namespace PocketMiner.Editor
             "Quest (Android) 用軽量モデル (音声なし)"
         };
 
-        [MenuItem("Tools/PocketMiner/選択中のアバターに追加 (v3.2)", false, 100)]
+        [MenuItem("Tools/PocketMiner/選択中のアバターに追加 (v4.0)", false, 100)]
         public static void OpenWindow()
         {
             var win = GetWindow<PocketMinerAvatarSetup>("PocketMiner 導入ツール " + ProductVersion);
@@ -85,10 +85,10 @@ namespace PocketMiner.Editor
 
             EditorGUILayout.Space(4);
             EditorGUILayout.HelpBox(
-                "v3.0 主なコンテンツ:\n" +
+                "v4.0 主なコンテンツ:\n" +
                 "・枠線完全撤廃（透過発光デジタル数字＆2段ライブHUD）\n" +
                 "・$1→$99 E98(グーゴル) 1000時間バランス＆3階層転生 (惑星→◆シャード→★次元超越)\n" +
-                "・電力グリッド(停電/過負荷1.58倍)・60秒鉱脈イベント・99%条件付き契約＆30秒4倍ラッシュ\n" +
+                "・電力グリッド(停電/過負荷1.58倍)・60秒鉱脈イベント・納品契約・14鉱区42件の地質調査\n" +
                 "・全7設備・14種鉱石＆深層ポータル・6実績トロフィー・11テーマ・直接指タッチ対応",
                 MessageType.None);
 
@@ -300,7 +300,7 @@ namespace PocketMiner.Editor
             EditorUtility.SetDirty(installer);
 
             Selection.activeGameObject = pm;
-            Debug.Log($"[PocketMiner] v2.0 {(isQuest ? "Quest" : "PCVR")} セットアップ完了 (同期ビット: {PocketMinerGenerator.ComputeSyncedBits()}/256)。");
+            Debug.Log($"[PocketMiner] v4.0 {(isQuest ? "Quest" : "PCVR")} セットアップ完了 (同期ビット: {PocketMinerGenerator.ComputeSyncedBits()}/256)。");
             return true;
         }
 
@@ -542,7 +542,6 @@ namespace PocketMiner.Editor
 
             MakePs("VFX_ChimneySmoke", smokePos, "VFX_Smoke", "PM_Q_VFX_Smoke", new Color(0.85f, 0.88f, 0.92f, 0.45f), isQuest ? 3f : 5f, 0.045f, 0.032f, 1.8f, isQuest ? 6 : 12, 0.012f);
             MakePs("VFX_DrillSparks", sparkPos, "VFX_Spark", "PM_Q_VFX_Spark", new Color(1.0f, 0.72f, 0.20f, 0.95f), isQuest ? 4f : 8f, 0.07f, 0.014f, 0.5f, isQuest ? 6 : 14, 0.015f);
-            MakePs("VFX_GoldenStars", centerPos, "VFX_Star", "PM_Q_VFX_Star", new Color(1.0f, 0.88f, 0.26f, 0.95f), isQuest ? 5f : 10f, 0.08f, 0.030f, 1.2f, isQuest ? 8 : 20, 0.24f);
             MakePs("VFX_FriendHearts", centerPos + Vector3.up * 0.05f, "VFX_Heart", "PM_Q_VFX_Heart", new Color(1.0f, 0.48f, 0.80f, 0.95f), isQuest ? 4f : 8f, 0.075f, 0.034f, 1.3f, isQuest ? 6 : 16, 0.22f);
             MakePs("VFX_EventBurst", centerPos, "VFX_Spark", "PM_Q_VFX_Spark", new Color(0.35f, 0.95f, 1.0f, 0.98f), 0f, 0.14f, 0.024f, 0.55f, isQuest ? 8 : 18, 0.06f, burstOnce: true);
         }

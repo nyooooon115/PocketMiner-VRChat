@@ -64,7 +64,7 @@ MonoBehaviour:
     subMenu: {fileID: 0}
     subParameters: []
     labels: []
-  - name: "\u30C9\u30ED\u30FC\u30F3 (\u30E9\u30C3\u30B7\u30E5\u52A0\u901F)"
+  - name: "\u30C9\u30ED\u30FC\u30F3 (\u8A66\u6599\u63A1\u96C6)"
     icon: {fileID: 0}
     type: 101
     parameter:

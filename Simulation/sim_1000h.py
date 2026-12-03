@@ -4,7 +4,7 @@ Models the exact arithmetic constraints of the VRChat FX Animator ALU:
 - Sliding-window 4-limb currency: (C0..C3 in 0..99, MScale in 0..46) covering $0 .. $99 E98.
 - Identical lifetime tracker: (L0..L3, LScale).
 - Log-scale production & costs: (S, R) with R in 0..19 (20 subs = x100 = +1 Scale, 10 subs = x10).
-- Power grid, Lab-gated Research, 14 Areas, Random Vein Events, 99%-gated Contracts & Fever,
+- Power grid, Lab-gated Research, 14 Areas, Random Vein Events, 99%-gated Contracts & Surveys,
   Friend Cheer, Planetary Prestige -> Galactic Shards -> Singularity Ascension -> StarCores.
 
 Run:
@@ -21,6 +21,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BALANCE_OUT = REPO_ROOT / "GameDesign" / "v3_balance.json"
 
+CHAPTERS = json.loads((REPO_ROOT / "Assets/PocketMiner/Editor/survey_catalog.json").read_text("utf8"))["chapters"]
 MANT = [1, 1, 2, 2, 3, 3, 4, 5, 6, 8, 10, 13, 16, 20, 25, 32, 40, 50, 63, 79]
 MAX_MSCALE = 46  # $99 E98
 
@@ -149,8 +150,8 @@ class PocketMinerV3ALU:
     # Dynamic gameplay states
     ContractProg: int = 0
     ContractCount: int = 0
-    FeverCharge: int = 0
-    FeverRem: int = 0
+    Samples: int = 0
+    SurveyDone: int = 0
     FriendRem: int = 0
     VeinEvent: int = 0  # 0=Normal(65%), 1=Rich(20%), 2=Rift(10%), 3=Storm(5%)
     EventTicks: int = 0
@@ -195,8 +196,6 @@ class PocketMinerV3ALU:
             r -= 4
         elif ps == 1:
             r += 2
-        if self.FeverRem > 0:
-            r += 6
         if self.FriendRem > 0:
             r += 3
         if self.VeinEvent == 1:
@@ -367,7 +366,7 @@ class PocketMinerV3ALU:
             self.add_sr(0, 7)  # minimum $5 manual click at Lv0
         else:
             self.add_sr(es, er + 2)
-        self.FeverCharge = min(99, self.FeverCharge + 4)
+        self.Samples = min(99, self.Samples + 4)
         self.ContractProg = min(99, self.ContractProg + 2)
 
     def claim_contract(self) -> bool:
@@ -383,16 +382,23 @@ class PocketMinerV3ALU:
             self.Shards = min(99, self.Shards + shard_gain)
         return True
 
-    def trigger_fever(self) -> bool:
-        if self.FeverCharge < 99 or self.FeverRem > 0:
+    def report_survey(self) -> bool:
+        area, index = divmod(self.SurveyDone, 3)
+        if area >= len(CHAPTERS) or self.Fx_Area < area:
             return False
-        self.FeverCharge = 0
-        self.FeverRem = 30
+        job = CHAPTERS[area]["jobs"][index]
+        if self.Samples < job["cost"] or getattr(self, job["gear"]) < job["level"]:
+            return False
+        if self.Shards + job["reward"] > 99:
+            return False
+        self.Samples -= job["cost"]
+        self.Shards += job["reward"]
+        self.SurveyDone += 1
         return True
 
     def friend_tap(self) -> None:
         self.FriendRem = 60
-        self.FeverCharge = min(99, self.FeverCharge + 25)
+        self.Samples = min(99, self.Samples + 25)
 
     def buy_shard_upgrade(self, name: str) -> bool:
         if name not in SHARD_UP_GAIN:
@@ -468,7 +474,7 @@ class PocketMinerV3ALU:
         """Exact tick step; supports batching large idle intervals without altering RNG event schedule."""
         rem = seconds
         while rem > 0:
-            if rem >= 60 and self.EventTicks == 0 and self.FeverRem == 0 and self.FriendRem == 0:
+            if rem >= 60 and self.EventTicks == 0 and self.FriendRem == 0:
                 chunk = min(60, rem)
                 self._apply_idle_chunk(chunk)
                 rem -= chunk
@@ -484,7 +490,7 @@ class PocketMinerV3ALU:
             self.VeinEvent = 1
         elif roll < 0.95:
             self.VeinEvent = 2
-            self.FeverCharge = min(99, self.FeverCharge + 15)
+            self.Samples = min(99, self.Samples + 15)
         else:
             self.VeinEvent = 3
 
@@ -495,9 +501,9 @@ class PocketMinerV3ALU:
         self.add_sr(es, er + extra_u)
 
         conv_step = 1 + (1 if self.LvConv >= 3 else 0) + (1 if self.LvConv >= 8 else 0)
-        fev_step = 1 + (1 if self.LvDrone >= 2 else 0) + (1 if self.LvDrone >= 6 else 0)
+        sample_step = 1 + (1 if self.LvDrone >= 2 else 0) + (1 if self.LvDrone >= 6 else 0)
         self.ContractProg = min(99, self.ContractProg + conv_step * chunk)
-        self.FeverCharge = min(99, self.FeverCharge + fev_step * chunk)
+        self.Samples = min(99, self.Samples + sample_step * chunk)
         self.EventTicks += chunk
         while self.EventTicks >= 60:
             self.EventTicks -= 60
@@ -508,12 +514,10 @@ class PocketMinerV3ALU:
         self.add_sr(es, er)
 
         conv_step = 1 + (1 if self.LvConv >= 3 else 0) + (1 if self.LvConv >= 8 else 0)
-        fev_step = 1 + (1 if self.LvDrone >= 2 else 0) + (1 if self.LvDrone >= 6 else 0)
+        sample_step = 1 + (1 if self.LvDrone >= 2 else 0) + (1 if self.LvDrone >= 6 else 0)
         self.ContractProg = min(99, self.ContractProg + conv_step)
-        self.FeverCharge = min(99, self.FeverCharge + fev_step)
+        self.Samples = min(99, self.Samples + sample_step)
 
-        if self.FeverRem > 0:
-            self.FeverRem -= 1
         if self.FriendRem > 0:
             self.FriendRem -= 1
 
@@ -524,7 +528,7 @@ class PocketMinerV3ALU:
 
 
 def smart_ai_decisions(sim: PocketMinerV3ALU, active_play: bool) -> None:
-    """Simulated player priority policy: keep power healthy, buy best ROI, claim contracts/fever/prestiges."""
+    """Simulated player priority policy: keep power healthy, buy best ROI, claim contracts/surveys/prestiges."""
     # StarCore upgrades first
     for su in ("StarInf", "StarVoid", "StarTime"):
         while sim.buy_star_upgrade(su):
@@ -535,8 +539,8 @@ def smart_ai_decisions(sim: PocketMinerV3ALU, active_play: bool) -> None:
         while sim.buy_shard_upgrade(shu):
             pass
 
-    if active_play and sim.FeverCharge >= 99:
-        sim.trigger_fever()
+    if active_play:
+        sim.report_survey()
     if active_play and sim.ContractProg >= 99:
         sim.claim_contract()
 

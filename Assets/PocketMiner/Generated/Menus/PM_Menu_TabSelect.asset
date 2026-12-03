@@ -44,7 +44,7 @@ MonoBehaviour:
     subMenu: {fileID: 0}
     subParameters: []
     labels: []
-  - name: "4. \u5951\u7D04\u30BF\u30D6"
+  - name: "4. \u5730\u8CEA\u8ABF\u67FB\u624B\u5E33"
     icon: {fileID: 0}
     type: 102
     parameter:

@@ -34,6 +34,10 @@ def is_shippable_file(rel_posix: str) -> bool:
         return False
     if rel_posix.startswith("Editor/") and (rel_posix.endswith(".cs") or rel_posix.endswith(".asmdef")):
         return True
+    if rel_posix.startswith("Generated/Clips/") and re.search(
+        r"_(?:Pride[^/]*|FeverFX_[^/]*|Wait30s|TabScreen_3)\.anim$", rel_posix
+    ):
+        return False
     if rel_posix.startswith("Generated/") and not rel_posix.endswith(".tmp"):
         return True
     if rel_posix.startswith("Audio/") and rel_posix.endswith(".wav"):
@@ -44,7 +48,7 @@ def is_shippable_file(rel_posix: str) -> bool:
         return True
     if rel_posix in SHIP_MODELS:
         return True
-    if rel_posix == "README_JP.txt":
+    if rel_posix in {"README_JP.txt", "Editor/survey_catalog.json"}:
         return True
     return False
 
@@ -183,7 +187,7 @@ def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Build clean PocketMiner .unitypackage")
     parser.add_argument("--source", type=Path, default=repo_root / "Assets" / "PocketMiner")
-    parser.add_argument("--out", type=Path, default=repo_root / "Release" / "PocketMiner_v3.2.unitypackage")
+    parser.add_argument("--out", type=Path, default=repo_root / "Release" / "PocketMiner_v4.0.unitypackage")
     parser.add_argument("--prefix", type=str, default="Assets/PocketMiner")
     args = parser.parse_args()
     build_unitypackage(args.source, args.out, args.prefix)

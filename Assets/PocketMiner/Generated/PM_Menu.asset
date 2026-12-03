@@ -74,7 +74,7 @@ MonoBehaviour:
     subMenu: {fileID: 11400000, guid: 1129264b29405bb44ab64a561cae4e75, type: 2}
     subParameters: []
     labels: []
-  - name: "\u30D5\u30EC\u30F3\u30C9\u30FB\u81EA\u6162\u8A2D\u5B9A"
+  - name: "\u30D5\u30EC\u30F3\u30C9\u8A2D\u5B9A"
     icon: {fileID: 0}
     type: 103
     parameter:

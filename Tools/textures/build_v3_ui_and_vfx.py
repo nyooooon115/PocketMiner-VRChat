@@ -176,7 +176,7 @@ def draw_chrome(d: ImageDraw.ImageDraw, active_tab: int):
     rr(d, [16, 10, W - 16, 102], fill=PANEL, outline=LINE, r=12, width=2)
 
     # Row 1 labels (open flat dark panel space behind every digit quad)
-    txt(d, 32, 34, "POCKET MINER  3.2", 19, CY, anchor="lm")
+    txt(d, 32, 34, "POCKET MINER  4.0", 19, CY, anchor="lm")
     d.line([236, 18, 236, 50], fill=DIVIDER, width=2)
 
     txt(d, 266, 34, "$", 28, GOLD, anchor="rm")
@@ -188,7 +188,7 @@ def draw_chrome(d: ImageDraw.ImageDraw, active_tab: int):
     txt(d, 748, 34, "AREA", 19, (165, 225, 255), anchor="rm")
     d.line([824, 18, 824, 50], fill=DIVIDER, width=2)
 
-    txt(d, 1240, 34, ["採掘", "設備", "研究・超越", "契約・転生", "実績・設定"][active_tab],
+    txt(d, 1240, 34, ["採掘", "設備", "研究・超越", "地質調査", "実績・設定"][active_tab],
         22, WHITE_TEXT, anchor="rm")
 
     # Hairline separator
@@ -201,21 +201,21 @@ def draw_chrome(d: ImageDraw.ImageDraw, active_tab: int):
     txt(d, 290, 78, "転生", 18, OR, anchor="rm")
     d.line([370, 63, 370, 94], fill=DIVIDER, width=2)
 
-    txt(d, 456, 78, "超越 ★", 18, GOLD, anchor="rm")
+    txt(d, 456, 78, "報告済", 18, GOLD, anchor="rm")
     d.line([536, 63, 536, 94], fill=DIVIDER, width=2)
 
     txt(d, 602, 78, "契約", 18, GREEN, anchor="rm")
     txt(d, 658, 78, "%", 18, GREEN, anchor="lm")
     d.line([704, 63, 704, 94], fill=DIVIDER, width=2)
 
-    txt(d, 808, 78, "ラッシュ", 18, GOLD, anchor="rm")
-    txt(d, 864, 78, "%", 18, GOLD, anchor="lm")
+    txt(d, 808, 78, "試料", 18, GOLD, anchor="rm")
+    txt(d, 864, 78, "個", 18, GOLD, anchor="lm")
     d.line([910, 63, 910, 94], fill=DIVIDER, width=2)
 
     txt(d, 1240, 78, "下のタブで画面切替", 17, GRAY_TEXT, anchor="rm")
 
     # Bottom 5-tab bar
-    labels = ["採掘", "設備", "研究・超越", "契約・転生", "実績・設定"]
+    labels = ["採掘", "設備", "研究・超越", "地質調査", "実績・設定"]
     for i, lb in enumerate(labels):
         rect = TAB_RECTS[i]
         is_act = (i == active_tab)
@@ -278,8 +278,8 @@ def make_tab0_mine():
     draw_action_buttons(d, [
         ("手動採掘", "売却して資金と進捗を獲得", (25, 93, 77), GREEN, WHITE_TEXT),
         ("次のエリアへ", "資金を使って鉱区を開放", BLUE_DARK, CY, WHITE_TEXT),
-        ("ラッシュ発動", "99%で発動・30秒間 収益4倍", GOLD_DARK, GOLD, GOLD),
-        ("自慢モード切替", "頭上ホログラムを表示・非表示", PURPLE_DARK, PURPLE, WHITE_TEXT),
+        ("地質調査手帳", "次の依頼と報酬を確認", GOLD_DARK, GOLD, GOLD),
+        ("納品契約を完了", "契約が99%に達したら納品", PURPLE_DARK, PURPLE, WHITE_TEXT),
     ])
     img.save(MAT_DIR / "tablet_tab0_mine.png")
     img.save(MAT_DIR / "tablet_ui_main.png")
@@ -298,7 +298,7 @@ def make_tab1_equip():
         ("2. 精錬炉", "精錬倍率(+1段階)・電力消費1・補助炉＆煙突進化", "初 $25〜", 0.56, OR),
         ("3. ベルトコンベア", "契約進捗の自動充填を加速 (Lv3/Lv8で2倍・3倍速)", "初 $40〜", 0.64, CY),
         ("4. 発電機", "電力供給 +3/Lv (過負荷+6で収益x1.58 / 不足で停電)", "初 $63〜", 0.80, GREEN),
-        ("5. 採掘ドローン", "ラッシュ充填加速・3機編隊・電力消費2", "初 $250〜", 0.42, CY),
+        ("5. 採掘ドローン", "試料の採集を加速・3機編隊・電力消費2", "初 $250〜", 0.42, CY),
         ("6. 倉庫サイロ", "納品契約の報酬ボーナス強化・左翼タンク増設", "初 $100〜", 0.50, GOLD),
         ("7. 研究所", "研究ツリー上限解放 (2 + 2xLv, 最大20段)・電力消費2", "初 $630〜", 0.34, PURPLE),
     ]
@@ -315,7 +315,7 @@ def make_tab1_equip():
         ("採掘機を強化", "主力生産アップ (Lv連動指数価格)", GREEN_DARK, GREEN, (220, 255, 235)),
         ("精錬炉を強化", "精錬ラインアップ (Lv連動指数価格)", GREEN_DARK, GREEN, (220, 255, 235)),
         ("コンベアを強化", "納品契約の進行を加速", BLUE_DARK, CY, WHITE_TEXT),
-        ("ドローンを強化", "ラッシュの充填を加速", PURPLE_DARK, PURPLE, (240, 220, 255)),
+        ("ドローンを強化", "試料の採集を加速", PURPLE_DARK, PURPLE, (240, 220, 255)),
     ])
     img.save(MAT_DIR / "tablet_tab1_equip.png")
 
@@ -342,11 +342,11 @@ def make_tab2_research():
         y += 54
 
     rr(d, [16, 418, 872, 696], fill=PANEL, outline=(160, 110, 40), r=12)
-    txt(d, 36, 438, "恒久強化: 銀河シャード ◆ (4種) ＆ スターコア ★ (3種)", 22, GOLD)
+    txt(d, 36, 438, "試料加工   /   調査の報告数でレシピを解放", 22, GOLD)
     metas = [
-        ("◆ シャード恒久4種", "生産(+2)・売却(+1)・共鳴(転生◆増)・効率化(転生維持)", PURPLE),
-        ("★ 次元超越 (転生4回＋E18以上)", "全惑星進行を統合リセットし 究極通貨 スターコア ★ 獲得", GOLD),
-        ("★ スターコア強化 (全周回で永続)", "無限生産コア・時空加速コア・虚空共鳴コアでE98グーゴルへ", CY),
+        ("6件  ｜  選鉱", "試料20個 → 契約進捗＋30%。契約が69%以下で加工。", PURPLE),
+        ("18件  ｜  結晶精製", "試料48個 → 銀河シャード1個。恒久強化の材料に。", GOLD),
+        ("36件＋次元超越1回  ｜  星核合成", "試料96個 → スターコア1個。各加工はメニューの「研究・試料加工」から。", CY),
     ]
     y = 480
     for title, desc, col in metas:
@@ -365,38 +365,47 @@ def make_tab2_research():
 
 
 def make_tab3_contract():
-    img = Image.new("RGB", (W, H), BG)
-    d = ImageDraw.Draw(img)
-    draw_chrome(d, active_tab=3)
-
-    rr(d, [16, 124, 872, 412], fill=PANEL, outline=LINE, r=12)
-    txt(d, 36, 144, "条件付き納品契約 / フィーバー / ランダム鉱脈イベント", 22, CY)
-    rr(d, [34, 184, 852, 256], fill=PANEL_DARK, outline=GREEN, r=10, width=2)
-    txt(d, 52, 198, "納品契約 (条件: 上部バー「契約」が 99% 到達で解放)", 19, GREEN)
-    txt(d, 52, 228, "報酬: 現在収益の特大ボーナス＋連続4回目ごとに銀河シャード ◆ 獲得！", 16, WHITE_TEXT)
-
-    rr(d, [34, 266, 852, 336], fill=PANEL_DARK, outline=GOLD, r=10, width=2)
-    txt(d, 52, 280, "ゴールデンラッシュ (条件: 「ラッシュ」99% 到達で解放)", 19, GOLD)
-    txt(d, 52, 310, "発動中は 30秒間 収益4倍＆黄金星演出！手動採掘・ドローン・友人の応援で加速", 16, WHITE_TEXT)
-
-    rr(d, [34, 346, 852, 400], fill=PANEL_DARK, outline=OR, r=10, width=2)
-    txt(d, 52, 372, "60秒イベント: 豊鉱脈(x2) / 時空亀裂(x4+充填) / 太陽嵐(過負荷シールド時x2.5！)", 17, OR, anchor="lm")
-
-    rr(d, [16, 424, 872, 696], fill=PANEL, outline=(120, 75, 190), r=12)
-    txt(d, 36, 444, "第1階層 惑星移転 ＆ 第3階層 ★次元超越リセット", 22, PURPLE)
-    txt(d, 44, 492, "・ 惑星移転 (転生): 初回約 $630K から指数上昇。恒久倍率 x2.51 ＋ 銀河シャード ◆ を獲得。", 17, WHITE_TEXT)
-    txt(d, 44, 530, "・ 深層エリア 6〜14: 後方の時空ポータル起動＆右側標本棚に希少鉱石コレクション展示。", 17, WHITE_TEXT)
-    txt(d, 44, 568, "・ ★次元超越: 惑星移転 4回以上 ＋ 大規模資金($1 E18〜)達成でスターコア★を獲得！", 17, GOLD)
-    txt(d, 44, 606, "・ フレンド協力: 他プレイヤーの工場タッチで 60秒間 収益 2 倍 + ハート応援！", 17, GREEN)
-    txt(d, 44, 644, "・ メニュー内の各種メニューから全設備/研究/シャード/スターコアを個別操作可能。", 16, CY)
-
-    draw_action_buttons(d, [
-        ("納品契約を完了", "契約99%時のみ解放・資金＆◆", GREEN_DARK, GREEN, (220, 255, 235)),
-        ("ゴールデンラッシュ", "ラッシュ99%で発動・30秒 収益4倍", GOLD_DARK, GOLD, GOLD),
-        ("惑星移転 (転生)", "指数閾値達成で◆獲得＆次周回へ", (125, 48, 8), OR, (255, 238, 215)),
-        ("★ 次元超越を実行", "転生4回以上+目標額で★コア獲得", PURPLE_DARK, PURPLE, (240, 220, 255)),
-    ])
-    img.save(MAT_DIR / "tablet_tab3_contract.png")
+    chapters = json.loads((ASSETS_PM / "Editor/survey_catalog.json").read_text("utf8"))["chapters"]
+    equipment = dict(LvA="採掘機", LvB="精錬炉", LvConv="コンベア", LvGen="発電機",
+                     LvDrone="ドローン", LvStore="倉庫", LvLab="研究所")
+    for index in range(len(chapters) + 1):
+        img = Image.new("RGB", (W, H), BG)
+        d = ImageDraw.Draw(img)
+        draw_chrome(d, active_tab=3)
+        rr(d, [16, 128, 872, 694], fill=(225, 221, 197), r=14)
+        ink = (32, 52, 48)
+        if index < len(chapters):
+            chapter = chapters[index]
+            txt(d, 46, 148, f"地質調査手帳   /   AREA {index + 1:02d}", 23, ink)
+            txt(d, 40, 192, chapter["site"], 62, ink)
+            ore = Image.open(ICONS_DIR / ("ore_" + chapter["ore"] + ".png")).convert("RGBA")
+            ore.thumbnail((140, 140), Image.Resampling.LANCZOS)
+            img.paste(ore, (686, 140), ore)
+            txt(d, 46, 287, "現在エリアがこの鉱区以上で報告できます。", 21, ink)
+            for offset, job in enumerate(chapter["jobs"]):
+                y = 341 + offset * 90
+                d.line([46, y, 838, y], fill=(140, 152, 130), width=2)
+                txt(d, 49, y + 13, f'{index * 3 + offset + 1:02d}', 31, (65, 102, 83))
+                txt(d, 125, y + 7, job["title"], 26, ink)
+                gear = "設備不要" if job["level"] == 0 else f'{equipment[job["gear"]]} Lv{job["level"]}以上'
+                txt(d, 126, y + 48, f'試料 {job["cost"]}個   /   {gear}', 20, ink)
+                txt(d, 825, y + 40, f'◆ +{job["reward"]}', 26, (78, 66, 108), anchor="rm")
+            txt(d, 46, 623, "「報告済」の次の番号から順番に提出。", 22, ink)
+            txt(d, 46, 658, "報酬の空きが足りないときは、研究画面でシャードを使用。", 17, ink)
+        else:
+            txt(d, 50, 192, "地質調査手帳   /   全巻収録", 24, ink)
+            txt(d, 45, 263, "時空地図、完成。", 63, ink)
+            txt(d, 50, 390, "14鉱区・42件の調査をすべて記録しました。", 27, ink)
+            txt(d, 50, 486, "鉱石の標本は「実績・設定」で見返せます。", 22, ink)
+        draw_action_buttons(d, [
+            ("納品契約を完了", "契約99%で資金を獲得", GREEN_DARK, GREEN, WHITE_TEXT),
+            ("調査を報告" if index < len(chapters) else "全調査完了",
+             "条件を満たした次の1件を提出" if index < len(chapters) else "42件を記録しました", BLUE_DARK, CY, WHITE_TEXT),
+            ("惑星移転（転生）", "資金条件達成で次の周回へ", GOLD_DARK, GOLD, GOLD),
+            ("次元超越を実行", "転生4回以上＋資金条件", PURPLE_DARK, PURPLE, WHITE_TEXT),
+        ])
+        name = "tablet_tab3_contract.png" if index == 0 else f"survey_{index:02d}.png"
+        img.save(MAT_DIR / name)
 
 
 def make_tab4_achieve():
@@ -440,7 +449,7 @@ def make_tab4_achieve():
         txt(d, bx + 131, by + 27, tp, 18, WHITE_TEXT, anchor="mm")
 
     draw_action_buttons(d, [
-        ("自慢モード切替", "生涯実績ホログラム表示切替", PURPLE_DARK, PURPLE, (240, 220, 255)),
+        ("地質調査手帳", "調査の条件と報酬を見る", PURPLE_DARK, PURPLE, (240, 220, 255)),
         ("フレンド数値表示", "ショーケース数値の公開切替", BLUE_DARK, CY, WHITE_TEXT),
         ("次テーマへ切替", "11種テーマ外観を切替", GOLD_DARK, GOLD, GOLD),
         ("効果音 ON / OFF", "工場サウンド・効果音切替", GREEN_DARK, GREEN, (220, 255, 235)),

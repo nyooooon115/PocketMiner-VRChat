@@ -165,6 +165,9 @@ namespace PocketMiner.Editor
             foreach (string path in factoryTextures)
                 SetStandardTextureRule(path, 2048);
 
+            for (int i = 1; i <= PocketMinerSurvey.ChapterCount; i++)
+                SetStandardTextureRule(MaterialsDir + $"/survey_{i:00}.png", 2048);
+
             SetStandardTextureRule(MaterialsDir + "/factory/label_e.png", 512, alphaTrans: true, clamp: true, noNpot: true);
             SetStandardTextureRule(MaterialsDir + "/pride_banner.png", 1024, alphaTrans: true, clamp: true);
             foreach (string vfxName in new[] { "vfx_smoke.png", "vfx_spark.png", "vfx_star.png", "vfx_heart.png" })
@@ -510,6 +513,8 @@ namespace PocketMiner.Editor
             };
             for (int ti = 0; ti < tabFiles.Length; ti++)
                 Pc($"TabletScreen_{ti}", Color.white, 0.06f, 0.68f, LoadTex(tabFiles[ti]), Color.white, 0.92f);
+            for (int i = 1; i <= PocketMinerSurvey.ChapterCount; i++)
+                Pc($"Survey{i:00}", Color.white, 0.06f, 0.68f, LoadTex($"survey_{i:00}.png"), Color.white, 0.92f);
             Pc("ScreenUI", Color.white, 0.06f, 0.68f, LoadTex(tabFiles[0]), Color.white, 0.92f);
 
             // All 11 themes
@@ -598,6 +603,8 @@ namespace PocketMiner.Editor
             };
             for (int ti = 0; ti < tabFiles.Length; ti++)
                 QToon($"PM_Q_TabletScreen_{ti}", LoadTex(tabFiles[ti]));
+            for (int i = 1; i <= PocketMinerSurvey.ChapterCount; i++)
+                QToon($"PM_Q_Survey{i:00}", LoadTex($"survey_{i:00}.png"));
             QToon("ScreenUI", LoadTex(tabFiles[0]));
 
             foreach (string qd in new[]

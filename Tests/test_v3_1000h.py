@@ -6,6 +6,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "Simulation"))
 
 from sim_1000h import (  # noqa: E402
+    CHAPTERS,
     ASCEND_MIN_PRESTIGE,
     EQUIP_SPECS,
     MAX_AREA,
@@ -27,7 +28,7 @@ def assert_invariants(sim: PocketMinerV3ALU) -> None:
     assert 0 <= sim.Fx_Area <= MAX_AREA
     assert 0 <= sim.Fx_Prestige <= MAX_PRESTIGE
     assert 0 <= sim.Ascension <= MAX_ASCENSION
-    assert 0 <= sim.ContractProg <= 99 and 0 <= sim.FeverCharge <= 99
+    assert 0 <= sim.ContractProg <= 99 and 0 <= sim.Samples <= 99
 
 
 def test_anti_exploits() -> None:
@@ -41,14 +42,30 @@ def test_anti_exploits() -> None:
     assert sim.ContractProg == 0 and sim.ContractCount == 1
     assert not sim.claim_contract(), "Contract spam at 0% must fail"
 
-    # 2. Fever gated at 99% & cannot double trigger
-    sim.FeverCharge = 98
-    assert not sim.trigger_fever()
-    sim.FeverCharge = 99
-    assert sim.trigger_fever()
-    assert sim.FeverRem == 30 and sim.FeverCharge == 0
-    sim.FeverCharge = 99
-    assert not sim.trigger_fever(), "Cannot re-trigger while active"
+    # Every assignment charges once, rejects unmet requirements, and advances once.
+    survey = PocketMinerV3ALU()
+    for area, chapter in enumerate(CHAPTERS):
+        for job in chapter["jobs"]:
+            survey.Samples = job["cost"]
+            setattr(survey, job["gear"], job["level"])
+            if area:
+                survey.Fx_Area = area - 1
+                assert not survey.report_survey()
+            survey.Fx_Area = area
+            if job["level"]:
+                setattr(survey, job["gear"], job["level"] - 1)
+                assert not survey.report_survey()
+                setattr(survey, job["gear"], job["level"])
+            survey.Shards = 100 - job["reward"]
+            assert not survey.report_survey()
+            survey.Shards = 0
+            survey.Samples -= 1
+            assert not survey.report_survey()
+            survey.Samples += 1
+            before = survey.SurveyDone
+            assert survey.report_survey()
+            assert (survey.SurveyDone, survey.Samples, survey.Shards) == (before + 1, 0, job["reward"])
+    assert survey.SurveyDone == 42 and not survey.report_survey()
 
     # 3. Unaffordable purchases rejected cleanly
     s_empty = PocketMinerV3ALU()

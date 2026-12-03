@@ -43,7 +43,7 @@ namespace PocketMiner.Editor
             AddButton(mEquip, "精錬炉 (+1 / 電力1)", "UI_Buy", 2f);
             AddButton(mEquip, "コンベア (契約加速)", "UI_Buy", 4f);
             AddButton(mEquip, "発電機 (電力+3)", "UI_Buy", 5f);
-            AddButton(mEquip, "ドローン (ラッシュ加速)", "UI_Buy", 6f);
+            AddButton(mEquip, "ドローン (試料採集)", "UI_Buy", 6f);
             AddButton(mEquip, "倉庫サイロ (契約報酬)", "UI_Buy", 7f);
             AddButton(mEquip, "研究所 (研究上限+2)", "UI_Buy", 8f);
 
@@ -52,6 +52,9 @@ namespace PocketMiner.Editor
             AddButton(mResearch, "精錬研究 (+2段)", "UI_Action", 2f);
             AddButton(mResearch, "物流研究 (+1段)", "UI_Action", 3f);
             AddButton(mResearch, "電力研究 (容量+4)", "UI_Action", 4f);
+
+            foreach (var recipe in PocketMinerSurvey.Recipes)
+                AddButton(mResearch, recipe.label, "UI_Action", recipe.action);
 
             // 2b. 銀河シャード恒久強化 (4 items <= 8)
             AddButton(mShard, "生産コア (◆)", "UI_Action", 5f);
@@ -66,19 +69,20 @@ namespace PocketMiner.Editor
             AddButton(mAscend, "★ 虚空共鳴コア", "UI_Action", 16f);
 
             // 2. 研究・契約・転生 (7 items <= 8)
-            AddSubMenu(mProgress, "研究ツリー (4系統)", mResearch);
+            AddSubMenu(mProgress, "研究・試料加工", mResearch);
             AddSubMenu(mProgress, "銀河シャード強化 (4種)", mShard);
             AddSubMenu(mProgress, "★ 次元超越・コア", mAscend);
             AddButton(mProgress, "次エリアへ進出", "UI_Action", 8f);
             AddButton(mProgress, "納品契約完了 (99%時)", "UI_Action", 9f);
-            AddButton(mProgress, "ゴールデンラッシュ (4倍)", "UI_Action", 10f);
+            AddToggle(mProgress, "地質調査手帳を開く", "UI_Tab", 3f);
+            AddButton(mProgress, "次の調査を報告", "UI_Action", 17f);
             AddButton(mProgress, "惑星移転 / 転生", "UI_Buy", 3f);
 
             // 4b. タブレット画面タブ切替 (5 items <= 8)
             AddToggle(mTabSelect, "1. 採掘タブ", "UI_Tab", 0f);
             AddToggle(mTabSelect, "2. 設備タブ", "UI_Tab", 1f);
             AddToggle(mTabSelect, "3. 研究タブ", "UI_Tab", 2f);
-            AddToggle(mTabSelect, "4. 契約タブ", "UI_Tab", 3f);
+            AddToggle(mTabSelect, "4. 地質調査手帳", "UI_Tab", 3f);
             AddToggle(mTabSelect, "5. 実績・鉱石タブ", "UI_Tab", 4f);
 
             // 4. タブレット操作 (5 items <= 8)
@@ -137,8 +141,7 @@ namespace PocketMiner.Editor
             AddSubMenu(mThemeRoot, "新テーマ (8〜11)", mTheme2);
             AddButton(mThemeRoot, "次のテーマへ切替", "UI_Action", 11f);
 
-            // 7. フレンド・自慢設定 (3 items <= 8)
-            AddToggle(mSocial, "自慢ホログラムを表示", "UI_PrideToggle", 1f);
+            // 7. フレンド設定 (3 items <= 8)
             AddToggle(mSocial, "フレンド向け数字表示", "Fx_ShowNumbers", 1f);
             AddButton(mSocial, "フレンド応援・タップテスト", "UI_TestTap", 1f);
 
@@ -149,7 +152,7 @@ namespace PocketMiner.Editor
             AddSubMenu(top, "タブレット操作", mTablet);
             AddSubMenu(top, "工場の配置・調整", mPlaceRoot);
             AddSubMenu(top, "工場テーマ (11種)", mThemeRoot);
-            AddSubMenu(top, "フレンド・自慢設定", mSocial);
+            AddSubMenu(top, "フレンド設定", mSocial);
             AddToggle(top, "効果音 ON/OFF", "PM_SoundOn", 1f);
 
             var allMenus = new[]

@@ -1,0 +1,382 @@
+{
+  "chapters": [
+    {
+      "site": "炭焼き谷",
+      "ore": "coal",
+      "jobs": [
+        {
+          "title": "露頭の採炭",
+          "gear": "LvA",
+          "level": 0,
+          "cost": 6,
+          "reward": 1
+        },
+        {
+          "title": "灰分の選別",
+          "gear": "LvConv",
+          "level": 1,
+          "cost": 11,
+          "reward": 2
+        },
+        {
+          "title": "石炭層の柱状図",
+          "gear": "LvDrone",
+          "level": 2,
+          "cost": 16,
+          "reward": 3
+        }
+      ]
+    },
+    {
+      "site": "赤錆の段丘",
+      "ore": "iron",
+      "jobs": [
+        {
+          "title": "磁鉄砂の回収",
+          "gear": "LvB",
+          "level": 1,
+          "cost": 10,
+          "reward": 1
+        },
+        {
+          "title": "酸化帯の分離",
+          "gear": "LvGen",
+          "level": 1,
+          "cost": 15,
+          "reward": 2
+        },
+        {
+          "title": "鉄床の磁気測量",
+          "gear": "LvStore",
+          "level": 2,
+          "cost": 20,
+          "reward": 3
+        }
+      ]
+    },
+    {
+      "site": "緑青水路",
+      "ore": "copper",
+      "jobs": [
+        {
+          "title": "孔雀石の採取",
+          "gear": "LvConv",
+          "level": 2,
+          "cost": 14,
+          "reward": 1
+        },
+        {
+          "title": "銅脈の導通試験",
+          "gear": "LvDrone",
+          "level": 2,
+          "cost": 19,
+          "reward": 2
+        },
+        {
+          "title": "水路断面の復元",
+          "gear": "LvLab",
+          "level": 3,
+          "cost": 24,
+          "reward": 3
+        }
+      ]
+    },
+    {
+      "site": "月白坑道",
+      "ore": "silver",
+      "jobs": [
+        {
+          "title": "自然銀の採取",
+          "gear": "LvGen",
+          "level": 2,
+          "cost": 18,
+          "reward": 1
+        },
+        {
+          "title": "銀糸の精製",
+          "gear": "LvStore",
+          "level": 2,
+          "cost": 23,
+          "reward": 2
+        },
+        {
+          "title": "反射率の測定",
+          "gear": "LvA",
+          "level": 3,
+          "cost": 28,
+          "reward": 3
+        }
+      ]
+    },
+    {
+      "site": "砂金の扇状地",
+      "ore": "gold",
+      "jobs": [
+        {
+          "title": "重砂の洗浄",
+          "gear": "LvDrone",
+          "level": 3,
+          "cost": 22,
+          "reward": 1
+        },
+        {
+          "title": "金粒の秤量",
+          "gear": "LvLab",
+          "level": 3,
+          "cost": 27,
+          "reward": 2
+        },
+        {
+          "title": "古流路の追跡",
+          "gear": "LvB",
+          "level": 4,
+          "cost": 32,
+          "reward": 3
+        }
+      ]
+    },
+    {
+      "site": "水晶洞",
+      "ore": "crystal",
+      "jobs": [
+        {
+          "title": "晶洞の開口",
+          "gear": "LvStore",
+          "level": 3,
+          "cost": 26,
+          "reward": 2
+        },
+        {
+          "title": "双晶の選別",
+          "gear": "LvA",
+          "level": 3,
+          "cost": 31,
+          "reward": 3
+        },
+        {
+          "title": "成長縞の解析",
+          "gear": "LvConv",
+          "level": 4,
+          "cost": 36,
+          "reward": 4
+        }
+      ]
+    },
+    {
+      "site": "白金の河床",
+      "ore": "platinum",
+      "jobs": [
+        {
+          "title": "漂砂の採集",
+          "gear": "LvLab",
+          "level": 4,
+          "cost": 30,
+          "reward": 2
+        },
+        {
+          "title": "白金粒の濃縮",
+          "gear": "LvB",
+          "level": 4,
+          "cost": 35,
+          "reward": 3
+        },
+        {
+          "title": "源流の照合",
+          "gear": "LvGen",
+          "level": 5,
+          "cost": 40,
+          "reward": 4
+        }
+      ]
+    },
+    {
+      "site": "青霧断層",
+      "ore": "mithril",
+      "jobs": [
+        {
+          "title": "露頭の穿孔",
+          "gear": "LvA",
+          "level": 4,
+          "cost": 34,
+          "reward": 2
+        },
+        {
+          "title": "軽金属の分級",
+          "gear": "LvConv",
+          "level": 4,
+          "cost": 39,
+          "reward": 3
+        },
+        {
+          "title": "断層変位の測量",
+          "gear": "LvDrone",
+          "level": 5,
+          "cost": 44,
+          "reward": 4
+        }
+      ]
+    },
+    {
+      "site": "黒鋼岩盤",
+      "ore": "adamant",
+      "jobs": [
+        {
+          "title": "岩芯の採取",
+          "gear": "LvB",
+          "level": 5,
+          "cost": 38,
+          "reward": 2
+        },
+        {
+          "title": "圧縮片の選別",
+          "gear": "LvGen",
+          "level": 5,
+          "cost": 43,
+          "reward": 3
+        },
+        {
+          "title": "破断面の解析",
+          "gear": "LvStore",
+          "level": 6,
+          "cost": 48,
+          "reward": 4
+        }
+      ]
+    },
+    {
+      "site": "緋色の火口",
+      "ore": "orihalcum",
+      "jobs": [
+        {
+          "title": "火口縁の採取",
+          "gear": "LvConv",
+          "level": 5,
+          "cost": 42,
+          "reward": 2
+        },
+        {
+          "title": "赤熱片の鍛錬",
+          "gear": "LvDrone",
+          "level": 5,
+          "cost": 47,
+          "reward": 3
+        },
+        {
+          "title": "熱履歴の復元",
+          "gear": "LvLab",
+          "level": 6,
+          "cost": 52,
+          "reward": 4
+        }
+      ]
+    },
+    {
+      "site": "隕星盆地",
+      "ore": "starcore",
+      "jobs": [
+        {
+          "title": "衝突角礫の採取",
+          "gear": "LvGen",
+          "level": 6,
+          "cost": 46,
+          "reward": 3
+        },
+        {
+          "title": "星核片の分離",
+          "gear": "LvStore",
+          "level": 6,
+          "cost": 51,
+          "reward": 4
+        },
+        {
+          "title": "落下軌道の推定",
+          "gear": "LvA",
+          "level": 7,
+          "cost": 56,
+          "reward": 5
+        }
+      ]
+    },
+    {
+      "site": "暗黒井戸",
+      "ore": "darkmatter",
+      "jobs": [
+        {
+          "title": "暗粒子の捕集",
+          "gear": "LvDrone",
+          "level": 6,
+          "cost": 50,
+          "reward": 3
+        },
+        {
+          "title": "遮蔽試料の保管",
+          "gear": "LvLab",
+          "level": 6,
+          "cost": 55,
+          "reward": 4
+        },
+        {
+          "title": "密度分布の観測",
+          "gear": "LvB",
+          "level": 7,
+          "cost": 60,
+          "reward": 5
+        }
+      ]
+    },
+    {
+      "site": "鏡像回廊",
+      "ore": "antimatter",
+      "jobs": [
+        {
+          "title": "対粒子の捕獲",
+          "gear": "LvStore",
+          "level": 7,
+          "cost": 54,
+          "reward": 3
+        },
+        {
+          "title": "封止容器の搬送",
+          "gear": "LvA",
+          "level": 7,
+          "cost": 59,
+          "reward": 4
+        },
+        {
+          "title": "消滅線の測定",
+          "gear": "LvConv",
+          "level": 8,
+          "cost": 64,
+          "reward": 5
+        }
+      ]
+    },
+    {
+      "site": "時空断崖",
+      "ore": "spacetime",
+      "jobs": [
+        {
+          "title": "裂け目の測深",
+          "gear": "LvLab",
+          "level": 7,
+          "cost": 58,
+          "reward": 3
+        },
+        {
+          "title": "結晶位相の固定",
+          "gear": "LvB",
+          "level": 7,
+          "cost": 63,
+          "reward": 4
+        },
+        {
+          "title": "時空地図の完成",
+          "gear": "LvGen",
+          "level": 8,
+          "cost": 68,
+          "reward": 5
+        }
+      ]
+    }
+  ]
+}

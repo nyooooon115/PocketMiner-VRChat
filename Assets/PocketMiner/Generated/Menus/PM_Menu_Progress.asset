@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Parameters: {fileID: 0}
   controls:
-  - name: "\u7814\u7A76\u30C4\u30EA\u30FC (4\u7CFB\u7D71)"
+  - name: "\u7814\u7A76\u30FB\u8A66\u6599\u52A0\u5DE5"
     icon: {fileID: 0}
     type: 103
     parameter:
@@ -64,12 +64,22 @@ MonoBehaviour:
     subMenu: {fileID: 0}
     subParameters: []
     labels: []
-  - name: "\u30B4\u30FC\u30EB\u30C7\u30F3\u30E9\u30C3\u30B7\u30E5 (4\u500D)"
+  - name: "\u5730\u8CEA\u8ABF\u67FB\u624B\u5E33\u3092\u958B\u304F"
+    icon: {fileID: 0}
+    type: 102
+    parameter:
+      name: UI_Tab
+    value: 3
+    style: 0
+    subMenu: {fileID: 0}
+    subParameters: []
+    labels: []
+  - name: "\u6B21\u306E\u8ABF\u67FB\u3092\u5831\u544A"
     icon: {fileID: 0}
     type: 101
     parameter:
       name: UI_Action
-    value: 10
+    value: 17
     style: 0
     subMenu: {fileID: 0}
     subParameters: []

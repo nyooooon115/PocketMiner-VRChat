@@ -249,7 +249,12 @@ MonoBehaviour:
     saved: 1
     defaultValue: 0
     networkSynced: 0
-  - name: FeverCharge
+  - name: SurveyDone
+    valueType: 0
+    saved: 1
+    defaultValue: 0
+    networkSynced: 0
+  - name: Samples
     valueType: 0
     saved: 1
     defaultValue: 0
@@ -372,11 +377,6 @@ MonoBehaviour:
   - name: PM_AdjReset
     valueType: 2
     saved: 0
-    defaultValue: 0
-    networkSynced: 0
-  - name: UI_PrideToggle
-    valueType: 2
-    saved: 1
     defaultValue: 0
     networkSynced: 0
   - name: PM_SoundOn

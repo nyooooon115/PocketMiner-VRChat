@@ -54,3 +54,33 @@ MonoBehaviour:
     subMenu: {fileID: 0}
     subParameters: []
     labels: []
+  - name: "\u9078\u9271\u30FB\u8A66\u659920 \u2192 \u5951\u7D04+30%"
+    icon: {fileID: 0}
+    type: 101
+    parameter:
+      name: UI_Action
+    value: 18
+    style: 0
+    subMenu: {fileID: 0}
+    subParameters: []
+    labels: []
+  - name: "\u7D50\u6676\u7CBE\u88FD\u30FB\u8A66\u659948 \u2192 \u25C61"
+    icon: {fileID: 0}
+    type: 101
+    parameter:
+      name: UI_Action
+    value: 19
+    style: 0
+    subMenu: {fileID: 0}
+    subParameters: []
+    labels: []
+  - name: "\u661F\u6838\u5408\u6210\u30FB\u8A66\u659996 \u2192 \u26051"
+    icon: {fileID: 0}
+    type: 101
+    parameter:
+      name: UI_Action
+    value: 20
+    style: 0
+    subMenu: {fileID: 0}
+    subParameters: []
+    labels: []
