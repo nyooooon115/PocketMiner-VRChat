@@ -314,6 +314,11 @@ MonoBehaviour:
     saved: 0
     defaultValue: 0
     networkSynced: 0
+  - name: PM_TabletPlace
+    valueType: 0
+    saved: 0
+    defaultValue: 0
+    networkSynced: 0
   - name: Fx_Tier
     valueType: 0
     saved: 1
@@ -336,8 +341,8 @@ MonoBehaviour:
     networkSynced: 1
   - name: TabletAttach
     valueType: 0
-    saved: 1
-    defaultValue: 0
+    saved: 0
+    defaultValue: 7
     networkSynced: 1
   - name: Fx_ProgBar
     valueType: 0

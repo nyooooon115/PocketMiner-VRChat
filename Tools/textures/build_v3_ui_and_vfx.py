@@ -222,7 +222,7 @@ def draw_chrome(d: ImageDraw.ImageDraw, active_tab: int):
     rr(d, [16, 10, W - 16, 102], fill=PANEL, outline=LINE, r=12, width=2)
 
     # Row 1 labels (open flat dark panel space behind every digit quad)
-    txt(d, 32, 34, "POCKET MINER  4.2", 19, CY, anchor="lm")
+    txt(d, 32, 34, "POCKET MINER  4.3", 19, CY, anchor="lm")
     d.line([236, 18, 236, 50], fill=DIVIDER, width=2)
 
     txt(d, 266, 34, "$", 28, GOLD, anchor="rm")
@@ -258,7 +258,7 @@ def draw_chrome(d: ImageDraw.ImageDraw, active_tab: int):
     txt(d, 864, 78, "個", 18, GOLD, anchor="lm")
     d.line([910, 63, 910, 94], fill=DIVIDER, width=2)
 
-    txt(d, 1240, 78, "下のタブで画面切替", 17, GRAY_TEXT, anchor="rm")
+    txt(d, 1240, 78, "下のグリップを握って移動", 17, GRAY_TEXT, anchor="rm")
 
     # Bottom 5-tab bar
     labels = ["採掘", "設備", "研究・超越", "地質調査", "実績・設定"]

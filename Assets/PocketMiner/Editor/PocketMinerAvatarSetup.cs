@@ -18,7 +18,7 @@ namespace PocketMiner.Editor
     /// </summary>
     public class PocketMinerAvatarSetup : EditorWindow
     {
-        public const string ProductVersion = "v4.2";
+        public const string ProductVersion = "v4.3";
         private const string RootName = "PocketMiner";
         private const string PcTabletPath = "Assets/PocketMiner/Models/PC/tablet_v5_PC.fbx";
         private const string PcFactoryPath = "Assets/PocketMiner/Models/PC/factory_v13_PC.fbx";
@@ -38,7 +38,7 @@ namespace PocketMiner.Editor
             "Quest (Android) 用軽量モデル (音声なし)"
         };
 
-        [MenuItem("Tools/PocketMiner/選択中のアバターに追加 (v4.2)", false, 100)]
+        [MenuItem("Tools/PocketMiner/選択中のアバターに追加 (v4.3)", false, 100)]
         public static void OpenWindow()
         {
             var win = GetWindow<PocketMinerAvatarSetup>("PocketMiner 導入ツール " + ProductVersion);
@@ -85,7 +85,8 @@ namespace PocketMiner.Editor
 
             EditorGUILayout.Space(4);
             EditorGUILayout.HelpBox(
-                "v4.2 主なコンテンツ:\n" +
+                "v4.3 主なコンテンツ:\n" +
+                "・タブレット下のオレンジ色のグリップを握って移動し、手を開くとその場に固定\n" +
                 "・資金と収入を万・億・兆などの単位で表示\n" +
                 "・$1→100桁の資金 1000時間バランス＆3階層転生 (惑星→◆シャード→★次元超越)\n" +
                 "・電力グリッド(停電/過負荷1.58倍)・60秒鉱脈イベント・納品契約・14鉱区42件の地質調査\n" +
@@ -104,7 +105,7 @@ namespace PocketMiner.Editor
                 if (InstallToAvatar(targetAvatar, effectiveQuest, interactive: false))
                 {
                     RunPreflight(effectiveQuest);
-                    lastReport = "v4.2 のセットアップが完了しました。ビルド時に Modular Avatar がアバターに組み込みます。\n" + lastReport;
+                    lastReport = ProductVersion + " のセットアップが完了しました。ビルド時に Modular Avatar がアバターに組み込みます。\n" + lastReport;
                     lastReportType = MessageType.Info;
                 }
             }
@@ -245,17 +246,7 @@ namespace PocketMiner.Editor
             bool leftTip = AddIndexTip(root, pm.transform, maBoneProxy, true);
             bool rightTip = AddIndexTip(root, pm.transform, maBoneProxy, false);
 
-            // --- Tablet: 3 mounts with 9-zone precision touch receivers ---
-            var mountL = CreateTabletMount(pm.transform, maBoneProxy, "TabletMount_L", HumanBodyBones.LeftHand,
-                new Vector3(0.01f, 0.03f, 0.02f), new Vector3(90f, 0f, 0f), tabletPath, leftTip, rightTip);
-            var mountR = CreateTabletMount(pm.transform, maBoneProxy, "TabletMount_R", HumanBodyBones.RightHand,
-                new Vector3(-0.01f, 0.03f, 0.02f), new Vector3(90f, 0f, 0f), tabletPath, leftTip, rightTip);
-            var mountH = CreateTabletMount(pm.transform, maBoneProxy, "TabletMount_Holster", HumanBodyBones.Hips,
-                new Vector3(0.16f, -0.05f, 0.05f), new Vector3(0f, 0f, -15f), tabletPath, leftTip, rightTip);
-
-            mountL.SetActive(true);
-            mountR.SetActive(false);
-            mountH.SetActive(false);
+            CreateFreeTablet(root, pm.transform, maBoneProxy, tabletPath, leftTip, rightTip, isQuest);
 
             // --- Factory: 1 instance + 4 anchors + Parent/Scale Constraints + TapSensor + VFX ---
             var anchors = new List<Transform>
@@ -311,36 +302,92 @@ namespace PocketMiner.Editor
             EditorUtility.SetDirty(installer);
 
             Selection.activeGameObject = pm;
-            Debug.Log($"[PocketMiner] v4.2 {(isQuest ? "Quest" : "PCVR")} セットアップ完了 (同期ビット: {PocketMinerGenerator.ComputeSyncedBits()}/256)。");
+            Debug.Log($"[PocketMiner] {ProductVersion} {(isQuest ? "Quest" : "PCVR")} セットアップ完了 (同期ビット: {PocketMinerGenerator.ComputeSyncedBits()}/256)。");
             return true;
         }
 
-        private static GameObject CreateTabletMount(
-            Transform parent, Type maBoneProxy, string name, HumanBodyBones bone,
-            Vector3 pos, Vector3 rot, string tabletPath, bool leftTip, bool rightTip)
+        private static void CreateFreeTablet(GameObject avatar, Transform pm, Type proxyType,
+            string tabletPath, bool leftTip, bool rightTip, bool isQuest)
         {
-            var mount = new GameObject(name);
-            Undo.RegisterCreatedObjectUndo(mount, "PocketMiner tablet mount");
-            mount.transform.SetParent(parent, false);
-            var proxy = mount.AddComponent(maBoneProxy);
-            SetMember(proxy, "boneReference", bone);
-            SetMember(proxy, "attachmentMode", 1);
+            var rig = new GameObject("TabletRig").transform;
+            rig.SetParent(pm, false);
+            var adjust = new GameObject("GripAdjust").transform;
+            adjust.SetParent(rig, false);
+            var tablet = InstantiateModel(tabletPath, "Tablet", adjust);
+            if (tablet == null) throw new InvalidOperationException("タブレットのモデルが見つかりません: " + tabletPath);
+            AddTabletControls(tablet, leftTip, rightTip, isQuest, out var screen, out var handle);
 
-            var grip = new GameObject("GripAdjust");
-            grip.transform.SetParent(mount.transform, false);
-            grip.transform.localPosition = pos;
-            grip.transform.localRotation = Quaternion.Euler(rot);
+            var animator = avatar.GetComponent<Animator>();
+            bool humanoid = animator != null && animator.avatar != null && animator.isHuman;
+            Transform Anchor(string name, HumanBodyBones bone)
+            {
+                var mount = new GameObject(name).transform;
+                mount.SetParent(pm, false);
+                var target = humanoid ? animator.GetBoneTransform(bone) : null;
+                if (target != null) mount.SetPositionAndRotation(target.position, target.rotation);
+                var proxy = mount.gameObject.AddComponent(proxyType);
+                SetMember(proxy, "boneReference", bone);
+                SetMember(proxy, "attachmentMode", 1);
+                var pose = new GameObject("PositionAdjust").transform;
+                pose.SetParent(mount, false);
+                return pose;
+            }
 
-            var tablet = InstantiateModel(tabletPath, "Tablet", grip.transform);
-            if (tablet != null)
-                AddTabletTouchZones(tablet, bone, leftTip, rightTip);
-            return mount;
+            Transform HandAnchor(bool left)
+            {
+                var pose = Anchor(left ? "TabletMount_L" : "TabletMount_R",
+                    left ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand);
+                var proximal = humanoid ? animator.GetBoneTransform(left
+                    ? HumanBodyBones.LeftMiddleProximal : HumanBodyBones.RightMiddleProximal) : null;
+                var wrist = pose.parent;
+                var palm = proximal != null ? wrist.InverseTransformPoint(proximal.position) * 0.65f
+                    : new Vector3(left ? 0.01f : -0.01f, 0.03f, 0.02f);
+                pose.localRotation = Quaternion.Euler(90f, 0f, 0f);
+                pose.localPosition = palm - pose.localRotation * handle;
+                // Keep a palm sender available when the avatar's built-in hand collider is disabled.
+                var contact = new GameObject(left ? "PM_PalmL" : "PM_PalmR").transform;
+                contact.SetParent(wrist, false);
+                contact.localPosition = palm;
+                var sender = contact.gameObject.AddComponent<VRCContactSender>();
+                sender.localOnly = true;
+                sender.radius = 0.016f;
+                sender.collisionTags = new List<string> { contact.name };
+                return pose;
+            }
+
+            var handL = HandAnchor(true);
+            var handR = HandAnchor(false);
+            var hip = Anchor("TabletMount_Holster", HumanBodyBones.Hips);
+            hip.localPosition = new Vector3(0.16f, -0.05f, 0.05f);
+            hip.localRotation = Quaternion.Euler(0f, 0f, -15f);
+            var view = Anchor("TabletMount_View", HumanBodyBones.Head);
+            var descriptor = avatar.GetComponent<VRCAvatarDescriptor>();
+            Vector3 eye = descriptor != null ? pm.TransformPoint(descriptor.ViewPosition) : view.parent.position;
+            Vector3 offset = pm.TransformVector(new Vector3(0f, -0.13f, 0.42f));
+            // Humanoid head axes and the imported model's screen axes can both vary.
+            view.rotation = Quaternion.LookRotation(-offset, pm.up) * Quaternion.Inverse(screen.rotation);
+            view.position = eye + offset - view.TransformVector(screen.position);
+            rig.SetPositionAndRotation(view.position, view.rotation);
+
+            var constraint = rig.gameObject.AddComponent<VRCParentConstraint>();
+            foreach (var source in new[] { handL, handR, hip, view })
+                constraint.Sources.Add(new VRCConstraintSource(source, source == view ? 1f : 0f,
+                    Vector3.zero, Vector3.zero));
+            constraint.SolveInLocalSpace = false;
+            constraint.FreezeToWorld = false;
+            constraint.RebakeOffsetsWhenUnfrozen = false;
+            constraint.AffectsPositionX = constraint.AffectsPositionY = constraint.AffectsPositionZ = true;
+            constraint.AffectsRotationX = constraint.AffectsRotationY = constraint.AffectsRotationZ = true;
+            constraint.GlobalWeight = 1f;
+            constraint.Locked = true;
+            constraint.IsActive = true;
+            EditorUtility.SetDirty(constraint);
         }
 
         private static bool AddIndexTip(GameObject avatar, Transform pm, Type proxyType, bool left)
         {
             var animator = avatar.GetComponent<Animator>();
-            if (animator == null || !animator.isHuman) return false;
+            if (animator == null || animator.avatar == null || !animator.isHuman) return false;
             var bone = left ? HumanBodyBones.LeftIndexDistal : HumanBodyBones.RightIndexDistal;
             var tip = animator.GetBoneTransform(bone);
             if (tip == null) return false;
@@ -356,19 +403,22 @@ namespace PocketMiner.Editor
             string tag = left ? "PocketMinerIndexL" : "PocketMinerIndexR";
             var anchor = new GameObject(tag);
             anchor.transform.SetParent(pm, false);
+            anchor.transform.SetPositionAndRotation(tip.position, tip.rotation);
             var proxy = anchor.AddComponent(proxyType);
             SetMember(proxy, "boneReference", bone);
             SetMember(proxy, "attachmentMode", 1);
             var sender = anchor.AddComponent<VRCContactSender>();
             sender.localOnly = true;
-            sender.position = tip.InverseTransformVector(extension);
-            sender.radius = 0.0035f / Mathf.Max(0.0001f, Mathf.Abs(tip.lossyScale.x));
+            // BoneProxy preserves the accessory's scale, even on rigs with scaled finger bones.
+            sender.position = anchor.transform.InverseTransformVector(extension);
+            sender.radius = 0.0035f / Mathf.Max(0.0001f, Mathf.Abs(anchor.transform.lossyScale.x));
             sender.collisionTags = new List<string> { tag };
             EditorUtility.SetDirty(sender);
             return true;
         }
 
-        private static void AddTabletTouchZones(GameObject tablet, HumanBodyBones mountBone, bool leftTip, bool rightTip)
+        private static void AddTabletControls(GameObject tablet, bool leftTip, bool rightTip, bool isQuest,
+            out Pose screen, out Vector3 handle)
         {
             // Derive the touch plane from the actual imported display meshes. FBX empty
             // markers can be stripped or have a different pivot under model import.
@@ -384,11 +434,12 @@ namespace PocketMiner.Editor
             Vector3 right = (Center("Tab_IncMant") - money) / 232f;
             Vector3 down = (Center("Tab_ShardNum") - money + right * 121.5f) / 44f;
             Vector3 normal = Vector3.Cross(right, down).normalized;
+            Vector3 ScreenPoint(float x, float y) => money + right * (x - 294.5f) + down * (y - 34f);
+            screen = new Pose(ScreenPoint(640, 400), Quaternion.LookRotation(normal, -down));
             var zones = new GameObject("TouchZones").transform;
             zones.SetParent(face, false);
-            var tags = new List<string>();
-            if (mountBone != HumanBodyBones.LeftHand) tags.Add(leftTip ? "PocketMinerIndexL" : "FingerIndexL");
-            if (mountBone != HumanBodyBones.RightHand) tags.Add(rightTip ? "PocketMinerIndexR" : "FingerIndexR");
+            var tags = new List<string> { leftTip ? "PocketMinerIndexL" : "FingerIndexL",
+                rightTip ? "PocketMinerIndexR" : "FingerIndexR" };
             var light = GameObject.CreatePrimitive(PrimitiveType.Cube);
             light.name = "TouchLight";
             DestroyImmediate(light.GetComponent<Collider>());
@@ -401,7 +452,7 @@ namespace PocketMiner.Editor
             {
                 var z = new GameObject(name).transform;
                 z.SetParent(zones, false);
-                z.localPosition = money + right * (x - 294.5f) + down * (y - 34f) + normal * 0.003f;
+                z.localPosition = ScreenPoint(x, y) + normal * 0.003f;
                 z.localRotation = Quaternion.LookRotation(normal, down);
                 var receiver = z.gameObject.AddComponent<VRCContactReceiver>();
                 receiver.shapeType = ContactBase.ShapeType.Box;
@@ -416,6 +467,32 @@ namespace PocketMiner.Editor
             }
             for (int i = 0; i < 5; i++) Zone($"Touch_Tab{i}", 133 + i * 252, 751, 224, 66);
             for (int i = 0; i < 4; i++) Zone($"Touch_Act{i}", 1067, 186 + i * 140, 344, 106);
+
+            handle = ScreenPoint(640, 895) - normal * 0.005f;
+            var grip = new GameObject("GripBarSensor").transform;
+            grip.SetParent(face, false);
+            grip.localPosition = handle;
+            grip.localRotation = Quaternion.LookRotation(normal, down);
+            var bar = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            bar.name = "CarryHandle";
+            DestroyImmediate(bar.GetComponent<Collider>());
+            bar.transform.SetParent(grip, false);
+            bar.transform.localScale = new Vector3(0.085f, 0.012f, 0.018f);
+            bar.GetComponent<MeshRenderer>().sharedMaterial = PocketMinerMaterials.LoadMat(isQuest, "LedOrange");
+            foreach (var side in new[] { "L", "R" })
+            {
+                var zone = new GameObject("PM_GrabNear" + side);
+                zone.transform.SetParent(grip, false);
+                var receiver = zone.AddComponent<VRCContactReceiver>();
+                receiver.parameter = zone.name;
+                receiver.shapeType = ContactBase.ShapeType.Box;
+                receiver.size = new Vector3(0.108f, 0.030f, 0.036f);
+                receiver.receiverType = ContactReceiver.ReceiverType.Constant;
+                receiver.localOnly = true;
+                receiver.allowSelf = true;
+                receiver.allowOthers = false;
+                receiver.collisionTags = new List<string> { "PM_Palm" + side, "Hand" + side };
+            }
         }
 
         private static Transform CreateFactoryAnchor(

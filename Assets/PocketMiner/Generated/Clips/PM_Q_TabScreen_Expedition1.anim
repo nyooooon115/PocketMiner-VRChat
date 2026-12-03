@@ -55,29 +55,7 @@ AnimationClip:
     - time: 0.0166667
       value: {fileID: 2100000, guid: 96717cfd2510c0f44b710199e559b4c9, type: 2}
     attribute: m_Materials.Array.data[0]
-    path: TabletMount_L/GripAdjust/Tablet/Screen
-    classID: 23
-    script: {fileID: 0}
-    flags: 2
-  - serializedVersion: 2
-    curve:
-    - time: 0
-      value: {fileID: 2100000, guid: 96717cfd2510c0f44b710199e559b4c9, type: 2}
-    - time: 0.0166667
-      value: {fileID: 2100000, guid: 96717cfd2510c0f44b710199e559b4c9, type: 2}
-    attribute: m_Materials.Array.data[0]
-    path: TabletMount_R/GripAdjust/Tablet/Screen
-    classID: 23
-    script: {fileID: 0}
-    flags: 2
-  - serializedVersion: 2
-    curve:
-    - time: 0
-      value: {fileID: 2100000, guid: 96717cfd2510c0f44b710199e559b4c9, type: 2}
-    - time: 0.0166667
-      value: {fileID: 2100000, guid: 96717cfd2510c0f44b710199e559b4c9, type: 2}
-    attribute: m_Materials.Array.data[0]
-    path: TabletMount_Holster/GripAdjust/Tablet/Screen
+    path: TabletRig/GripAdjust/Tablet/Screen
     classID: 23
     script: {fileID: 0}
     flags: 2
@@ -89,25 +67,7 @@ AnimationClip:
   m_ClipBindingConstant:
     genericBindings:
     - serializedVersion: 2
-      path: 2283868833
-      attribute: 0
-      script: {fileID: 0}
-      typeID: 23
-      customType: 21
-      isPPtrCurve: 1
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
-    - serializedVersion: 2
-      path: 1216657876
-      attribute: 0
-      script: {fileID: 0}
-      typeID: 23
-      customType: 21
-      isPPtrCurve: 1
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
-    - serializedVersion: 2
-      path: 4147956809
+      path: 652714357
       attribute: 0
       script: {fileID: 0}
       typeID: 23
@@ -125,10 +85,6 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 2100000, guid: 96717cfd2510c0f44b710199e559b4c9, type: 2}
-    - {fileID: 2100000, guid: 96717cfd2510c0f44b710199e559b4c9, type: 2}
-    - {fileID: 2100000, guid: 96717cfd2510c0f44b710199e559b4c9, type: 2}
-    - {fileID: 2100000, guid: 96717cfd2510c0f44b710199e559b4c9, type: 2}
     - {fileID: 2100000, guid: 96717cfd2510c0f44b710199e559b4c9, type: 2}
     - {fileID: 2100000, guid: 96717cfd2510c0f44b710199e559b4c9, type: 2}
   m_AnimationClipSettings:

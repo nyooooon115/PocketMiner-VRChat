@@ -118,13 +118,15 @@ namespace PocketMiner.Editor
             new PDef("L3", 0, true, false),
             new PDef("UI_Tab", 0, true, false),
             new PDef("UI_Action", 0, false, false),
+            new PDef("PM_TabletPlace", 0, false, false),
 
             // Synced Ints (12 * 8 = 96 bits)
             new PDef("Fx_Tier", 0, true, true),
             new PDef("Fx_Flags", 0, true, true),
             new PDef("Fx_Prestige", 0, true, true),
             new PDef("Fx_Theme", 0, true, true),
-            new PDef("TabletAttach", 0, true, true),
+            // The position belongs to this instance. Never load a parked/held pose from another world.
+            new PDef("TabletAttach", 7, false, true),
             new PDef("Fx_ProgBar", 0, true, true),
             new PDef("Fx_MoneyMant", 0, true, true),
             new PDef("Fx_MoneyExp", 0, true, true),
@@ -160,7 +162,8 @@ namespace PocketMiner.Editor
             "T0", "T1", "T2", "T3", "T_Add", "Op",
             "PM_RankTier", "Dec_Rem", "FlagsWork", "Vis_RankTier",
             "EffS", "EffR", "CostWork", "CostS", "CostR",
-            "TmpA", "TmpB", "PowerState", "IncDispMant", "IncDispExp", "VeinTrigger"
+            "TmpA", "TmpB", "PowerState", "IncDispMant", "IncDispExp", "VeinTrigger",
+            "VRMode", "GestureLeft", "GestureRight"
         };
 
         public static readonly string[] AnimatorOnlyBools =
@@ -170,7 +173,8 @@ namespace PocketMiner.Editor
             "Vis_TapReact", "Vis_FriendBoost",
             "PM_BuyPulse", "PM_CoinPulse", "PM_PrestigePulse",
             "Touch_Tab0", "Touch_Tab1", "Touch_Tab2", "Touch_Tab3", "Touch_Tab4",
-            "Touch_Act0", "Touch_Act1", "Touch_Act2", "Touch_Act3"
+            "Touch_Act0", "Touch_Act1", "Touch_Act2", "Touch_Act3",
+            "PM_GrabNearL", "PM_GrabNearR"
         };
 
         public static readonly string[] AnimatorOnlyFloats =
@@ -185,9 +189,8 @@ namespace PocketMiner.Editor
         public sealed class HierarchyPaths
         {
             public string timerNode = TimerNodeName;
-            public string tabletMountL = "TabletMount_L";
-            public string tabletMountR = "TabletMount_R";
-            public string tabletMountHolster = "TabletMount_Holster";
+            public const string TabletRig = "TabletRig";
+            public const string TabletModel = TabletRig + "/GripAdjust/Tablet";
             public string factory = "Factory";
             public string droneRoot = "Factory/DronePivot/DroneAnim";
             public string drone2Root = "Factory/Drone2Pivot/Drone2Anim";
@@ -376,18 +379,9 @@ namespace PocketMiner.Editor
             var timer = pmRoot.transform.Find(TimerNodeName);
             if (timer != null) hp.timerNode = Rel(timer);
 
-            var mL = pmRoot.transform.Find("TabletMount_L");
-            var mR = pmRoot.transform.Find("TabletMount_R");
-            var mH = pmRoot.transform.Find("TabletMount_Holster");
-            if (mL != null) hp.tabletMountL = Rel(mL);
-            if (mR != null) hp.tabletMountR = Rel(mR);
-            if (mH != null) hp.tabletMountHolster = Rel(mH);
-
-            foreach (var mount in new[] { mL, mR, mH })
+            var tab = pmRoot.transform.Find(HierarchyPaths.TabletModel);
+            if (tab != null)
             {
-                if (mount == null) continue;
-                var tab = mount.Find("GripAdjust/Tablet");
-                if (tab == null) continue;
                 var sc = tab.Find("Screen");
                 if (sc != null) hp.tabletScreenPaths.Add(Rel(sc));
                 void AddSlotPath(string childName, List<string> targetList)
@@ -594,7 +588,8 @@ namespace PocketMiner.Editor
                 BuildDigitSyncLayer(ctrl, wait25Clip, stepClip);
                 BuildLocalHudSyncLayer(ctrl, wait25Clip, stepClip);
                 BuildTabletTouchRouterLayer(ctrl, hp, stepClip, pfx);
-                BuildTabletLayer(ctrl, hp, pfx);
+                BuildTabletLayer(ctrl, pfx);
+                BuildTabletGrabLayer(ctrl, stepClip, wait25Clip);
                 BuildTabletScreenLayer(ctrl, hp, stepClip, isQuest, pfx);
                 BuildTabDigitLayers(ctrl, hp, pfx);
                 BuildFactoryVisLayer(ctrl, hp, pfx);
@@ -1960,35 +1955,107 @@ namespace PocketMiner.Editor
             }
         }
 
-        // ---- 6. Tablet Mount, 5-Tab Screen & Live 10-Digit Top-Bar HUD ----
-        private static void BuildTabletLayer(AnimatorController ctrl, HierarchyPaths hp, string pfx)
+        // Values 0/1/2 retain the previous menu's left/right/holster meanings.
+        private const int PlacedTablet = 3, ViewTablet = 4, LeftGrip = 5, RightGrip = 6, PresentTablet = 7;
+
+        private static void BuildTabletLayer(AnimatorController ctrl, string pfx)
         {
             var sm = AddLayer(ctrl, "PM_Tablet");
-            AnimationClip MakeMountClip(string cname, int activeIdx)
+            AnimationClip Pose(string name, int source, bool visible = true, float duration = 1f / 60f)
             {
-                var c = CreateClip($"{ClipsDir}/PM_{pfx}_Tablet_{cname}.anim");
-                SetFloat(c, hp.tabletMountL, typeof(GameObject), "m_IsActive", activeIdx == 0 ? 1f : 0f);
-                SetFloat(c, hp.tabletMountR, typeof(GameObject), "m_IsActive", activeIdx == 1 ? 1f : 0f);
-                SetFloat(c, hp.tabletMountHolster, typeof(GameObject), "m_IsActive", activeIdx == 2 ? 1f : 0f);
-                return c;
+                var clip = CreateClip($"{ClipsDir}/PM_{pfx}_Tablet_{name}.anim");
+                SetFloat(clip, HierarchyPaths.TabletModel, typeof(GameObject), "m_IsActive", visible ? 1f : 0f, duration);
+                SetFloat(clip, HierarchyPaths.TabletRig, typeof(VRCParentConstraint), "FreezeToWorld", source < 0 ? 1f : 0f, duration);
+                // Freeze the last evaluated pose without turning off its source on the same frame.
+                if (source >= 0)
+                    for (int i = 0; i < 4; i++)
+                        SetFloat(clip, HierarchyPaths.TabletRig, typeof(VRCParentConstraint),
+                            $"Sources.source{i}.Weight", i == source ? 1f : 0f, duration);
+                return clip;
             }
-            var stOff = AddState(sm, "Tablet_Hidden", MakeMountClip("Hidden", -1));
-            var stL = AddState(sm, "Tablet_Left", MakeMountClip("Left", 0));
-            var stR = AddState(sm, "Tablet_Right", MakeMountClip("Right", 1));
-            var stH = AddState(sm, "Tablet_Holster", MakeMountClip("Holster", 2));
-            sm.defaultState = stL;
+            var hidden = AddState(sm, "Tablet_Hidden", Pose("Hidden", 3, false));
+            var warm = AddState(sm, "Tablet_Appear", Pose("Appear", 3, duration: 0.25f));
+            var left = AddState(sm, "Tablet_Left", Pose("Left", 0));
+            var right = AddState(sm, "Tablet_Right", Pose("Right", 1));
+            var hip = AddState(sm, "Tablet_Holster", Pose("Holster", 2));
+            var placed = AddState(sm, "Tablet_Placed", Pose("Placed", -1));
+            var view = AddState(sm, "Tablet_View", Pose("View", 3));
+            sm.defaultState = hidden;
+            var hide = sm.AddAnyStateTransition(hidden);
+            ConfigureAnyState(hide);
+            hide.AddCondition(AnimatorConditionMode.IfNot, 0, "TabletShow");
+            AddCondTransition(hidden, warm).AddCondition(AnimatorConditionMode.If, 0, "TabletShow");
+            // A newly shown tablet (also on a late-joining client) must sample a valid head pose before freezing.
+            var modes = new[] { left, right, hip, placed, view, left, right, view };
+            foreach (var from in new[] { warm, left, right, hip, placed, view })
+                for (int mode = 0; mode < modes.Length; mode++)
+                {
+                    if (from == modes[mode]) continue;
+                    var tr = from == warm ? AddExitTransition(from, modes[mode], 1f) : AddCondTransition(from, modes[mode]);
+                    tr.AddCondition(AnimatorConditionMode.Equals, mode, "TabletAttach");
+                }
+        }
 
-            var tHide = sm.AddAnyStateTransition(stOff);
-            ConfigureAnyState(tHide);
-            tHide.AddCondition(AnimatorConditionMode.IfNot, 0f, "TabletShow");
-
-            AnimatorState[] mounts = { stL, stR, stH };
-            for (int i = 0; i < 3; i++)
+        private static void BuildTabletGrabLayer(AnimatorController ctrl, AnimationClip step, AnimationClip settle)
+        {
+            var sm = AddLayer(ctrl, "PM_TabletGrab");
+            AnimatorState SelectMode(string name, int mode, AnimationClip clip)
             {
-                var t = sm.AddAnyStateTransition(mounts[i]);
-                ConfigureAnyState(t);
-                t.AddCondition(AnimatorConditionMode.If, 0f, "TabletShow");
-                t.AddCondition(AnimatorConditionMode.Equals, i, "TabletAttach");
+                var state = AddState(sm, name, clip);
+                var driver = NewDriver(state);
+                DrvSet(driver, "TabletAttach", mode);
+                EditorUtility.SetDirty(driver);
+                return state;
+            }
+            var hidden = AddState(sm, "Grab_Hidden", step);
+            var present = SelectMode("Grab_Present", PresentTablet, settle);
+            var place = SelectMode("Grab_Place", PlacedTablet, step);
+            var idle = AddState(sm, "Grab_Ready", step);
+            sm.defaultState = hidden;
+            var hide = sm.AddAnyStateTransition(hidden);
+            ConfigureAnyState(hide);
+            hide.AddCondition(AnimatorConditionMode.IfNot, 0, "TabletShow");
+            var show = AddCondTransition(hidden, present);
+            show.AddCondition(AnimatorConditionMode.If, 0, "TabletShow");
+            show.AddCondition(AnimatorConditionMode.If, 0, "IsLocal");
+            AddExitTransition(present, place, 1f);
+            AddExitTransition(place, idle, 0f);
+
+            for (int side = 0; side < 2; side++)
+            {
+                string hand = side == 0 ? "Left" : "Right";
+                var hold = SelectMode("Grab_Hold" + hand, side == 0 ? LeftGrip : RightGrip, step);
+                var pick = AddCondTransition(idle, hold);
+                pick.AddCondition(AnimatorConditionMode.If, 0, "IsLocal");
+                pick.AddCondition(AnimatorConditionMode.If, 0, "TabletShow");
+                pick.AddCondition(AnimatorConditionMode.Equals, 1, "VRMode");
+                pick.AddCondition(AnimatorConditionMode.If, 0, side == 0 ? "PM_GrabNearL" : "PM_GrabNearR");
+                pick.AddCondition(AnimatorConditionMode.Equals, 1, "Gesture" + hand);
+                AddCondTransition(hold, place).AddCondition(AnimatorConditionMode.NotEqual, 1, "Gesture" + hand);
+                AddCondTransition(hold, place).AddCondition(AnimatorConditionMode.NotEqual, 1, "VRMode");
+            }
+            // Menu buttons are momentary commands. Only the result is synced; releasing a button must not recall the tablet.
+            var released = AddState(sm, "Grab_MenuReleased", step);
+            string[] menuNames = { "Left", "Right", "Holster", "Place", "View" };
+            for (int mode = 0; mode < menuNames.Length; mode++)
+            {
+                var select = SelectMode("Grab_Menu" + menuNames[mode], mode, step);
+                var choose = sm.AddAnyStateTransition(select);
+                ConfigureAnyState(choose);
+                choose.AddCondition(AnimatorConditionMode.If, 0, "IsLocal");
+                choose.AddCondition(AnimatorConditionMode.If, 0, "TabletShow");
+                choose.AddCondition(AnimatorConditionMode.Equals, mode + 1, "PM_TabletPlace");
+                AddCondTransition(select, released).AddCondition(AnimatorConditionMode.Equals, 0, "PM_TabletPlace");
+            }
+            // A hand still squeezing the grip after a menu placement must release it or move away before grabbing again.
+            for (int mask = 0; mask < 4; mask++)
+            {
+                var rearm = AddCondTransition(released, idle);
+                for (int side = 0; side < 2; side++)
+                    if ((mask & (1 << side)) == 0)
+                        rearm.AddCondition(AnimatorConditionMode.IfNot, 0, side == 0 ? "PM_GrabNearL" : "PM_GrabNearR");
+                    else
+                        rearm.AddCondition(AnimatorConditionMode.NotEqual, 1, side == 0 ? "GestureLeft" : "GestureRight");
             }
         }
 

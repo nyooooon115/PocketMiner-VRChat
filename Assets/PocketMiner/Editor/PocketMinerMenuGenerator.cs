@@ -30,6 +30,7 @@ namespace PocketMiner.Editor
             var mAscend = CreateMenuAsset(MenusFolder + "/PM_Menu_Ascend.asset");
             var mExp = CreateMenuAsset(MenusFolder + "/PM_Menu_Expedition.asset");
             var mTablet = CreateMenuAsset(MenusFolder + "/PM_Menu_Tablet.asset");
+            var mTabletPlace = CreateMenuAsset(MenusFolder + "/PM_Menu_TabletPlace.asset");
             var mTabSelect = CreateMenuAsset(MenusFolder + "/PM_Menu_TabSelect.asset");
             var mPlaceRoot = CreateMenuAsset(MenusFolder + "/PM_Menu_PlaceRoot.asset");
             var mAdjust = CreateMenuAsset(MenusFolder + "/PM_Menu_Adjust.asset");
@@ -79,7 +80,6 @@ namespace PocketMiner.Editor
             AddButton(mProgress, "次の調査を報告", "UI_Action", 17f);
             AddButton(mProgress, "惑星移転 / 転生", "UI_Buy", 3f);
 
-            AddSubMenu(mTablet, "遠征基地", mExp);
             AddToggle(mExp, "作戦表を表示", "UI_Tab", 5f);
             string[] routes = { "掘削", "精製", "観測" };
             for (int route = 0; route < 3; route++)
@@ -95,12 +95,16 @@ namespace PocketMiner.Editor
             AddToggle(mTabSelect, "4. 地質調査手帳", "UI_Tab", 3f);
             AddToggle(mTabSelect, "5. 実績・鉱石タブ", "UI_Tab", 4f);
 
-            // 4. タブレット操作 (5 items <= 8)
+            // 4. Tablet placement commands are momentary, so repeating a choice preserves its mode.
             AddToggle(mTablet, "タブレットを表示", "TabletShow", 1f);
+            AddSubMenu(mTablet, "配置・持ち替え", mTabletPlace);
             AddSubMenu(mTablet, "表示タブを切替 (5画面)", mTabSelect);
-            AddToggle(mTablet, "左手に持つ", "TabletAttach", 0f);
-            AddToggle(mTablet, "右手に持つ", "TabletAttach", 1f);
-            AddToggle(mTablet, "腰ホルスター", "TabletAttach", 2f);
+            AddSubMenu(mTablet, "遠征基地", mExp);
+            AddButton(mTabletPlace, "ここに固定", "PM_TabletPlace", 4f);
+            AddButton(mTabletPlace, "目の前で動かす", "PM_TabletPlace", 5f);
+            AddButton(mTabletPlace, "左手に持つ", "PM_TabletPlace", 1f);
+            AddButton(mTabletPlace, "右手に持つ", "PM_TabletPlace", 2f);
+            AddButton(mTabletPlace, "腰ホルスター", "PM_TabletPlace", 3f);
 
             // 5b. 位置を微調整 (3 items <= 8)
             mAdjust.controls.Add(new VRCExpressionsMenu.Control
@@ -168,7 +172,7 @@ namespace PocketMiner.Editor
             var allMenus = new[]
             {
                 top, mEquip, mProgress, mResearch, mShard, mAscend,
-                mTablet, mTabSelect, mPlaceRoot, mAdjust, mExp,
+                mTablet, mTabletPlace, mTabSelect, mPlaceRoot, mAdjust, mExp,
                 mThemeRoot, mTheme1, mTheme2, mSocial
             };
             foreach (var m in allMenus)
@@ -180,7 +184,7 @@ namespace PocketMiner.Editor
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("[PocketMiner] v4.2 日本語 Expressions Menu (15ページ) を生成しました: " + MenuAssetPath);
+            Debug.Log($"[PocketMiner] v4.3 日本語 Expressions Menu ({allMenus.Length}ページ) を生成しました: {MenuAssetPath}");
             return top;
         }
 
