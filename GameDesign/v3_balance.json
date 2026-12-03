@@ -1,0 +1,161 @@
+{
+  "version": "v3.0",
+  "mantissa_table": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    13,
+    16,
+    20,
+    25,
+    32,
+    40,
+    50,
+    63,
+    79
+  ],
+  "max_mscale": 46,
+  "equip_specs": {
+    "LvA": {
+      "op": 1,
+      "base_u": 10,
+      "stride_u": 24,
+      "prod_gain": 2,
+      "load": 1,
+      "cap": 0,
+      "max_lv": 99
+    },
+    "LvB": {
+      "op": 2,
+      "base_u": 14,
+      "stride_u": 25,
+      "prod_gain": 1,
+      "load": 1,
+      "cap": 0,
+      "max_lv": 99
+    },
+    "LvConv": {
+      "op": 4,
+      "base_u": 16,
+      "stride_u": 25,
+      "prod_gain": 1,
+      "load": 0,
+      "cap": 0,
+      "max_lv": 99
+    },
+    "LvGen": {
+      "op": 5,
+      "base_u": 18,
+      "stride_u": 22,
+      "prod_gain": 0,
+      "load": 0,
+      "cap": 3,
+      "max_lv": 99
+    },
+    "LvDrone": {
+      "op": 6,
+      "base_u": 24,
+      "stride_u": 26,
+      "prod_gain": 2,
+      "load": 2,
+      "cap": 0,
+      "max_lv": 99
+    },
+    "LvStore": {
+      "op": 7,
+      "base_u": 20,
+      "stride_u": 25,
+      "prod_gain": 1,
+      "load": 0,
+      "cap": 0,
+      "max_lv": 99
+    },
+    "LvLab": {
+      "op": 8,
+      "base_u": 28,
+      "stride_u": 28,
+      "prod_gain": 1,
+      "load": 2,
+      "cap": 0,
+      "max_lv": 99
+    }
+  },
+  "research_specs": {
+    "ResMine": {
+      "op": 11,
+      "base_u": 34,
+      "stride_u": 48,
+      "prod_gain": 2,
+      "cap": 0,
+      "max_lv": 20
+    },
+    "ResSmelt": {
+      "op": 12,
+      "base_u": 36,
+      "stride_u": 48,
+      "prod_gain": 2,
+      "cap": 0,
+      "max_lv": 20
+    },
+    "ResLogi": {
+      "op": 13,
+      "base_u": 38,
+      "stride_u": 48,
+      "prod_gain": 1,
+      "cap": 0,
+      "max_lv": 20
+    },
+    "ResPower": {
+      "op": 14,
+      "base_u": 32,
+      "stride_u": 48,
+      "prod_gain": 1,
+      "cap": 4,
+      "max_lv": 20
+    }
+  },
+  "area": {
+    "base_u": 22,
+    "stride_u": 28,
+    "prod_gain": 5,
+    "max": 13
+  },
+  "prestige": {
+    "base_u": 58,
+    "stride_u": 22,
+    "perm_gain": 4,
+    "max": 60
+  },
+  "ascend": {
+    "min_prestige": 4,
+    "base_u": 180,
+    "stride_u": 42,
+    "perm_gain": 10,
+    "max": 20
+  },
+  "shard_upgrades": {
+    "gains": {
+      "ShProd": 2,
+      "ShSell": 1,
+      "ShReson": 0,
+      "ShMastery": 1
+    },
+    "max_lv": 30
+  },
+  "starcore_upgrades": {
+    "gains": {
+      "StarInf": 3,
+      "StarTime": 2,
+      "StarVoid": 2
+    },
+    "max_lv": 25
+  }
+}

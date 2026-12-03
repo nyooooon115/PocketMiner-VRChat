@@ -5,8 +5,8 @@ when money nears the Animator cap (10^16), excess converts to shards instead of 
 """
 import json, math, pathlib, random
 BASE = pathlib.Path(__file__).parent.parent
-CONTENT = json.loads((BASE/"GameDesign/content.json").read_text())
-ENDLESS = json.loads((BASE/"GameDesign/endless.json").read_text())
+CONTENT = json.loads((BASE/"GameDesign/content.json").read_text(encoding="utf-8"))
+ENDLESS = json.loads((BASE/"GameDesign/endless.json").read_text(encoding="utf-8"))
 CAP = ENDLESS["galactic_shards"]["overflow_conversion"]["cap"]
 
 def deep_area_cost(n):  # n>=6

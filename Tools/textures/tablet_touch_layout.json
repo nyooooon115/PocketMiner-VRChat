@@ -1,0 +1,264 @@
+{
+  "image_size": [
+    1280,
+    800
+  ],
+  "top_slots": {
+    "Tab_MoneyMant": {
+      "px": [
+        272,
+        16,
+        317,
+        52
+      ],
+      "u_center": 0.23008,
+      "v_center": 0.9575,
+      "u_size": 0.03516,
+      "v_size": 0.045
+    },
+    "Tab_MoneyE": {
+      "px": [
+        317,
+        16,
+        344,
+        52
+      ],
+      "u_center": 0.2582,
+      "v_center": 0.9575,
+      "u_size": 0.02109,
+      "v_size": 0.045
+    },
+    "Tab_MoneyExp": {
+      "px": [
+        344,
+        16,
+        389,
+        52
+      ],
+      "u_center": 0.28633,
+      "v_center": 0.9575,
+      "u_size": 0.03516,
+      "v_size": 0.045
+    },
+    "Tab_IncMant": {
+      "px": [
+        504,
+        16,
+        549,
+        52
+      ],
+      "u_center": 0.41133,
+      "v_center": 0.9575,
+      "u_size": 0.03516,
+      "v_size": 0.045
+    },
+    "Tab_IncE": {
+      "px": [
+        549,
+        16,
+        576,
+        52
+      ],
+      "u_center": 0.43945,
+      "v_center": 0.9575,
+      "u_size": 0.02109,
+      "v_size": 0.045
+    },
+    "Tab_IncExp": {
+      "px": [
+        576,
+        16,
+        621,
+        52
+      ],
+      "u_center": 0.46758,
+      "v_center": 0.9575,
+      "u_size": 0.03516,
+      "v_size": 0.045
+    },
+    "Tab_AreaNum": {
+      "px": [
+        754,
+        16,
+        799,
+        52
+      ],
+      "u_center": 0.60664,
+      "v_center": 0.9575,
+      "u_size": 0.03516,
+      "v_size": 0.045
+    },
+    "Tab_ShardNum": {
+      "px": [
+        152,
+        61,
+        194,
+        95
+      ],
+      "u_center": 0.13516,
+      "v_center": 0.9025,
+      "u_size": 0.03281,
+      "v_size": 0.0425
+    },
+    "Tab_PrestNum": {
+      "px": [
+        298,
+        61,
+        340,
+        95
+      ],
+      "u_center": 0.24922,
+      "v_center": 0.9025,
+      "u_size": 0.03281,
+      "v_size": 0.0425
+    },
+    "Tab_AscNum": {
+      "px": [
+        464,
+        61,
+        506,
+        95
+      ],
+      "u_center": 0.37891,
+      "v_center": 0.9025,
+      "u_size": 0.03281,
+      "v_size": 0.0425
+    },
+    "Tab_ContNum": {
+      "px": [
+        610,
+        61,
+        652,
+        95
+      ],
+      "u_center": 0.49297,
+      "v_center": 0.9025,
+      "u_size": 0.03281,
+      "v_size": 0.0425
+    },
+    "Tab_FeverNum": {
+      "px": [
+        816,
+        61,
+        858,
+        95
+      ],
+      "u_center": 0.65391,
+      "v_center": 0.9025,
+      "u_size": 0.03281,
+      "v_size": 0.0425
+    }
+  },
+  "tabs": {
+    "TouchRef_Tab0": {
+      "px": [
+        16,
+        716,
+        250,
+        786
+      ],
+      "u_center": 0.10391,
+      "v_center": 0.06125,
+      "u_size": 0.18281,
+      "v_size": 0.0875
+    },
+    "TouchRef_Tab1": {
+      "px": [
+        268,
+        716,
+        502,
+        786
+      ],
+      "u_center": 0.30078,
+      "v_center": 0.06125,
+      "u_size": 0.18281,
+      "v_size": 0.0875
+    },
+    "TouchRef_Tab2": {
+      "px": [
+        520,
+        716,
+        754,
+        786
+      ],
+      "u_center": 0.49766,
+      "v_center": 0.06125,
+      "u_size": 0.18281,
+      "v_size": 0.0875
+    },
+    "TouchRef_Tab3": {
+      "px": [
+        772,
+        716,
+        1006,
+        786
+      ],
+      "u_center": 0.69453,
+      "v_center": 0.06125,
+      "u_size": 0.18281,
+      "v_size": 0.0875
+    },
+    "TouchRef_Tab4": {
+      "px": [
+        1024,
+        716,
+        1258,
+        786
+      ],
+      "u_center": 0.89141,
+      "v_center": 0.06125,
+      "u_size": 0.18281,
+      "v_size": 0.0875
+    }
+  },
+  "actions": {
+    "TouchRef_Act0": {
+      "px": [
+        890,
+        128,
+        1244,
+        244
+      ],
+      "u_center": 0.83359,
+      "v_center": 0.7675,
+      "u_size": 0.27656,
+      "v_size": 0.145
+    },
+    "TouchRef_Act1": {
+      "px": [
+        890,
+        268,
+        1244,
+        384
+      ],
+      "u_center": 0.83359,
+      "v_center": 0.5925,
+      "u_size": 0.27656,
+      "v_size": 0.145
+    },
+    "TouchRef_Act2": {
+      "px": [
+        890,
+        408,
+        1244,
+        524
+      ],
+      "u_center": 0.83359,
+      "v_center": 0.4175,
+      "u_size": 0.27656,
+      "v_size": 0.145
+    },
+    "TouchRef_Act3": {
+      "px": [
+        890,
+        548,
+        1244,
+        664
+      ],
+      "u_center": 0.83359,
+      "v_center": 0.2425,
+      "u_size": 0.27656,
+      "v_size": 0.145
+    }
+  }
+}

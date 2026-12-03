@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using UnityEngine;
 using UnityEditor;
 using UnityEditor.Animations;
+using UnityEngine;
 using VRC.SDK3.Avatars.Components;
 using VRC.SDKBase;
 
@@ -9,7 +9,7 @@ namespace PocketMiner.Editor
 {
     public static class PocketMinerPurchaseGenerator
     {
-        private const string ControllerPath = "Assets/PocketMiner/Generated/PM_FX.controller";
+        private const string ControllerPath = PocketMinerGenerator.ControllerPath;
         private const string LayerName = "Buy";
         private const int CostA = 50;
         private const int LimbBase = 100;
@@ -20,7 +20,7 @@ namespace PocketMiner.Editor
             AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
             if (controller == null)
             {
-                Debug.LogError("[PocketMiner] AnimatorController not found at " + ControllerPath);
+                Debug.LogError("[PocketMiner] AnimatorController が見つかりません: " + ControllerPath);
                 return;
             }
 
@@ -41,6 +41,9 @@ namespace PocketMiner.Editor
             {
                 EnsureIntParameter(controller, p);
             }
+            EnsureBoolParameter(controller, "IsLocal", true);
+
+            AnimationClip stepClip = PocketMinerGenerator.EnsureNonEmptyStepClip();
 
             // Build layer + state machine.
             AnimatorStateMachine sm = new AnimatorStateMachine
@@ -58,36 +61,33 @@ namespace PocketMiner.Editor
             };
             controller.AddLayer(layer);
 
-            // States.
-            AnimatorState idle = AddState(sm, "Idle", new Vector3(250, 0, 0));
-            AnimatorState buyStart = AddState(sm, "BuyStart", new Vector3(250, 80, 0));
-            AnimatorState subCost = AddState(sm, "SubCost", new Vector3(250, 160, 0));
-            AnimatorState borrow0 = AddState(sm, "Borrow0", new Vector3(250, 240, 0));
-            AnimatorState borrow1 = AddState(sm, "Borrow1", new Vector3(250, 320, 0));
-            AnimatorState borrow2 = AddState(sm, "Borrow2", new Vector3(250, 400, 0));
-            AnimatorState commit = AddState(sm, "Commit", new Vector3(520, 240, 0));
-            AnimatorState discard = AddState(sm, "Discard", new Vector3(520, 400, 0));
+            // States (every state uses non-empty clip & writeDefaultValues = false).
+            AnimatorState idle = AddState(sm, "Idle", stepClip, new Vector3(250, 0, 0));
+            AnimatorState buyStart = AddState(sm, "BuyStart", stepClip, new Vector3(250, 80, 0));
+            AnimatorState subCost = AddState(sm, "SubCost", stepClip, new Vector3(250, 160, 0));
+            AnimatorState borrow0 = AddState(sm, "Borrow0", stepClip, new Vector3(250, 240, 0));
+            AnimatorState borrow1 = AddState(sm, "Borrow1", stepClip, new Vector3(250, 320, 0));
+            AnimatorState borrow2 = AddState(sm, "Borrow2", stepClip, new Vector3(250, 400, 0));
+            AnimatorState commit = AddState(sm, "Commit", stepClip, new Vector3(520, 240, 0));
+            AnimatorState discard = AddState(sm, "Discard", stepClip, new Vector3(520, 400, 0));
+            AnimatorState buyRelease = AddState(sm, "BuyRelease", stepClip, new Vector3(520, 80, 0));
             sm.defaultState = idle;
 
             // BuyStart: copy C_i -> T_i, clear UI_Buy.
-            // NOTE: For ChangeType.Copy, 'name' is the destination parameter and 'source' is the
-            // source parameter. This must be verified against the installed VRChat SDK version
-            // (field names/semantics could differ between SDK releases).
             VRCAvatarParameterDriver buyDriver = AddDriver(buyStart);
             for (int i = 0; i < 4; i++)
             {
                 buyDriver.parameters.Add(CopyParam("C" + i, "T" + i));
             }
             buyDriver.parameters.Add(SetParam("UI_Buy", 0f));
+            EditorUtility.SetDirty(buyDriver);
 
             // SubCost: T0 -= 50.
             VRCAvatarParameterDriver subDriver = AddDriver(subCost);
             subDriver.parameters.Add(AddParam("T0", -CostA));
+            EditorUtility.SetDirty(subDriver);
 
             // Borrow_i: T_i += 100, T_(i+1) -= 1.
-            // A "Borrow3" state is intentionally omitted: there is no limb above C3 to borrow from.
-            // Overflow/failure (insufficient coins) is detected by the T3 < 0 check on
-            // Borrow2 -> Discard, so no extra guard state is needed.
             AddBorrowDriver(borrow0, 0);
             AddBorrowDriver(borrow1, 1);
             AddBorrowDriver(borrow2, 2);
@@ -99,61 +99,70 @@ namespace PocketMiner.Editor
                 commitDriver.parameters.Add(CopyParam("T" + i, "C" + i));
             }
             commitDriver.parameters.Add(AddParam("LvA", 1f));
+            EditorUtility.SetDirty(commitDriver);
 
-            // Discard: intentionally empty (no driver).
+            // Discard: intentionally empty (no coin write).
 
             // Transitions.
-            AddTransition(idle, buyStart, Cond("UI_Buy", AnimatorConditionMode.Equals, 1));
-            AddTransition(buyStart, subCost);
+            AddCondTransition(idle, buyStart,
+                Cond("IsLocal", AnimatorConditionMode.If, 0f),
+                Cond("UI_Buy", AnimatorConditionMode.Equals, 1));
+            AddImmediateExitTransition(buyStart, subCost);
 
-            AddTransition(subCost, borrow0, Cond("T0", AnimatorConditionMode.Less, 0));
-            AddTransition(borrow0, borrow1, Cond("T1", AnimatorConditionMode.Less, 0));
-            AddTransition(borrow1, borrow2, Cond("T2", AnimatorConditionMode.Less, 0));
-            AddTransition(borrow2, discard, Cond("T3", AnimatorConditionMode.Less, 0));
+            AddCondTransition(subCost, borrow0, Cond("T0", AnimatorConditionMode.Less, 0));
+            AddCondTransition(borrow0, borrow1, Cond("T1", AnimatorConditionMode.Less, 0));
+            AddCondTransition(borrow1, borrow2, Cond("T2", AnimatorConditionMode.Less, 0));
+            AddCondTransition(borrow2, discard, Cond("T3", AnimatorConditionMode.Less, 0));
 
-            // Success: all limbs non-negative (multiple conditions are AND-ed).
+            // Success: all limbs non-negative.
             AnimatorState[] commitSources = { subCost, borrow0, borrow1, borrow2 };
             foreach (AnimatorState src in commitSources)
             {
-                AddTransition(src, commit,
+                AddCondTransition(src, commit,
                     Cond("T0", AnimatorConditionMode.Greater, -1),
                     Cond("T1", AnimatorConditionMode.Greater, -1),
                     Cond("T2", AnimatorConditionMode.Greater, -1),
                     Cond("T3", AnimatorConditionMode.Greater, -1));
             }
 
-            AddTransition(commit, idle);
-            AddTransition(discard, idle);
+            AddImmediateExitTransition(commit, buyRelease);
+            AddImmediateExitTransition(discard, buyRelease);
+            AddCondTransition(buyRelease, idle, Cond("UI_Buy", AnimatorConditionMode.Equals, 0));
 
             EditorUtility.SetDirty(controller);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
-            Debug.Log("[PocketMiner] Added '" + LayerName + "' layer (weight 1) to " + ControllerPath +
-                      ". Removed previous: " + removed +
-                      ". States: Idle, BuyStart, SubCost, Borrow0, Borrow1, Borrow2, Commit, Discard. " +
-                      "Cost of item A: " + CostA + " coins (base " + LimbBase + " limbs C0..C3).");
+            Debug.Log("[PocketMiner] 購入レイヤー '" + LayerName + "' を追加しました (" + ControllerPath + ", 削除済旧レイヤー=" + removed + ")。");
         }
 
         private static void EnsureIntParameter(AnimatorController controller, string name)
         {
             foreach (AnimatorControllerParameter p in controller.parameters)
             {
-                if (p.name == name)
-                {
-                    if (p.type != AnimatorControllerParameterType.Int)
-                    {
-                        Debug.LogWarning("[PocketMiner] Parameter '" + name + "' exists but is not Int (" + p.type + ").");
-                    }
-                    return;
-                }
+                if (p.name == name) return;
             }
             controller.AddParameter(name, AnimatorControllerParameterType.Int);
         }
 
-        private static AnimatorState AddState(AnimatorStateMachine sm, string name, Vector3 pos)
+        private static void EnsureBoolParameter(AnimatorController controller, string name, bool def)
+        {
+            foreach (AnimatorControllerParameter p in controller.parameters)
+            {
+                if (p.name == name) return;
+            }
+            controller.AddParameter(new AnimatorControllerParameter
+            {
+                name = name,
+                type = AnimatorControllerParameterType.Bool,
+                defaultBool = def
+            });
+        }
+
+        private static AnimatorState AddState(AnimatorStateMachine sm, string name, Motion motion, Vector3 pos)
         {
             AnimatorState s = sm.AddState(name, pos);
+            s.motion = motion;
             s.writeDefaultValues = false;
             return s;
         }
@@ -171,6 +180,7 @@ namespace PocketMiner.Editor
             VRCAvatarParameterDriver d = AddDriver(state);
             d.parameters.Add(AddParam("T" + limb, LimbBase));
             d.parameters.Add(AddParam("T" + (limb + 1), -1f));
+            EditorUtility.SetDirty(d);
         }
 
         private static VRC_AvatarParameterDriver.Parameter SetParam(string name, float value)
@@ -195,7 +205,6 @@ namespace PocketMiner.Editor
 
         private static VRC_AvatarParameterDriver.Parameter CopyParam(string source, string destination)
         {
-            // Verify against installed SDK: 'source' = parameter read from, 'name' = parameter written to.
             return new VRC_AvatarParameterDriver.Parameter
             {
                 type = VRC_AvatarParameterDriver.ChangeType.Copy,
@@ -216,7 +225,7 @@ namespace PocketMiner.Editor
             return new ConditionDef { param = param, mode = mode, threshold = threshold };
         }
 
-        private static void AddTransition(AnimatorState from, AnimatorState to, params ConditionDef[] conditions)
+        private static void AddCondTransition(AnimatorState from, AnimatorState to, params ConditionDef[] conditions)
         {
             AnimatorStateTransition t = from.AddTransition(to);
             t.hasExitTime = false;
@@ -229,6 +238,17 @@ namespace PocketMiner.Editor
             {
                 t.AddCondition(c.mode, c.threshold, c.param);
             }
+        }
+
+        private static void AddImmediateExitTransition(AnimatorState from, AnimatorState to)
+        {
+            AnimatorStateTransition t = from.AddTransition(to);
+            t.hasExitTime = true;
+            t.exitTime = 0f;
+            t.hasFixedDuration = true;
+            t.duration = 0f;
+            t.offset = 0f;
+            t.canTransitionToSelf = false;
         }
     }
 }

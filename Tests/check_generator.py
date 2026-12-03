@@ -1,10 +1,10 @@
 import pathlib, json, re, sys
-code = pathlib.Path("Assets/PocketMiner/Editor/PocketMinerGenerator.cs").read_text()
+code = pathlib.Path("Assets/PocketMiner/Editor/PocketMinerGenerator.cs").read_text(encoding="utf-8")
 errors=[]
 # brace/paren balance (naive, ignores strings - good enough as smoke check alongside keyword checks)
 for a,b in [("{","}"),("(",")"),("[","]")]:
     if code.count(a)!=code.count(b): errors.append(f"unbalanced {a}{b}: {code.count(a)} vs {code.count(b)}")
-params = json.loads(pathlib.Path("GameDesign/phase1_parameters.json").read_text())
+params = json.loads(pathlib.Path("GameDesign/phase1_parameters.json").read_text(encoding="utf-8"))
 for p in params["expression_parameters"]:
     if f'"{p["name"]}"' not in code:
         errors.append(f"missing param {p['name']}")
@@ -19,5 +19,6 @@ pathlib.Path("Reports/agent_outputs/L3_generator_check.md").write_text(
  f"- File: Assets/PocketMiner/Editor/PocketMinerGenerator.cs ({len(code)} chars)\n"
  f"- Bracket balance, all {len(params['expression_parameters'])} expression params, all {len(params['animator_only_parameters'])} animator-only params, required APIs: {'PASS' if not errors else 'FAIL '+str(errors)}\n"
  "- Generated structure estimate: Tick 1 state + ALU Hub+Carry0..3 (5) + FX 1 = 7 states, 8 transitions (4 Hub->Carry, 4 Carry->Hub)\n"
- "- NOT verified: compile in Unity, VRChat SDK API compatibility, runtime behaviour. Requires Unity 2022.3 + VRChat SDK3 on Windows.\n")
+ "- NOT verified: compile in Unity, VRChat SDK API compatibility, runtime behaviour. Requires Unity 2022.3 + VRChat SDK3 on Windows.\n",
+ encoding="utf-8")
 sys.exit(1 if errors else 0)

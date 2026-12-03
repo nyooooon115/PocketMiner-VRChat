@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -340790334, guid: 67cc4cb7839cd3741b63733d5adf0442, type: 3}
+  m_Name: PM_Menu_ThemeRoot
+  m_EditorClassIdentifier: 
+  Parameters: {fileID: 0}
+  controls:
+  - name: "\u57FA\u672C\u30FB\u60D1\u661F\u30C6\u30FC\u30DE (1\u301C7)"
+    icon: {fileID: 0}
+    type: 103
+    parameter:
+      name: 
+    value: 1
+    style: 0
+    subMenu: {fileID: 11400000, guid: bce6dc3f54039b54bb42d2bd2f9387b9, type: 2}
+    subParameters: []
+    labels: []
+  - name: "\u65B0\u30C6\u30FC\u30DE (8\u301C11)"
+    icon: {fileID: 0}
+    type: 103
+    parameter:
+      name: 
+    value: 1
+    style: 0
+    subMenu: {fileID: 11400000, guid: 23175e2efd89ba247adfac98cf4a1733, type: 2}
+    subParameters: []
+    labels: []
+  - name: "\u6B21\u306E\u30C6\u30FC\u30DE\u3078\u5207\u66FF"
+    icon: {fileID: 0}
+    type: 101
+    parameter:
+      name: UI_Action
+    value: 11
+    style: 0
+    subMenu: {fileID: 0}
+    subParameters: []
+    labels: []

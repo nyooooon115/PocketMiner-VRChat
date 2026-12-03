@@ -3,7 +3,7 @@ Rules: power deficit stops production. Smelting conserves value accounting (2 or
 Prestige: reset money/equipment, keep permanent multiplier.
 """
 import json, pathlib
-CONTENT = json.loads((pathlib.Path(__file__).parent.parent/"GameDesign/content.json").read_text())
+CONTENT = json.loads((pathlib.Path(__file__).parent.parent/"GameDesign/content.json").read_text(encoding="utf-8"))
 
 class Phase2:
     def __init__(self):

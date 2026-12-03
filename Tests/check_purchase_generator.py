@@ -1,5 +1,5 @@
 import pathlib, sys
-code = pathlib.Path("Assets/PocketMiner/Editor/PocketMinerPurchaseGenerator.cs").read_text()
+code = pathlib.Path("Assets/PocketMiner/Editor/PocketMinerPurchaseGenerator.cs").read_text(encoding="utf-8")
 errors=[]
 for a,b in [("{","}"),("(",")"),("[","]")]:
     if code.count(a)!=code.count(b): errors.append(f"unbalanced {a}{b}")
@@ -11,5 +11,5 @@ if 'CopyParam("C" + i, "T" + i)' not in code: errors.append("missing temp copy l
 if 'CopyParam("T" + i, "C" + i)' not in code: errors.append("missing commit copy loop T->C")
 print("copy loops present:", 'CopyParam("C"' in code, 'CopyParam("T"' in code)
 print("errors:", errors if errors else "none")
-pathlib.Path("Reports/agent_outputs/L3_purchase_check.md").write_text(f"# L3 purchase generator check\n- Static structure: {'PASS' if not errors else 'FAIL '+str(errors)}\n- Copy ops: {code.count('ChangeType.Copy')} (temp copy + commit copy)\n- Copy field semantics (source vs name) flagged in code comments as must-verify against installed SDK.\n- Unity compile/runtime: NOT verified.\n")
+pathlib.Path("Reports/agent_outputs/L3_purchase_check.md").write_text(f"# L3 purchase generator check\n- Static structure: {'PASS' if not errors else 'FAIL '+str(errors)}\n- Copy ops: {code.count('ChangeType.Copy')} (temp copy + commit copy)\n- Copy field semantics (source vs name) flagged in code comments as must-verify against installed SDK.\n- Unity compile/runtime: NOT verified.\n", encoding="utf-8")
 sys.exit(1 if errors else 0)

@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -340790334, guid: 67cc4cb7839cd3741b63733d5adf0442, type: 3}
+  m_Name: PM_Menu
+  m_EditorClassIdentifier: 
+  Parameters: {fileID: 0}
+  controls:
+  - name: "\u63A1\u6398\u30FB\u8A2D\u5099\u64CD\u4F5C"
+    icon: {fileID: 0}
+    type: 103
+    parameter:
+      name: 
+    value: 1
+    style: 0
+    subMenu: {fileID: 11400000, guid: 93d18c2bb56c37447b5908737d403179, type: 2}
+    subParameters: []
+    labels: []
+  - name: "\u7814\u7A76\u30FB\u5951\u7D04\u30FB\u8EE2\u751F"
+    icon: {fileID: 0}
+    type: 103
+    parameter:
+      name: 
+    value: 1
+    style: 0
+    subMenu: {fileID: 11400000, guid: 6659931c913d07e499c6a030398aa6e5, type: 2}
+    subParameters: []
+    labels: []
+  - name: "\u5DE5\u5834\u3092\u8868\u793A"
+    icon: {fileID: 0}
+    type: 102
+    parameter:
+      name: FactoryOpen
+    value: 1
+    style: 0
+    subMenu: {fileID: 0}
+    subParameters: []
+    labels: []
+  - name: "\u30BF\u30D6\u30EC\u30C3\u30C8\u64CD\u4F5C"
+    icon: {fileID: 0}
+    type: 103
+    parameter:
+      name: 
+    value: 1
+    style: 0
+    subMenu: {fileID: 11400000, guid: 7037e1727f2a2c54398ec8a50373fb55, type: 2}
+    subParameters: []
+    labels: []
+  - name: "\u5DE5\u5834\u306E\u914D\u7F6E\u30FB\u8ABF\u6574"
+    icon: {fileID: 0}
+    type: 103
+    parameter:
+      name: 
+    value: 1
+    style: 0
+    subMenu: {fileID: 11400000, guid: bdb42c283f8c279408165897c974b656, type: 2}
+    subParameters: []
+    labels: []
+  - name: "\u5DE5\u5834\u30C6\u30FC\u30DE (11\u7A2E)"
+    icon: {fileID: 0}
+    type: 103
+    parameter:
+      name: 
+    value: 1
+    style: 0
+    subMenu: {fileID: 11400000, guid: 1129264b29405bb44ab64a561cae4e75, type: 2}
+    subParameters: []
+    labels: []
+  - name: "\u30D5\u30EC\u30F3\u30C9\u30FB\u81EA\u6162\u8A2D\u5B9A"
+    icon: {fileID: 0}
+    type: 103
+    parameter:
+      name: 
+    value: 1
+    style: 0
+    subMenu: {fileID: 11400000, guid: 21ad972afb855114f9d31de083c7b83f, type: 2}
+    subParameters: []
+    labels: []
+  - name: "\u52B9\u679C\u97F3 ON/OFF"
+    icon: {fileID: 0}
+    type: 102
+    parameter:
+      name: PM_SoundOn
+    value: 1
+    style: 0
+    subMenu: {fileID: 0}
+    subParameters: []
+    labels: []

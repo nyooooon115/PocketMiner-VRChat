@@ -33,3 +33,25 @@
 - 工場進化システム: 設備Lv10/20/30で段階1-3に進化。Fx_Tier(8bit)に4設備x2bitを詰める設計 (Python検証済み)。進化パーツ39個を追加した factory_v3_PC (全段階ONで25,096tris) と段階0/MAXの比較画像を作成。Animatorでの表示切替は未検証。
 - 品質パス ($1予算, 実消費$0.385): Opusレビューで工場ディテールパス仕様 (小物15種) を取得し、Sonnetが実装スクリプトを生成、Blenderで実行・検証。Q_小物95個追加、factory_v4_PC は 27,096 tris (v3比+2,000)。Opus出力は上限で途中終了し改善2-5は未取得、Sonnet初回も途中終了し再試行で成功。
 - Opus改善2-5を適用 (消費$0.077): バランスv4、研究/実績の再構成、UI v2 (tablet_ui_main.png差し替え)、演出設計 PRESENTATION.md + OreTierパラメータ追加。全テスト合格。
+
+
+## v3.1 現在状態（2026-12-03, Codex 引き継ぎ用）
+- **最新配布パッケージ**: `Release/PocketMiner_v3.1.unitypackage`
+  - 規模: `16 folders + 786 files = 802 items` / `5,915,526 bytes (5.64 MiB)` / `FNAME=0` / `0` 重複 GUID
+  - SHA-256: `b3e0293f9c5cd268bf0645dd8594f5183d40dee748761c11f8bbfebae19e370f`
+- **プレビュー画像 (`Release/preview_v3_1_*.png`, Linear DX11 レンダー検証済み)**:
+  - `preview_v3_1_pc_hud_closeup.png`, `preview_v3_1_pc_tablet_hero.png`, `preview_v3_1_pc_factory.png`, `preview_v3_1_pc_tablet_tabs.png`, `preview_v3_1_pc_themes.png`, `preview_v3_1_quest_factory.png`
+- **現行出荷モデル 4 本**:
+  - PC: `Assets/PocketMiner/Models/PC/factory_v13_PC.fbx` (`64,972` tris), `Assets/PocketMiner/Models/PC/tablet_v5_PC.fbx` (`8,082` tris)
+  - Quest: `Assets/PocketMiner/Models/Quest/factory_v3_Quest.fbx` (`57,196` tris <= 64,000), `Assets/PocketMiner/Models/Quest/tablet_v5_Quest.fbx` (`4,006` tris)
+- **v2.0 → v3.0 → v3.1 で実装・修正済みの主な内容**:
+  1. **数字枠撤去＋縦横比 1:1 高精細補正**: `digits_strip.png` (`8000×64` RGBA, 1セル `80×64`, `maxTextureSize: 8192`)・`factory/label_e.png` (`96×128` RGBA, `nPOTScale: 0`)、PC `Unlit/Transparent` / Quest `VRChat/Mobile/Particles/Alpha Blended` (`renderQueue: 3010`)、全 3D クアッド `1.250:1` / `0.750:1` 化。
+  2. **1,000時間超放置ゲームバランス**: `$1 → $99 E98` (`MScale=0..46`)、全7設備シナジー、実電力負荷・停電 (`Brownout`)・余裕 `+6` 過負荷 (1.58倍)、60秒鉱脈イベント 3種、99%制限納品契約、30秒 4倍ゴールデンラッシュ、60秒 2倍フレンド応援 (`+25%` 充填)、3段階転生（惑星移転 → 銀河シャード◆ → ★次元超越/スターコア）。
+  3. **UI・メニュー・Animator 検証済み仕様**: 5タブ日本語UI＋2段12スロットライブ HUD、全 14 ページ `VRCExpressionsMenu`、PC `PM_FX.controller` (58層) / Quest `PM_FX_Quest.controller` (56層)、`125 / 256 bit` 維持。
+- **検証済みステータス（すべて PASS）**:
+  - Roslyn C# 構文検査 (`5` ファイル・エラー `0`)
+  - `Simulation/sim_1000h.py` ＋ `Tests/*.py` 全 7 本 (`exit 0`)
+  - Unity 2022.3.22f1 Linear DX11 バッチ検証 ＋ NDMF (`ManualProcessAvatar`) ＋ クリーン環境 2 パス `.unitypackage` インポート検証 (`allPassed: true`, `failureCount: 0`, `importedMenus: 14`, `125 bit`, Quest `AudioSource=0` / `VRChat/Mobile/*` 100%)
+- **Quest 実機ステータス ＆ 今後の拡張候補**:
+  - Quest 単体でもそのままフルプレイ可能（モバイルシェーダー 100%・音源 0）。ただし工場＋タブレット3箇所で合計約 `69,214` 三角面・コンタクト `28` 個あるためパフォーマンスランクは **`Very Poor`**（自視点・相手が「アバターを表示」すれば可視）。
+  - **今後の任意改善案**: 他ユーザーからも初期状態で常時表示される **`Poor` ランク以下版（合計 20,000 三角面以下・コンタクト 16 個以下・圧縮サイズ大幅削減）** の超軽量 Quest プリセット追加。
