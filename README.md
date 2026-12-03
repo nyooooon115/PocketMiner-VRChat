@@ -1,6 +1,33 @@
-# POCKET MINER — VRChat アバター装着型 放置採掘工場＆タブレット (v4.0)
+# POCKET MINER — VRChat アバター装着型 放置採掘工場＆タブレット (v4.2)
 
-地質調査手帳の遊び方（v4.0）
+## 遠征基地（v4.2）
+
+アバターに装着したタブレットの「採掘 > 遠征基地」で作戦表を開きます。デスクトップは「タブレット操作 > 遠征基地」からも操作できます。地質調査42件を終えると、次の各区間で3件から1件を選んで出発できます。
+
+| 区間 | 掘削 | 精製 | 観測 |
+|---|---|---|---|
+| 霜柱断層 | 氷床の貫通 | 凍結砂の分級 | 氷震波の観測 |
+| 緑青デルタ | 埋没河道の掘削 | 銅精鉱の浮選 | 旧河床の測量 |
+| 隕石の環 | 衝突孔の採芯 | 隕鉄片の選鉱 | 散布域の走査 |
+| 星間裂谷 | 裂谷の深度掘削 | 時空結晶の焼結 | 重力波の照合 |
+
+作戦表の試料と設備がそろうと、資材を消費してシャードを受け取り、次の区間へ進みます。4区間で1周です。3周・12周で必要な試料、設備レベル、報酬が上がります。記録は99周まで保存され、その先も繰り返し遊べます。シャードの所持上限は99個です。完了した系統に応じて、掘削塔・洗鉱プラント・観測アンテナが工場に付きます。解放した基地は遠征メニューで選び直せます。
+
+![遠征作戦表の画面例](Release/expedition_v4_2.png)
+
+![工場に追加できる3種類の遠征設備](Release/stations_v4_2.png)
+
+## VRのタッチ操作
+
+左手に持つときは右の人差し指、右手に持つときは左の人差し指で、ボタンの正面を軽く押します。腰ではどちらの人差し指でも使えます。次のボタンを押す前にいったん指を画面から離してください。人差し指の末節ボーンに専用の小さなタッチ判定を付け、押しているボタンの端が緑に点灯します。末節がない側はVRChat標準の人差し指判定を使用します。Unityで追加済みのアバターは、インポート後にセットアップの「追加 / 更新する」を実行すると新しい判定が配置されます。
+
+## 金額表示（v4.2）
+
+所持金は9,999まで1単位ずつ表示し、1万以上は上位の桁を「万・億・兆・京…」で表示します。毎秒の収入と工場の金額にも同じ単位を使います。無量大数のさらに1万倍以上は「×無量大数」を添えます。
+
+![PC用タブレットとQuest用工場モデルでの表示](Release/numbers_v4_2.png)
+
+## 地質調査手帳の遊び方（v4.2）
 
 1. 採掘タブの「地質調査手帳」で、次の依頼を確認します。デスクトップでは Expressions Menu の「研究・契約・転生」から手帳を開いて報告できます。
 2. 自動採集で試料を蓄えます。手動採掘で4個追加され、ドローンをLv2・Lv6に育てると自動採集量が増えます。試料の上限は99個です。
@@ -10,22 +37,22 @@
 
 腕・腰装着タブレット ＋ アバター連動ミニチュア採掘工場。実行時ロジックはすべて **FX Animator / VRCAvatarParameterDriver / VRC Constraints / VRC Contact Receiver / Modular Avatar** のみで完結し、アバター内 Udon/C# 実行コードはありません（`Assets/PocketMiner/Editor/` 配下は Unity エディタ生成・セットアップ専用）。
 
-## タブレットの使い方（v4.0）
+## タブレットの使い方（v4.2）
 
 下の5つのタブで画面を切り替え、右側のボタンで操作します。「採掘」では時空結晶と序盤の鉱石を図鑑形式で紹介します。「設備」と「研究」では各ボタンに強化対象を表示します。
 
-## v4.0 現在の主な仕様
-- **1,000時間超プレイ対応 `$1 → $99 E98` グーゴル経済** (`GameDesign/v3_balance.json`, `Simulation/sim_1000h.py`)
-  - 序盤15分の立ち上がりから数時間で初惑星移転（転生）、数十時間で第3階層「★次元超越」、800〜1,200時間で極限 `E98` 到達を想定したロングカーブ設計。
+## v4.2 現在の主な仕様
+- **1,000時間超プレイ対応 `$1 → 100桁` グーゴル経済** (`GameDesign/v3_balance.json`, `Simulation/sim_1000h.py`)
+  - 序盤15分の立ち上がりから数時間で初惑星移転（転生）、数十時間で第3階層「★次元超越」、800〜1,200時間で100桁の資金 到達を想定したロングカーブ設計。
 - **多層転生 ＆ 全7設備シナジー**
   - 採掘機・精錬炉・コンベア・発電機・ドローン3機・倉庫サイロ・研究所。電力不足で停電点滅（0.40倍）、余裕電力 `+6` で過負荷ブースト（1.58倍）。
   - 60秒周期ランダム鉱脈イベント 3 種（豊鉱脈 2倍 / 時空亀裂 4倍 / 太陽嵐 過負荷時 2.5倍）。
   - 契約99%で納品。フレンドが工場に触れると60秒間収益が2倍になり、試料が25個加わります。
   - 3段階転生：`惑星移転（転生）` → `銀河シャード ◆（4種）` → `★次元超越（スターコア 3種）`。
 - **枠なし＆縦横比 1:1 高精細数字表示 (PC / Quest)**
-  - `digits_strip.png` (`8000×64` RGBA, 1セル `80×64` = `1.250:1`), `factory/label_e.png` (`96×128` RGBA = `0.750:1`), PC `Unlit/Transparent` / Quest `VRChat/Mobile/Particles/Alpha Blended` (`renderQueue = 3010`)。
+  - `digits_strip.png` (`8000×64` RGBA, 1セル `80×64` = `1.250:1`)、金額用の3枚の透過テクスチャ, PC `Unlit/Transparent` / Quest `VRChat/Mobile/Particles/Alpha Blended` (`renderQueue = 3010`)。
 - **日本語 UI ＆ VRChat 最適化**
-  - 2段12スロットライブ HUD 付き 5タブ直接タッチタブレット (`tablet_v5_{PC,Quest}.fbx`)、全14ページ Expressions Menu、地質調査手帳、14種鉱石＆6実績棚、11テーマ外観 (`factory_v13_PC.fbx`, `factory_v3_Quest.fbx`)。
+  - 2段12スロットライブ HUD 付き 5タブ直接タッチタブレット (`tablet_v5_{PC,Quest}.fbx`)、全15ページ Expressions Menu、地質調査手帳、14種鉱石＆6実績棚、11テーマ外観 (`factory_v13_PC.fbx`, `factory_v3_Quest.fbx`)。
   - 同期容量 **`125 / 256 bit` 厳守**。Quest 版は **AudioSource `0`**・**`VRChat/Mobile/*` シェーダー 100%**（工場 `57,196` 三角面）。
 
 ## よく使う検証・ビルドコマンド
@@ -33,7 +60,7 @@
 # 1,000時間経済シミュレータ
 python -I Simulation/sim_1000h.py
 
-# 全 Python 回帰テスト（7本）
+# 全 Python 回帰テスト（8本）
 python -I Tests/test_v3_1000h.py
 python -I Tests/check_generator.py
 python -I Tests/check_purchase_generator.py
@@ -41,9 +68,11 @@ python -I Tests/test_engine.py
 python -I Tests/test_phase2.py
 python -I Tests/test_endless.py
 python -I Tests/test_evolution.py
+python -I Tests/test_expeditions.py
 
 # テクスチャ／FBX／UnityPackage 再ビルド
 python -I Tools/textures/build_v3_ui_and_vfx.py
+python -I Tools/textures/build_field_stations.py
 blender --background --python Tools/blender/build_v3_models.py
 python -I Tools/make_unitypackage.py
 ```

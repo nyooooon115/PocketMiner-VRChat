@@ -1,0 +1,100 @@
+{
+  "legs": [
+    {
+      "site": "霜柱断層",
+      "ore": "crystal",
+      "jobs": [
+        {
+          "title": "氷床の貫通",
+          "gear": "LvA",
+          "level": 2,
+          "cost": 20
+        },
+        {
+          "title": "凍結砂の分級",
+          "gear": "LvConv",
+          "level": 3,
+          "cost": 26
+        },
+        {
+          "title": "氷震波の観測",
+          "gear": "LvDrone",
+          "level": 4,
+          "cost": 32
+        }
+      ]
+    },
+    {
+      "site": "緑青デルタ",
+      "ore": "copper",
+      "jobs": [
+        {
+          "title": "埋没河道の掘削",
+          "gear": "LvGen",
+          "level": 3,
+          "cost": 28
+        },
+        {
+          "title": "銅精鉱の浮選",
+          "gear": "LvB",
+          "level": 4,
+          "cost": 34
+        },
+        {
+          "title": "旧河床の測量",
+          "gear": "LvLab",
+          "level": 5,
+          "cost": 40
+        }
+      ]
+    },
+    {
+      "site": "隕石の環",
+      "ore": "starcore",
+      "jobs": [
+        {
+          "title": "衝突孔の採芯",
+          "gear": "LvA",
+          "level": 4,
+          "cost": 36
+        },
+        {
+          "title": "隕鉄片の選鉱",
+          "gear": "LvStore",
+          "level": 5,
+          "cost": 42
+        },
+        {
+          "title": "散布域の走査",
+          "gear": "LvDrone",
+          "level": 6,
+          "cost": 48
+        }
+      ]
+    },
+    {
+      "site": "星間裂谷",
+      "ore": "spacetime",
+      "jobs": [
+        {
+          "title": "裂谷の深度掘削",
+          "gear": "LvGen",
+          "level": 5,
+          "cost": 44
+        },
+        {
+          "title": "時空結晶の焼結",
+          "gear": "LvB",
+          "level": 6,
+          "cost": 50
+        },
+        {
+          "title": "重力波の照合",
+          "gear": "LvLab",
+          "level": 7,
+          "cost": 56
+        }
+      ]
+    }
+  ]
+}

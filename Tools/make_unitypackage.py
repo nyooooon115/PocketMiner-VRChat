@@ -11,6 +11,7 @@ from pathlib import Path
 GUID_RE = re.compile(r"(?m)^guid:\s*([0-9a-f]{32})\s*$")
 
 SHIP_MODELS = {
+    "Models/BoreTower.obj", "Models/WashPlant.obj", "Models/RelayArray.obj",
     "Models/PC/factory_v13_PC.fbx",
     "Models/PC/tablet_v5_PC.fbx",
     "Models/Quest/factory_v3_Quest.fbx",
@@ -48,7 +49,7 @@ def is_shippable_file(rel_posix: str) -> bool:
         return True
     if rel_posix in SHIP_MODELS:
         return True
-    if rel_posix in {"README_JP.txt", "Editor/survey_catalog.json"}:
+    if rel_posix in {"README_JP.txt", "Editor/survey_catalog.json", "Editor/expeditions.json"}:
         return True
     return False
 
@@ -187,7 +188,7 @@ def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Build clean PocketMiner .unitypackage")
     parser.add_argument("--source", type=Path, default=repo_root / "Assets" / "PocketMiner")
-    parser.add_argument("--out", type=Path, default=repo_root / "Release" / "PocketMiner_v4.0.unitypackage")
+    parser.add_argument("--out", type=Path, default=repo_root / "Release" / "PocketMiner_v4.2.unitypackage")
     parser.add_argument("--prefix", type=str, default="Assets/PocketMiner")
     args = parser.parse_args()
     build_unitypackage(args.source, args.out, args.prefix)

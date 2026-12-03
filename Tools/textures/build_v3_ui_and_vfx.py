@@ -127,6 +127,52 @@ def make_transparent_digits_strip() -> None:
     out.save(MAT_DIR / "digits_strip.png")
 
 
+# Modern Japanese short-scale groups. After 無量大数, show the multiplier on a second line.
+UNITS = ("", "万", "億", "兆", "京", "垓", "秭", "穣", "溝", "澗", "正", "載",
+         "極", "恒河沙", "阿僧祇", "那由他", "不可思議", "無量大数")
+
+
+def currency_suffix(code):
+    if code >= 100:
+        return f"{code - 100:02}", ""
+    group, remainder = divmod(code, 4)
+    if group >= len(UNITS):
+        return "0" * remainder + UNITS[group - 17], "×無量大数"
+    return "0" * remainder + UNITS[group], ""
+
+
+def make_currency_strips():
+    color = (208, 255, 251, 255)
+    leading = Image.new("RGBA", (8000, 64))
+    for value in range(100):
+        tile = Image.new("RGBA", (80, 64))
+        ImageDraw.Draw(tile).text((78, 32), str(value), font=font(49, mono=True),
+                                  fill=color, anchor="rm")
+        leading.paste(tile, (value * 80, 0))
+    leading.save(MAT_DIR / "amount_digits.png")
+
+    # The former middle and right quads together occupy two screen heights in width.
+    # Split each finished label at the existing mesh seam to preserve the tablet and factory UVs.
+    middle = Image.new("RGBA", (24 * 200, 32))
+    right = Image.new("RGBA", (40 * 200, 32))
+    for code in range(200):
+        upper, lower = currency_suffix(code)
+        tile = Image.new("RGBA", (64, 32))
+        draw = ImageDraw.Draw(tile)
+        for label, y, size in [(upper, 8 if lower else 16, 17 if lower else 24), (lower, 24, 14)]:
+            if not label:
+                continue
+            face = font(size, mono=label.isascii())
+            while draw.textlength(label, font=face) > 62:
+                size -= 1
+                face = font(size, mono=label.isascii())
+            draw.text((1, y), label, font=face, fill=color, anchor="lm")
+        middle.paste(tile.crop((0, 0, 24, 32)), (code * 24, 0))
+        right.paste(tile.crop((24, 0, 64, 32)), (code * 40, 0))
+    middle.save(MAT_DIR / "amount_middle.png")
+    right.save(MAT_DIR / "amount_right.png")
+
+
 def make_transparent_label_e() -> None:
     """96x128 RGBA 'E' glyph (W/H=0.750, 2x stroke/cap-height match to 80x64 digits) with transparent cyan background."""
     FAC_MAT_DIR.mkdir(parents=True, exist_ok=True)
@@ -176,7 +222,7 @@ def draw_chrome(d: ImageDraw.ImageDraw, active_tab: int):
     rr(d, [16, 10, W - 16, 102], fill=PANEL, outline=LINE, r=12, width=2)
 
     # Row 1 labels (open flat dark panel space behind every digit quad)
-    txt(d, 32, 34, "POCKET MINER  4.0", 19, CY, anchor="lm")
+    txt(d, 32, 34, "POCKET MINER  4.2", 19, CY, anchor="lm")
     d.line([236, 18, 236, 50], fill=DIVIDER, width=2)
 
     txt(d, 266, 34, "$", 28, GOLD, anchor="rm")
@@ -188,7 +234,7 @@ def draw_chrome(d: ImageDraw.ImageDraw, active_tab: int):
     txt(d, 748, 34, "AREA", 19, (165, 225, 255), anchor="rm")
     d.line([824, 18, 824, 50], fill=DIVIDER, width=2)
 
-    txt(d, 1240, 34, ["採掘", "設備", "研究・超越", "地質調査", "実績・設定"][active_tab],
+    txt(d, 1240, 34, ["採掘", "設備", "研究・超越", "地質調査", "実績・設定", "遠征基地"][active_tab],
         22, WHITE_TEXT, anchor="rm")
 
     # Hairline separator
@@ -201,7 +247,7 @@ def draw_chrome(d: ImageDraw.ImageDraw, active_tab: int):
     txt(d, 290, 78, "転生", 18, OR, anchor="rm")
     d.line([370, 63, 370, 94], fill=DIVIDER, width=2)
 
-    txt(d, 456, 78, "報告済", 18, GOLD, anchor="rm")
+    txt(d, 456, 78, "遠征周回" if active_tab == 5 else "報告済", 18, GOLD, anchor="rm")
     d.line([536, 63, 536, 94], fill=DIVIDER, width=2)
 
     txt(d, 602, 78, "契約", 18, GREEN, anchor="rm")
@@ -279,7 +325,7 @@ def make_tab0_mine():
         ("手動採掘", "売却して資金と進捗を獲得", (25, 93, 77), GREEN, WHITE_TEXT),
         ("次のエリアへ", "資金を使って鉱区を開放", BLUE_DARK, CY, WHITE_TEXT),
         ("地質調査手帳", "次の依頼と報酬を確認", GOLD_DARK, GOLD, GOLD),
-        ("納品契約を完了", "契約が99%に達したら納品", PURPLE_DARK, PURPLE, WHITE_TEXT),
+        ("遠征基地", "作戦表・調査完了後の遠征", PURPLE_DARK, PURPLE, WHITE_TEXT),
     ])
     img.save(MAT_DIR / "tablet_tab0_mine.png")
     img.save(MAT_DIR / "tablet_ui_main.png")
@@ -406,6 +452,39 @@ def make_tab3_contract():
         ])
         name = "tablet_tab3_contract.png" if index == 0 else f"survey_{index:02d}.png"
         img.save(MAT_DIR / name)
+
+
+def make_expeditions():
+    legs = json.loads((ASSETS_PM / "Editor/expeditions.json").read_text("utf8"))["legs"]
+    gear = dict(LvA="採掘機", LvB="精錬炉", LvConv="コンベア", LvGen="発電機",
+                LvDrone="ドローン", LvStore="倉庫", LvLab="研究所")
+    names = ["掘削", "精製", "観測"]
+    accents = [OR, GREEN, CY]
+    for leg, region in enumerate(legs):
+        img = Image.new("RGB", (W,H), BG)
+        d = ImageDraw.Draw(img)
+        draw_chrome(d, 5)
+        rr(d,[16,128,872,690],fill=(21,39,46),r=12)
+        txt(d,40,147, f"遠征作戦表   /   航路 {leg+1}・全4区間",22,CY)
+        txt(d,37,187,region["site"],54)
+        ore = Image.open(ICONS_DIR / ("ore_"+region["ore"]+".png")).convert("RGBA")
+        ore.thumbnail((100,100),Image.Resampling.LANCZOS)
+        img.paste(ore,(732,145),ore)
+        txt(d,42,274,"地質調査42件で出発。下の3件から1件を選んで次の区間へ。",20,WHITE_TEXT)
+        actions = []
+        for i, job in enumerate(region["jobs"]):
+            y=329+i*89
+            rr(d,[37,y,850,y+76], fill=PANEL_DARK,r=9)
+            txt(d,54,y+13,names[i],22,accents[i])
+            txt(d,135,y+7,job["title"],24)
+            txt(d,136,y+44,f'試料 {job["cost"]}個  /  {gear[job["gear"]]} Lv{job["level"]}以上',18,GRAY_TEXT)
+            txt(d,819,y+37,f'◆ +{1+i}',23,accents[i],anchor="rm")
+            actions.append((names[i]+"を実行",job["title"],[GOLD_DARK,GREEN_DARK,BLUE_DARK][i],accents[i],WHITE_TEXT))
+        txt(d,42,610,"3周目完了で試料＋10・設備Lv＋2・報酬◆＋1。",18,GRAY_TEXT)
+        txt(d,42,643,"12周目完了で試料＋20・設備Lv＋4・報酬◆＋2（基準値比）。",18,GRAY_TEXT)
+        actions.append(("手帳に戻る","地質調査と納品契約",PURPLE_DARK,PURPLE,WHITE_TEXT))
+        draw_action_buttons(d,actions)
+        img.save(MAT_DIR/f"expedition_{leg}.png")
 
 
 def make_tab4_achieve():
@@ -563,11 +642,13 @@ def main():
     MAT_DIR.mkdir(parents=True, exist_ok=True)
     make_transparent_digits_strip()
     make_transparent_label_e()
+    make_currency_strips()
     make_tab0_mine()
     make_tab1_equip()
     make_tab2_research()
     make_tab3_contract()
     make_tab4_achieve()
+    make_expeditions()
     make_pride_banner()
     make_vfx_sprites()
     export_layout_json()

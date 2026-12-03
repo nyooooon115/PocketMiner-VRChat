@@ -144,7 +144,8 @@ namespace PocketMiner.Editor
 
         public static void ConfigureTextureImporters()
         {
-            SetDigitStripRule(MaterialsDir + "/digits_strip.png");
+            foreach (string strip in new[] { "digits_strip", "amount_digits", "amount_middle", "amount_right" })
+                SetDigitStripRule(MaterialsDir + "/" + strip + ".png");
 
             string[] factoryTextures =
             {
@@ -168,6 +169,8 @@ namespace PocketMiner.Editor
             for (int i = 1; i <= PocketMinerSurvey.ChapterCount; i++)
                 SetStandardTextureRule(MaterialsDir + $"/survey_{i:00}.png", 2048);
 
+            SetStandardTextureRule(MaterialsDir + "/station_palette.png", 128, clamp: true);
+            for (int i = 0; i < 4; i++) SetStandardTextureRule(MaterialsDir + $"/expedition_{i}.png", 2048);
             SetStandardTextureRule(MaterialsDir + "/factory/label_e.png", 512, alphaTrans: true, clamp: true, noNpot: true);
             SetStandardTextureRule(MaterialsDir + "/pride_banner.png", 1024, alphaTrans: true, clamp: true);
             foreach (string vfxName in new[] { "vfx_smoke.png", "vfx_spark.png", "vfx_star.png", "vfx_heart.png" })
@@ -261,6 +264,27 @@ namespace PocketMiner.Editor
         private static Shader FindQuestToonShader() => Shader.Find("VRChat/Mobile/Toon Lit") ?? Shader.Find("Mobile/Diffuse") ?? Shader.Find("Unlit/Texture");
         private static Shader FindQuestParticleAlphaShader() => Shader.Find("VRChat/Mobile/Particles/Alpha Blended") ?? FindQuestToonShader();
         private static Shader FindQuestParticleAddShader() => Shader.Find("VRChat/Mobile/Particles/Additive") ?? FindQuestParticleAlphaShader();
+
+        // Three adjacent mesh faces share a single visual readout. The middle face has full UVs;
+        // the two outer faces cover one hundredth of the original digit texture.
+        private static void MakeCurrencyMaterials(bool quest, Shader shader)
+        {
+            string dir = quest ? QuestMaterialsDir : PcMaterialsDir;
+            foreach (var part in new[] {
+                ("AmountDigits", "amount_digits.png", 1f),
+                ("AmountMiddle", "amount_middle.png", 1f / 200f),
+                ("AmountRight", "amount_right.png", 0.5f)
+            })
+            {
+                var mat = CreateOrUpdateMat($"{dir}/{part.Item1}.mat", shader);
+                mat.mainTexture = LoadTex(part.Item2);
+                mat.mainTextureScale = new Vector2(part.Item3, 1f);
+                mat.mainTextureOffset = Vector2.zero;
+                if (mat.HasProperty("_Color")) mat.color = Color.white;
+                mat.renderQueue = 3010;
+                EditorUtility.SetDirty(mat);
+            }
+        }
 
         private static Material CreateOrUpdateMat(string assetPath, Shader shader)
         {
@@ -481,6 +505,7 @@ namespace PocketMiner.Editor
                 EditorUtility.SetDirty(dm);
             }
 
+            MakeCurrencyMaterials(false, shUnlitT);
             var eMat = CreateOrUpdateMat($"{PcMaterialsDir}/ELabelMat.mat", shUnlitT);
             eMat.SetTexture("_MainTex", tLabelE);
             if (eMat.HasProperty("_Color")) eMat.SetColor("_Color", Color.white);
@@ -515,6 +540,9 @@ namespace PocketMiner.Editor
                 Pc($"TabletScreen_{ti}", Color.white, 0.06f, 0.68f, LoadTex(tabFiles[ti]), Color.white, 0.92f);
             for (int i = 1; i <= PocketMinerSurvey.ChapterCount; i++)
                 Pc($"Survey{i:00}", Color.white, 0.06f, 0.68f, LoadTex($"survey_{i:00}.png"), Color.white, 0.92f);
+            Pc("FieldStation", Color.white, 0.15f, 0.55f, LoadTex("station_palette.png"));
+            for (int i = 0; i < 4; i++)
+                Pc($"Expedition{i}", Color.white, 0.06f, 0.68f, LoadTex($"expedition_{i}.png"), Color.white, 0.92f);
             Pc("ScreenUI", Color.white, 0.06f, 0.68f, LoadTex(tabFiles[0]), Color.white, 0.92f);
 
             // All 11 themes
@@ -605,6 +633,8 @@ namespace PocketMiner.Editor
                 QToon($"PM_Q_TabletScreen_{ti}", LoadTex(tabFiles[ti]));
             for (int i = 1; i <= PocketMinerSurvey.ChapterCount; i++)
                 QToon($"PM_Q_Survey{i:00}", LoadTex($"survey_{i:00}.png"));
+            QToon("FieldStation", LoadTex("station_palette.png"));
+            for (int i = 0; i < 4; i++) QToon($"PM_Q_Expedition{i}", LoadTex($"expedition_{i}.png"));
             QToon("ScreenUI", LoadTex(tabFiles[0]));
 
             foreach (string qd in new[]
@@ -623,6 +653,7 @@ namespace PocketMiner.Editor
                 EditorUtility.SetDirty(qdm);
             }
 
+            MakeCurrencyMaterials(true, shPartAlpha);
             var qLblE = CreateOrUpdateMat($"{QuestMaterialsDir}/PM_Q_LabelE.mat", shPartAlpha);
             ConfigQuestToon(qLblE, tLabelE);
             qLblE.renderQueue = 3010;
@@ -679,15 +710,14 @@ namespace PocketMiner.Editor
 
         private static Material ResolveObjectOverride(string objName, bool isQuest)
         {
-            if (objName == "SC_DigitMant") return LoadMat(isQuest, isQuest ? "PM_Q_DigitMant" : "SC_DigitMant_Mat");
-            if (objName == "SC_DigitExp") return LoadMat(isQuest, isQuest ? "PM_Q_DigitExp" : "SC_DigitExp_Mat");
-            if (objName == "SC_DigitE" || objName == "Tab_MoneyE" || objName == "Tab_IncE" || objName == "V2_Pride_LifeE")
-                return LoadMat(isQuest, isQuest ? "PM_Q_LabelE" : "ELabelMat");
-
-            if (objName == "Tab_MoneyMant") return LoadMat(isQuest, isQuest ? "PM_Q_Tab_MoneyMant" : "Tab_MoneyMant_Mat");
-            if (objName == "Tab_MoneyExp") return LoadMat(isQuest, isQuest ? "PM_Q_Tab_MoneyExp" : "Tab_MoneyExp_Mat");
-            if (objName == "Tab_IncMant") return LoadMat(isQuest, isQuest ? "PM_Q_Tab_IncMant" : "Tab_IncMant_Mat");
-            if (objName == "Tab_IncExp") return LoadMat(isQuest, isQuest ? "PM_Q_Tab_IncExp" : "Tab_IncExp_Mat");
+            if (objName == "TouchLight") return LoadMat(isQuest, "LedGreen");
+            if (objName == "SC_DigitMant" || objName == "Tab_MoneyMant" || objName == "Tab_IncMant")
+                return LoadMat(isQuest, "AmountDigits");
+            if (objName == "SC_DigitE" || objName == "Tab_MoneyE" || objName == "Tab_IncE")
+                return LoadMat(isQuest, "AmountMiddle");
+            if (objName == "SC_DigitExp" || objName == "Tab_MoneyExp" || objName == "Tab_IncExp")
+                return LoadMat(isQuest, "AmountRight");
+            if (objName == "V2_Pride_LifeE") return LoadMat(isQuest, isQuest ? "PM_Q_LabelE" : "ELabelMat");
             if (objName == "Tab_AreaNum") return LoadMat(isQuest, isQuest ? "PM_Q_Tab_Area" : "Tab_Area_Mat");
             if (objName == "Tab_ShardNum") return LoadMat(isQuest, isQuest ? "PM_Q_Tab_Shard" : "Tab_Shard_Mat");
             if (objName == "Tab_PrestNum") return LoadMat(isQuest, isQuest ? "PM_Q_Tab_Prest" : "Tab_Prest_Mat");
@@ -729,7 +759,8 @@ namespace PocketMiner.Editor
             foreach (var r in root.GetComponentsInChildren<Renderer>(true))
             {
                 if (r == null || r is ParticleSystemRenderer) continue;
-                var objOver = ResolveObjectOverride(r.gameObject.name, isQuest);
+                var station = Array.Exists(PocketMinerExpeditions.Stations, n => r.transform.name == n || r.transform.parent?.name == n);
+                var objOver = station ? LoadMat(isQuest, "FieldStation") : ResolveObjectOverride(r.gameObject.name, isQuest);
                 if (objOver != null)
                 {
                     var arr = r.sharedMaterials;

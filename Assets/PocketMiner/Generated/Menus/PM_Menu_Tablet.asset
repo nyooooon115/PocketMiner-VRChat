@@ -14,6 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Parameters: {fileID: 0}
   controls:
+  - name: "\u9060\u5F81\u57FA\u5730"
+    icon: {fileID: 0}
+    type: 103
+    parameter:
+      name: 
+    value: 1
+    style: 0
+    subMenu: {fileID: 11400000, guid: e7d76c2466f9deb479662870c0ce8897, type: 2}
+    subParameters: []
+    labels: []
   - name: "\u30BF\u30D6\u30EC\u30C3\u30C8\u3092\u8868\u793A"
     icon: {fileID: 0}
     type: 102

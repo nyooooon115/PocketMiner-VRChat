@@ -28,6 +28,7 @@ namespace PocketMiner.Editor
             var mResearch = CreateMenuAsset(MenusFolder + "/PM_Menu_Research.asset");
             var mShard = CreateMenuAsset(MenusFolder + "/PM_Menu_Shard.asset");
             var mAscend = CreateMenuAsset(MenusFolder + "/PM_Menu_Ascend.asset");
+            var mExp = CreateMenuAsset(MenusFolder + "/PM_Menu_Expedition.asset");
             var mTablet = CreateMenuAsset(MenusFolder + "/PM_Menu_Tablet.asset");
             var mTabSelect = CreateMenuAsset(MenusFolder + "/PM_Menu_TabSelect.asset");
             var mPlaceRoot = CreateMenuAsset(MenusFolder + "/PM_Menu_PlaceRoot.asset");
@@ -77,6 +78,15 @@ namespace PocketMiner.Editor
             AddToggle(mProgress, "地質調査手帳を開く", "UI_Tab", 3f);
             AddButton(mProgress, "次の調査を報告", "UI_Action", 17f);
             AddButton(mProgress, "惑星移転 / 転生", "UI_Buy", 3f);
+
+            AddSubMenu(mTablet, "遠征基地", mExp);
+            AddToggle(mExp, "作戦表を表示", "UI_Tab", 5f);
+            string[] routes = { "掘削", "精製", "観測" };
+            for (int route = 0; route < 3; route++)
+            {
+                AddButton(mExp, routes[route] + "の依頼を実行", "UI_Action", 24 + route);
+                AddButton(mExp, routes[route] + "の基地を装備", "UI_Action", 27 + route);
+            }
 
             // 4b. タブレット画面タブ切替 (5 items <= 8)
             AddToggle(mTabSelect, "1. 採掘タブ", "UI_Tab", 0f);
@@ -158,7 +168,7 @@ namespace PocketMiner.Editor
             var allMenus = new[]
             {
                 top, mEquip, mProgress, mResearch, mShard, mAscend,
-                mTablet, mTabSelect, mPlaceRoot, mAdjust,
+                mTablet, mTabSelect, mPlaceRoot, mAdjust, mExp,
                 mThemeRoot, mTheme1, mTheme2, mSocial
             };
             foreach (var m in allMenus)
@@ -170,7 +180,7 @@ namespace PocketMiner.Editor
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("[PocketMiner] v3.0 日本語 Expressions Menu (14ページ) を生成しました: " + MenuAssetPath);
+            Debug.Log("[PocketMiner] v4.2 日本語 Expressions Menu (15ページ) を生成しました: " + MenuAssetPath);
             return top;
         }
 

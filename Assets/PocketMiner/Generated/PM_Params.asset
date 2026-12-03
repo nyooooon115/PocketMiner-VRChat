@@ -249,6 +249,31 @@ MonoBehaviour:
     saved: 1
     defaultValue: 0
     networkSynced: 0
+  - name: ExpLeg
+    valueType: 0
+    saved: 1
+    defaultValue: 0
+    networkSynced: 0
+  - name: ExpLaps
+    valueType: 0
+    saved: 1
+    defaultValue: 0
+    networkSynced: 0
+  - name: ExpDrill
+    valueType: 0
+    saved: 1
+    defaultValue: 0
+    networkSynced: 0
+  - name: ExpWorks
+    valueType: 0
+    saved: 1
+    defaultValue: 0
+    networkSynced: 0
+  - name: ExpRelay
+    valueType: 0
+    saved: 1
+    defaultValue: 0
+    networkSynced: 0
   - name: SurveyDone
     valueType: 0
     saved: 1

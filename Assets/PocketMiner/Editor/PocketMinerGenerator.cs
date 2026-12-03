@@ -105,6 +105,11 @@ namespace PocketMiner.Editor
             new PDef("ContractProg", 0, true, false),
             new PDef("ContractCount", 0, true, false),
             new PDef("ContractStreak", 0, true, false),
+            new PDef("ExpLeg", 0, true, false),
+            new PDef("ExpLaps", 0, true, false),
+            new PDef("ExpDrill", 0, true, false),
+            new PDef("ExpWorks", 0, true, false),
+            new PDef("ExpRelay", 0, true, false),
             new PDef("SurveyDone", 0, true, false),
             new PDef("Samples", 0, true, false),
             new PDef("L0", 0, true, false),
@@ -211,6 +216,9 @@ namespace PocketMiner.Editor
             public readonly List<string> showcasePipPaths = new List<string>();
             public readonly List<(string path, Vector3 baseScale)> showcaseGems = new List<(string, Vector3)>();
             public string digitMantPath = "Factory/SC_DigitMant";
+            public readonly Dictionary<string, List<(string path, Vector3 position)>> touchLights =
+                new Dictionary<string, List<(string, Vector3)>>();
+            public string digitMiddlePath = "Factory/SC_DigitE";
             public string digitExpPath = "Factory/SC_DigitExp";
 
             // Tablet v5 paths across mounts (10 numeric quads + Screen)
@@ -387,9 +395,23 @@ namespace PocketMiner.Editor
                     var ch = tab.Find(childName);
                     if (ch != null) targetList.Add(Rel(ch));
                 }
+                var zones = tab.Find("TouchZones");
+                var light = zones != null ? zones.Find("TouchLight") : null;
+                if (light != null)
+                {
+                    foreach (var receiver in zones.GetComponentsInChildren<VRC.SDK3.Dynamics.Contact.Components.VRCContactReceiver>(true))
+                    {
+                        if (!hp.touchLights.TryGetValue(receiver.parameter, out var positions))
+                            hp.touchLights[receiver.parameter] = positions = new List<(string, Vector3)>();
+                        Vector3 edge = new Vector3(0, -receiver.size.y * 0.38f, 0);
+                        positions.Add((Rel(light), receiver.transform.localPosition + receiver.transform.localRotation * edge));
+                    }
+                }
                 AddSlotPath("Tab_MoneyMant", hp.tabMoneyMantPaths);
+                AddSlotPath("Tab_MoneyE", hp.tabMoneyExpPaths);
                 AddSlotPath("Tab_MoneyExp", hp.tabMoneyExpPaths);
                 AddSlotPath("Tab_IncMant", hp.tabIncMantPaths);
+                AddSlotPath("Tab_IncE", hp.tabIncExpPaths);
                 AddSlotPath("Tab_IncExp", hp.tabIncExpPaths);
                 AddSlotPath("Tab_AreaNum", hp.tabAreaPaths);
                 AddSlotPath("Tab_ShardNum", hp.tabShardPaths);
@@ -427,7 +449,7 @@ namespace PocketMiner.Editor
             hp.portalInnerRoot = FindPivotOrFallback("PortalInnerPivot/PortalInnerAnim", "V2_Portal_RingInner", hp.portalInnerRoot);
             hp.portalCoreRoot = FindPivotOrFallback("PortalCorePivot/PortalCoreAnim", "V2_Portal_Core", hp.portalCoreRoot);
 
-            foreach (int th in new[] { 1, 2, 5, 6, 7, 8, 9, 10 }) hp.themePackPaths[th] = new List<string>();
+            foreach (int th in new[] { 1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13 }) hp.themePackPaths[th] = new List<string>();
             foreach (int ti in new[] { 1, 2, 3 }) hp.tierPartPaths[ti] = new List<string>();
 
             var segDict = new SortedDictionary<int, string>();
@@ -442,6 +464,8 @@ namespace PocketMiner.Editor
                 string n = tr.name;
                 string rel = Rel(tr);
 
+                int station = Array.IndexOf(PocketMinerExpeditions.Stations, n);
+                if (station >= 0) hp.themePackPaths[11 + station].Add(rel);
                 if (n.StartsWith("TS1_", StringComparison.Ordinal)) hp.themePackPaths[1].Add(rel);
                 else if (n.StartsWith("TS2_", StringComparison.Ordinal)) hp.themePackPaths[2].Add(rel);
                 else if (n.StartsWith("TS5_", StringComparison.Ordinal)) hp.themePackPaths[5].Add(rel);
@@ -473,6 +497,7 @@ namespace PocketMiner.Editor
 
                 if (n == "Cargo_BeltTop") hp.beltScrollPaths.Add(rel);
 
+                if (n == "SC_DigitE") hp.digitMiddlePath = rel;
                 if (n == "SC_DigitBoard" || n == "SC_DigitLink-1" || n == "SC_DigitLink1" || n == "SC_DigitE")
                     hp.showcaseNumberPaths.Add(rel);
                 else if (n == "SC_DigitMant") { hp.digitMantPath = rel; hp.showcaseNumberPaths.Add(rel); }
@@ -568,7 +593,7 @@ namespace PocketMiner.Editor
                 BuildFlagDecodeLayer(ctrl, stepClip);
                 BuildDigitSyncLayer(ctrl, wait25Clip, stepClip);
                 BuildLocalHudSyncLayer(ctrl, wait25Clip, stepClip);
-                BuildTabletTouchRouterLayer(ctrl, stepClip);
+                BuildTabletTouchRouterLayer(ctrl, hp, stepClip, pfx);
                 BuildTabletLayer(ctrl, hp, pfx);
                 BuildTabletScreenLayer(ctrl, hp, stepClip, isQuest, pfx);
                 BuildTabDigitLayers(ctrl, hp, pfx);
@@ -763,6 +788,8 @@ namespace PocketMiner.Editor
                 var tr = AddCondTransition(hub, stC); tr.AddCondition(AnimatorConditionMode.If, 0f, "IsLocal"); tr.AddCondition(AnimatorConditionMode.Greater, maxV, param);
                 AddExitTransition(stC, hub, 0f);
             }
+            foreach (var count in PocketMinerExpeditions.Counts) EmitCapClamp(count, 99);
+            EmitCapClamp("ExpLaps", 99);
             EmitCapClamp("ContractProg", 99);
             EmitCapClamp("Samples", 99);
             EmitCapClamp("Shards", 99);
@@ -1443,9 +1470,9 @@ namespace PocketMiner.Editor
                 var start = AddCondTransition(hub, attempt);
                 start.AddCondition(AnimatorConditionMode.If, 0f, "IsLocal");
                 start.AddCondition(AnimatorConditionMode.Equals, recipe.action, "UI_Action");
-                var clear = NewDriver(attempt);
-                DrvSet(clear, "UI_Action", 0f);
-                EditorUtility.SetDirty(clear);
+                var clearAction = NewDriver(attempt);
+                DrvSet(clearAction, "UI_Action", 0f);
+                EditorUtility.SetDirty(clearAction);
                 var produce = AddState(sm, $"AssayCommit_{recipe.action}", stepClip);
                 var allowed = AddCondTransition(attempt, produce);
                 allowed.AddCondition(AnimatorConditionMode.Greater, recipe.done - 1, "SurveyDone");
@@ -1460,6 +1487,54 @@ namespace PocketMiner.Editor
                 EditorUtility.SetDirty(exchange);
                 AddExitTransition(produce, stSync, 0f);
                 AddExitTransition(attempt, hub, 1f);
+            }
+
+            var expedition = PocketMinerExpeditions.Load();
+            for (int route = 0; route < 3; route++)
+            {
+                var attempt = AddState(sm, $"ExpeditionRequest_{route}", stepClip);
+                var request = AddCondTransition(hub, attempt);
+                request.AddCondition(AnimatorConditionMode.If, 0f, "IsLocal");
+                request.AddCondition(AnimatorConditionMode.Equals, 24 + route, "UI_Action");
+                var consume = NewDriver(attempt);
+                DrvSet(consume, "UI_Action", 0f);
+                EditorUtility.SetDirty(consume);
+                for (int leg = 0; leg < expedition.legs.Length; leg++)
+                {
+                    var job = expedition.legs[leg].jobs[route];
+                    for (int tier = 0; tier < 3; tier++)
+                    {
+                        var finish = AddState(sm, $"Expedition_{leg}_{route}_{tier}", stepClip);
+                        var gate = AddCondTransition(attempt, finish);
+                        gate.AddCondition(AnimatorConditionMode.Equals, 42f, "SurveyDone");
+                        gate.AddCondition(AnimatorConditionMode.Equals, leg, "ExpLeg");
+                        gate.AddCondition(AnimatorConditionMode.Greater, job.cost + tier * 10 - 1, "Samples");
+                        gate.AddCondition(AnimatorConditionMode.Greater, job.level + tier * 2 - 1, job.gear);
+                        if (tier > 0) gate.AddCondition(AnimatorConditionMode.Greater, tier == 1 ? 2 : 11, "ExpLaps");
+                        if (tier < 2) gate.AddCondition(AnimatorConditionMode.Less, tier == 0 ? 3 : 12, "ExpLaps");
+                        var reward = NewDriver(finish);
+                        DrvAdd(reward, "Samples", -(job.cost + tier * 10));
+                        DrvAdd(reward, "Shards", 1 + tier + route);
+                        DrvAdd(reward, PocketMinerExpeditions.Counts[route], 1f);
+                        DrvSet(reward, "Fx_Theme", 11 + route);
+                        DrvSet(reward, "ExpLeg", (leg + 1) % 4);
+                        if (leg == 3) DrvAdd(reward, "ExpLaps", 1f);
+                        DrvSet(reward, "PM_CoinPulse", 1f);
+                        EditorUtility.SetDirty(reward);
+                        AddExitTransition(finish, stSync, 0f);
+                    }
+                }
+                AddExitTransition(attempt, hub, 1f);
+                var equip = AddState(sm, $"EquipStation_{route}", stepClip);
+                var choose = AddCondTransition(hub, equip);
+                choose.AddCondition(AnimatorConditionMode.If, 0f, "IsLocal");
+                choose.AddCondition(AnimatorConditionMode.Equals, 27 + route, "UI_Action");
+                choose.AddCondition(AnimatorConditionMode.Greater, 0f, PocketMinerExpeditions.Counts[route]);
+                var select = NewDriver(equip);
+                DrvSet(select, "Fx_Theme", 11 + route);
+                DrvSet(select, "UI_Action", 0f);
+                EditorUtility.SetDirty(select);
+                AddExitTransition(equip, hub, 0f);
             }
 
             // Theme Cycle (UI_Action == 11)
@@ -1490,6 +1565,8 @@ namespace PocketMiner.Editor
             AddStaleAct(13, t => t.AddCondition(AnimatorConditionMode.Less, 4f, "Fx_Prestige"));
             foreach (var sh in shardOps) AddStaleAct(sh.aid, t => t.AddCondition(AnimatorConditionMode.Greater, 29f, sh.prop));
             foreach (var sc in starOps) AddStaleAct(sc.aid, t => t.AddCondition(AnimatorConditionMode.Greater, 24f, sc.prop));
+            for (int route = 0; route < 3; route++)
+                AddStaleAct(27 + route, t => t.AddCondition(AnimatorConditionMode.Less, 1f, PocketMinerExpeditions.Counts[route]));
             AddStaleAct(9, t => t.AddCondition(AnimatorConditionMode.Less, 99f, "ContractProg"));
 
             // Fast FlagsDirty sync
@@ -1525,7 +1602,38 @@ namespace PocketMiner.Editor
             AddCondTransition(stSync, meList[0].st).AddCondition(AnimatorConditionMode.Greater, 0f, "C3");
             var tme2 = AddCondTransition(stSync, meList[1].st); tme2.AddCondition(AnimatorConditionMode.Equals, 0f, "C3"); tme2.AddCondition(AnimatorConditionMode.Greater, 0f, "C2");
             var tme1 = AddCondTransition(stSync, meList[2].st); tme1.AddCondition(AnimatorConditionMode.Equals, 0f, "C3"); tme1.AddCondition(AnimatorConditionMode.Equals, 0f, "C2"); tme1.AddCondition(AnimatorConditionMode.Greater, 0f, "C1");
+            tme1.AddCondition(AnimatorConditionMode.Greater, 0f, "MScale");
             var tme0 = AddCondTransition(stSync, meList[3].st); tme0.AddCondition(AnimatorConditionMode.Equals, 0f, "C3"); tme0.AddCondition(AnimatorConditionMode.Equals, 0f, "C2"); tme0.AddCondition(AnimatorConditionMode.Equals, 0f, "C1");
+
+            tme0.AddCondition(AnimatorConditionMode.Greater, 0f, "C0");
+
+            // Codes 0..98 retain the v4 exponent semantics. 100..199 carry the last two
+            // digits when a balance of 100..9999 can be shown exactly in the same sync budget.
+            var small = AddState(sm, "SyncMoneyExact", stepClip);
+            var smallDriver = NewDriver(small);
+            DrvCopy(smallDriver, "C1", "Fx_MoneyMant");
+            smallDriver.parameters.Add(new VRC_AvatarParameterDriver.Parameter
+            {
+                type = VRC_AvatarParameterDriver.ChangeType.Copy, source = "C0", name = "Fx_MoneyExp",
+                convertRange = true, sourceMin = 0f, sourceMax = 128f, destMin = 100f, destMax = 228f
+            });
+            DrvCopy(smallDriver, "C1", "Fx_ProgBar");
+            EditorUtility.SetDirty(smallDriver);
+            var exact = AddCondTransition(stSync, small);
+            foreach (var key in new[] { "C3", "C2", "MScale" })
+                exact.AddCondition(AnimatorConditionMode.Equals, 0f, key);
+            exact.AddCondition(AnimatorConditionMode.Greater, 0f, "C1");
+            AddExitTransition(small, stSyncLife, 0f);
+
+            var zero = AddState(sm, "SyncMoneyZero", stepClip);
+            var clear = NewDriver(zero);
+            foreach (var key in new[] { "Fx_MoneyMant", "Fx_MoneyExp", "Fx_ProgBar" })
+                DrvSet(clear, key, 0f);
+            EditorUtility.SetDirty(clear);
+            var empty = AddCondTransition(stSync, zero);
+            foreach (var key in new[] { "C3", "C2", "C1", "C0" })
+                empty.AddCondition(AnimatorConditionMode.Equals, 0f, key);
+            AddExitTransition(zero, stSyncLife, 0f);
 
             (AnimatorState st, string limb, int expOffset)[] leList =
             {
@@ -1662,7 +1770,7 @@ namespace PocketMiner.Editor
 
             var d = NewDriver(stApply);
             d.localOnly = false;
-            void MapRange(string src, string dst, float sMin, float sMax) => d.parameters.Add(new VRC_AvatarParameterDriver.Parameter
+            void MapRange(string src, string dst, float sMin, float sMax, float maxOffset = 0.99f) => d.parameters.Add(new VRC_AvatarParameterDriver.Parameter
             {
                 type = VRC_AvatarParameterDriver.ChangeType.Copy,
                 source = src,
@@ -1671,10 +1779,10 @@ namespace PocketMiner.Editor
                 sourceMin = sMin,
                 sourceMax = sMax,
                 destMin = 0f,
-                destMax = 0.99f
+                destMax = maxOffset
             });
             MapRange("Fx_MoneyMant", "PM_DigitMantF", 0f, 99f);
-            MapRange("Fx_MoneyExp", "PM_DigitExpF", 0f, 99f);
+            MapRange("Fx_MoneyExp", "PM_DigitExpF", 0f, 199f, 0.995f);
             MapRange("Fx_LifeMant", "PM_LifeMantF", 0f, 99f);
             MapRange("Fx_LifeExp", "PM_LifeExpF", 0f, 99f);
             MapRange("Fx_Area", "PM_AreaF", -1f, 98f); // Displays Area 01..14
@@ -1694,7 +1802,7 @@ namespace PocketMiner.Editor
 
             var d = NewDriver(stApply);
             d.localOnly = true;
-            void Map99(string src, string dst) => d.parameters.Add(new VRC_AvatarParameterDriver.Parameter
+            void Map99(string src, string dst, float maxOffset = 0.99f) => d.parameters.Add(new VRC_AvatarParameterDriver.Parameter
             {
                 type = VRC_AvatarParameterDriver.ChangeType.Copy,
                 source = src,
@@ -1703,36 +1811,77 @@ namespace PocketMiner.Editor
                 sourceMin = 0f,
                 sourceMax = 99f,
                 destMin = 0f,
-                destMax = 0.99f
+                destMax = maxOffset
             });
             Map99("Shards", "PM_ShardF");
             Map99("IncDispMant", "PM_IncMantF");
-            Map99("IncDispExp", "PM_IncExpF");
-            Map99("SurveyDone", "PM_AscF");
+            Map99("IncDispExp", "PM_IncExpF", 0.495f);
+
             Map99("ContractProg", "PM_ContF");
             Map99("Samples", "PM_SamplesF");
             EditorUtility.SetDirty(d);
 
             var tFire = AddExitTransition(stWait, stApply, 1f);
             tFire.AddCondition(AnimatorConditionMode.If, 0f, "IsLocal");
-            AddExitTransition(stApply, stWait, 1f);
+            for (int mode = 0; mode < 2; mode++)
+            {
+                var hud = AddState(sm, mode == 0 ? "HudSurvey" : "HudExpedition", stepClip);
+                var gate = AddCondTransition(stApply, hud);
+                gate.AddCondition(mode == 0 ? AnimatorConditionMode.NotEqual : AnimatorConditionMode.Equals, 5, "UI_Tab");
+                var hd = NewDriver(hud);
+                hd.parameters.Add(new VRC_AvatarParameterDriver.Parameter {
+                    type = VRC_AvatarParameterDriver.ChangeType.Copy, source = mode == 0 ? "SurveyDone" : "ExpLaps",
+                    name = "PM_AscF", convertRange = true, sourceMin = 0, sourceMax = 99, destMin = 0, destMax = 0.99f
+                });
+                EditorUtility.SetDirty(hd);
+                AddExitTransition(hud, stWait, 0f);
+            }
         }
 
         // ---- 5. PM_TabletTouchRouter ----
-        private static void BuildTabletTouchRouterLayer(AnimatorController ctrl, AnimationClip stepClip)
+        private static void BuildTabletTouchRouterLayer(AnimatorController ctrl, HierarchyPaths hp, AnimationClip stepClip, string pfx)
         {
             var sm = AddLayer(ctrl, "PM_TabletTouchRouter");
-            var stIdle = AddState(sm, "Touch_Idle", stepClip);
+            var idleClip = CreateClip($"{ClipsDir}/PM_{pfx}_TouchIdle.anim");
+            SetFloat(idleClip, hp.timerNode, typeof(GameObject), "m_IsActive", 1f);
+            if (hp.touchLights.TryGetValue("Touch_Tab0", out var mounts))
+                foreach (var point in mounts) SetFloat(idleClip, point.path, typeof(GameObject), "m_IsActive", 0f);
+            var stIdle = AddState(sm, "Touch_Idle", idleClip);
             sm.defaultState = stIdle;
+            var feedback = new Dictionary<string, AnimationClip>();
+            AnimationClip Feedback(string button)
+            {
+                if (feedback.TryGetValue(button, out var clip)) return clip;
+                if (!hp.touchLights.TryGetValue(button, out var points)) return stepClip;
+                clip = CreateClip($"{ClipsDir}/PM_{pfx}_{button}.anim");
+                foreach (var point in points)
+                {
+                    SetFloat(clip, point.path, typeof(GameObject), "m_IsActive", 1f);
+                    SetFloat(clip, point.path, typeof(Transform), "m_LocalPosition.x", point.position.x);
+                    SetFloat(clip, point.path, typeof(Transform), "m_LocalPosition.y", point.position.y);
+                    SetFloat(clip, point.path, typeof(Transform), "m_LocalPosition.z", point.position.z);
+                }
+                feedback.Add(button, clip);
+                return clip;
+            }
+
+            void Release(AnimatorState state)
+            {
+                var release = AddCondTransition(state, stIdle);
+                for (int i = 0; i < 5; i++) release.AddCondition(AnimatorConditionMode.IfNot, 0f, $"Touch_Tab{i}");
+                for (int i = 0; i < 4; i++) release.AddCondition(AnimatorConditionMode.IfNot, 0f, $"Touch_Act{i}");
+                AddCondTransition(state, stIdle).AddCondition(AnimatorConditionMode.IfNot, 0f, "TabletShow");
+            }
 
             for (int t = 0; t < 5; t++)
             {
-                var stTab = AddState(sm, $"Touch_Tab_{t}", stepClip);
+                var stTab = AddState(sm, $"Touch_Tab_{t}", Feedback($"Touch_Tab{t}"));
                 var d = NewDriver(stTab); DrvSet(d, "UI_Tab", t); DrvSet(d, "PM_CoinPulse", 1f); EditorUtility.SetDirty(d);
                 var tr = AddCondTransition(stIdle, stTab);
                 tr.AddCondition(AnimatorConditionMode.If, 0f, "IsLocal");
+                    tr.AddCondition(AnimatorConditionMode.If, 0f, "TabletShow");
                 tr.AddCondition(AnimatorConditionMode.If, 0f, $"Touch_Tab{t}");
-                AddCondTransition(stTab, stIdle).AddCondition(AnimatorConditionMode.IfNot, 0f, $"Touch_Tab{t}");
+                Release(stTab);
             }
 
             // Context-mapped Act0..3 per tab (UI_Tab 0..4)
@@ -1741,7 +1890,7 @@ namespace PocketMiner.Editor
                 (0, 0, "UI_Sell", 1f, false),
                 (0, 1, "UI_Action", 8f, false),
                 (0, 2, "UI_Tab", 3f, false),
-                (0, 3, "UI_Action", 9f, false),
+                (0, 3, "UI_Tab", 5f, false),
 
                 (1, 0, "UI_Buy", 1f, false),
                 (1, 1, "UI_Buy", 2f, false),
@@ -1762,15 +1911,19 @@ namespace PocketMiner.Editor
                 (4, 1, "Fx_ShowNumbers", 1f, true),
                 (4, 2, "UI_Action", 11f, false),
                 (4, 3, "PM_SoundOn", 1f, true),
+                (5, 0, "UI_Action", 24f, false),
+                (5, 1, "UI_Action", 25f, false),
+                (5, 2, "UI_Action", 26f, false),
+                (5, 3, "UI_Tab", 3f, false),
             };
 
             foreach (var r in routes)
             {
-                var stAct = AddState(sm, $"Touch_T{r.tab}_A{r.act}", stepClip);
+                var stAct = AddState(sm, $"Touch_T{r.tab}_A{r.act}", Feedback($"Touch_Act{r.act}"));
                 var d = NewDriver(stAct);
                 if (r.toggleBool)
                 {
-                    var stAlt = AddState(sm, $"Touch_T{r.tab}_A{r.act}_Off", stepClip);
+                    var stAlt = AddState(sm, $"Touch_T{r.tab}_A{r.act}_Off", Feedback($"Touch_Act{r.act}"));
                     var dAlt = NewDriver(stAlt);
                     DrvSet(d, r.dstParam, 1f); DrvSet(d, "FlagsDirty", 1f);
                     DrvSet(dAlt, r.dstParam, 0f); DrvSet(dAlt, "FlagsDirty", 1f);
@@ -1778,18 +1931,20 @@ namespace PocketMiner.Editor
 
                     var trOn = AddCondTransition(stIdle, stAct);
                     trOn.AddCondition(AnimatorConditionMode.If, 0f, "IsLocal");
+                    trOn.AddCondition(AnimatorConditionMode.If, 0f, "TabletShow");
                     trOn.AddCondition(AnimatorConditionMode.Equals, r.tab, "UI_Tab");
                     trOn.AddCondition(AnimatorConditionMode.If, 0f, $"Touch_Act{r.act}");
                     trOn.AddCondition(AnimatorConditionMode.IfNot, 0f, r.dstParam);
 
                     var trOff = AddCondTransition(stIdle, stAlt);
                     trOff.AddCondition(AnimatorConditionMode.If, 0f, "IsLocal");
+                    trOff.AddCondition(AnimatorConditionMode.If, 0f, "TabletShow");
                     trOff.AddCondition(AnimatorConditionMode.Equals, r.tab, "UI_Tab");
                     trOff.AddCondition(AnimatorConditionMode.If, 0f, $"Touch_Act{r.act}");
                     trOff.AddCondition(AnimatorConditionMode.If, 0f, r.dstParam);
 
-                    AddCondTransition(stAct, stIdle).AddCondition(AnimatorConditionMode.IfNot, 0f, $"Touch_Act{r.act}");
-                    AddCondTransition(stAlt, stIdle).AddCondition(AnimatorConditionMode.IfNot, 0f, $"Touch_Act{r.act}");
+                    Release(stAct);
+                    Release(stAlt);
                 }
                 else
                 {
@@ -1797,9 +1952,10 @@ namespace PocketMiner.Editor
                     EditorUtility.SetDirty(d);
                     var tr = AddCondTransition(stIdle, stAct);
                     tr.AddCondition(AnimatorConditionMode.If, 0f, "IsLocal");
+                    tr.AddCondition(AnimatorConditionMode.If, 0f, "TabletShow");
                     tr.AddCondition(AnimatorConditionMode.Equals, r.tab, "UI_Tab");
                     tr.AddCondition(AnimatorConditionMode.If, 0f, $"Touch_Act{r.act}");
-                    AddCondTransition(stAct, stIdle).AddCondition(AnimatorConditionMode.IfNot, 0f, $"Touch_Act{r.act}");
+                    Release(stAct);
                 }
             }
         }
@@ -1839,7 +1995,7 @@ namespace PocketMiner.Editor
         private static void BuildTabletScreenLayer(AnimatorController ctrl, HierarchyPaths hp, AnimationClip stepClip, bool isQuest, string pfx)
         {
             var sm = AddLayer(ctrl, "PM_TabletScreen");
-            void Page(int tab, string suffix, string materialName, int chapter = -1)
+            void Page(int tab, string suffix, string materialName, int chapter = -1, int leg = -1)
             {
                 var clip = CreateClip($"{ClipsDir}/PM_{pfx}_TabScreen_{suffix}.anim");
                 SetFloat(clip, hp.timerNode, typeof(GameObject), "m_IsActive", 1f);
@@ -1851,6 +2007,7 @@ namespace PocketMiner.Editor
                 var tr = sm.AddAnyStateTransition(state);
                 ConfigureAnyState(tr);
                 tr.AddCondition(AnimatorConditionMode.Equals, tab, "UI_Tab");
+                if (leg >= 0) tr.AddCondition(AnimatorConditionMode.Equals, leg, "ExpLeg");
                 if (chapter < 0) return;
                 tr.AddCondition(AnimatorConditionMode.Greater, chapter * 3 - 1, "SurveyDone");
                 if (chapter < PocketMinerSurvey.ChapterCount)
@@ -1858,13 +2015,32 @@ namespace PocketMiner.Editor
             }
             for (int tab = 0; tab < 5; tab++)
                 if (tab != 3) Page(tab, tab.ToString(), $"TabletScreen_{tab}");
+            for (int leg = 0; leg < 4; leg++) Page(5, $"Expedition{leg}", $"Expedition{leg}", leg: leg);
             for (int chapter = 0; chapter <= PocketMinerSurvey.ChapterCount; chapter++)
                 Page(3, $"Survey{chapter:00}", chapter == 0 ? "TabletScreen_3" : $"Survey{chapter:00}", chapter);
         }
 
+        // Unity writes a whole _MainTex_ST vector into the renderer property block.
+        // Supply both UV scales, otherwise animating only z collapses the sampled area to a point.
+        private static void SetNumberFrame(AnimationClip clip, string path, float offset)
+        {
+            bool middle = path.EndsWith("MoneyE") || path.EndsWith("IncE") || path.EndsWith("DigitE");
+            bool right = path.EndsWith("MoneyExp") || path.EndsWith("IncExp") || path.EndsWith("DigitExp");
+            float width = middle ? 0.005f : right ? 0.5f : 1f;
+            // Sample texel centers at both mesh edges so adjacent atlas entries cannot bleed in.
+            int pixels = middle ? 24 : right ? 40 : 80;
+            int cells = middle || right ? 200 : 100;
+            width *= (pixels - 1f) / pixels;
+            offset += 0.5f / (pixels * cells);
+            SetFloat(clip, path, typeof(MeshRenderer), "material._MainTex_ST.x", width);
+            SetFloat(clip, path, typeof(MeshRenderer), "material._MainTex_ST.y", 1f);
+            SetFloat(clip, path, typeof(MeshRenderer), "material._MainTex_ST.z", offset);
+            SetFloat(clip, path, typeof(MeshRenderer), "material._MainTex_ST.w", 0f);
+        }
+
         private static void BuildTabDigitLayers(AnimatorController ctrl, HierarchyPaths hp, string pfx)
         {
-            void BuildMultiDigitLayer(string layerName, string paramName, List<string> paths, string suffix)
+            void BuildMultiDigitLayer(string layerName, string paramName, List<string> paths, string suffix, float maxOffset = 0.99f)
             {
                 var c0 = CreateClip($"{ClipsDir}/PM_{pfx}_{suffix}_00.anim");
                 var c1 = CreateClip($"{ClipsDir}/PM_{pfx}_{suffix}_99.anim");
@@ -1872,13 +2048,13 @@ namespace PocketMiner.Editor
                 SetFloat(c1, hp.timerNode, typeof(GameObject), "m_IsActive", 1f);
                 foreach (string p in paths)
                 {
-                    SetFloat(c0, p, typeof(MeshRenderer), "material._MainTex_ST.z", 0.0f);
-                    SetFloat(c1, p, typeof(MeshRenderer), "material._MainTex_ST.z", 0.99f);
+                    SetNumberFrame(c0, p, 0f);
+                    SetNumberFrame(c1, p, maxOffset);
                 }
-                AddBlend1DLayer(ctrl, layerName, paramName, c0, 0f, c1, 0.99f);
+                AddBlend1DLayer(ctrl, layerName, paramName, c0, 0f, c1, maxOffset);
             }
             BuildMultiDigitLayer("PM_TabMoneyMant", "PM_DigitMantF", hp.tabMoneyMantPaths, "TabMant");
-            BuildMultiDigitLayer("PM_TabMoneyExp", "PM_DigitExpF", hp.tabMoneyExpPaths, "TabExp");
+            BuildMultiDigitLayer("PM_TabMoneyExp", "PM_DigitExpF", hp.tabMoneyExpPaths, "TabExp", 0.995f);
             BuildMultiDigitLayer("PM_TabIncMant", "PM_IncMantF", hp.tabIncMantPaths, "TabIncMant");
             BuildMultiDigitLayer("PM_TabIncExp", "PM_IncExpF", hp.tabIncExpPaths, "TabIncExp");
             BuildMultiDigitLayer("PM_TabAreaNum", "PM_AreaF", hp.tabAreaPaths, "TabArea");
@@ -1975,8 +2151,8 @@ namespace PocketMiner.Editor
         private static void BuildThemeLayer(AnimatorController ctrl, HierarchyPaths hp, bool isQuest, string pfx)
         {
             var sm = AddLayer(ctrl, "PM_Theme");
-            var states = new AnimatorState[11];
-            for (int t = 0; t < 11; t++)
+            var states = new AnimatorState[14];
+            for (int t = 0; t < states.Length; t++)
             {
                 var c = CreateClip($"{ClipsDir}/PM_{pfx}_Theme_{t}.anim");
                 SetFloat(c, hp.timerNode, typeof(GameObject), "m_IsActive", 1f);
@@ -1987,10 +2163,11 @@ namespace PocketMiner.Editor
                         SetFloat(c, path, typeof(GameObject), "m_IsActive", active ? 1f : 0f);
                 }
 
-                Material matAcc = PocketMinerMaterials.LoadMat(isQuest, isQuest ? $"PM_Q_ThemeAccent_{t}" : $"ThemeAccent_{t}");
-                Material matGlow = PocketMinerMaterials.LoadMat(isQuest, isQuest ? $"PM_Q_ThemeGlow_{t}" : $"ThemeGlow_{t}");
-                Material matFurn = isQuest ? matGlow : PocketMinerMaterials.LoadMat(false, $"ThemeFurnace_{t}");
-                Material matFloor = PocketMinerMaterials.LoadMat(isQuest, isQuest ? $"PM_Q_ThemeFloor_{t}" : $"ThemeFloor_{t}");
+                int palette = t <= 10 ? t : t == 11 ? 5 : t == 12 ? 8 : 6;
+                Material matAcc = PocketMinerMaterials.LoadMat(isQuest, isQuest ? $"PM_Q_ThemeAccent_{palette}" : $"ThemeAccent_{palette}");
+                Material matGlow = PocketMinerMaterials.LoadMat(isQuest, isQuest ? $"PM_Q_ThemeGlow_{palette}" : $"ThemeGlow_{palette}");
+                Material matFurn = isQuest ? matGlow : PocketMinerMaterials.LoadMat(false, $"ThemeFurnace_{palette}");
+                Material matFloor = PocketMinerMaterials.LoadMat(isQuest, isQuest ? $"PM_Q_ThemeFloor_{palette}" : $"ThemeFloor_{palette}");
 
                 foreach (var target in hp.themeMatTargets)
                 {
@@ -2005,8 +2182,7 @@ namespace PocketMiner.Editor
                 states[t] = AddState(sm, $"Theme_{t}", c);
                 var tr = sm.AddAnyStateTransition(states[t]);
                 ConfigureAnyState(tr);
-                if (t < 10) tr.AddCondition(AnimatorConditionMode.Equals, t, "Fx_Theme");
-                else tr.AddCondition(AnimatorConditionMode.Greater, 9f, "Fx_Theme");
+                tr.AddCondition(AnimatorConditionMode.Equals, t, "Fx_Theme");
             }
             sm.defaultState = states[0];
         }
@@ -2206,16 +2382,19 @@ namespace PocketMiner.Editor
             smGem.defaultState = gemStates[0];
 
             // Showcase Mant & Exp BlendTrees
-            void BuildScDigit(string lname, string param, string target, string suffix)
+            void BuildScDigit(string lname, string param, string suffix, float maxOffset, params string[] targets)
             {
                 var c0 = CreateClip($"{ClipsDir}/PM_{pfx}_Digit_{suffix}_00.anim");
                 var c1 = CreateClip($"{ClipsDir}/PM_{pfx}_Digit_{suffix}_99.anim");
-                SetFloat(c0, target, typeof(MeshRenderer), "material._MainTex_ST.z", 0.0f);
-                SetFloat(c1, target, typeof(MeshRenderer), "material._MainTex_ST.z", 0.99f);
-                AddBlend1DLayer(ctrl, lname, param, c0, 0f, c1, 0.99f);
+                foreach (string target in targets)
+                {
+                    SetNumberFrame(c0, target, 0f);
+                    SetNumberFrame(c1, target, maxOffset);
+                }
+                AddBlend1DLayer(ctrl, lname, param, c0, 0f, c1, maxOffset);
             }
-            BuildScDigit("PM_DigitMant", "PM_DigitMantF", hp.digitMantPath, "Mant");
-            BuildScDigit("PM_DigitExp", "PM_DigitExpF", hp.digitExpPath, "Exp");
+            BuildScDigit("PM_DigitMant", "PM_DigitMantF", "Mant", 0.99f, hp.digitMantPath);
+            BuildScDigit("PM_DigitExp", "PM_DigitExpF", "Exp", 0.995f, hp.digitMiddlePath, hp.digitExpPath);
         }
 
         // ---- 14. Living Factory Motion Loop (Belt UV, Drill Spin, Drones 2/3 Hover, Lab Dish Sweep, Portal Rings) ----
