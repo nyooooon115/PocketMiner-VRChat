@@ -271,7 +271,7 @@ namespace PocketMiner.Editor
             BuildController(QuestControllerPath, hp, isQuest: true);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("[PocketMiner] v2.0 Phase1 / Animator アセットを生成しました: " + ControllerPath);
+            Debug.Log($"[PocketMiner] {PocketMinerAvatarSetup.ProductVersion} Animator アセットを生成しました: {ControllerPath}");
         }
 
         public static void GenerateForHierarchy(GameObject pmRoot, bool isQuest, out VRCExpressionParameters paramsAsset, out AnimatorController controller)

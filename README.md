@@ -1,4 +1,16 @@
-# POCKET MINER — VRChat アバター装着型 放置採掘工場＆タブレット (v4.3)
+# POCKET MINER — VRChat アバター装着型 放置採掘工場＆タブレット (v4.4)
+
+## Unityでv4.4に更新する
+
+v4.3のスクリプトがプロジェクトに入っていても、Unityに読み込まれたメニューがv4.2のままになる例を確認しました。v4.4では、パッケージ内の更新時刻の記録方法を修正しました。
+
+1. Unityで `Assets > Import Package > Custom Package...` を開き、`PocketMiner_v4.4.unitypackage` を選んで `Import` を押します。右下の読み込み・コンパイル表示が消えるまで待ちます。
+2. `Tools > PocketMiner` を開き、項目名が **「選択中のアバターに追加 (v4.4)」** になっていることを確認します。
+3. Hierarchyで対象アバターを選び、そのメニューから「2. 選択中のアバターに追加 / 更新する」を押します。
+
+**古い番号が表示されるとき**　Projectウィンドウで `Assets > PocketMiner > Editor` を開き、中のPocketMinerのC#スクリプト（.cs）を選択して右クリックし、`Reimport` を実行します。コンパイルが終わったら `Tools > PocketMiner` を開き直してください。赤いエラーが出た場合は、`Window > General > Console` で最初の赤い項目を選び、ファイル名とエラー本文を確認してください。
+
+![パッケージの読み込み・メニューの版確認・旧表示への対処](Release/update_v4_4.png)
 
 ## タブレットを好きな場所に置く
 
@@ -9,8 +21,6 @@
 - **手元に呼び戻す**　離れた場所に置いたときは「タブレットを表示」を一度オフにしてオンにすると、再び目の前に現れます。「配置・持ち替え」から左手・右手・腰も選べます。
 
 つかんだり画面を押したりできるのは装着者です。設置した座標はワールド移動やアバター再読み込み後に引き継がれません。他の人には装着者の動きと配置モードから再現されるため、見る人によって設置位置にずれが出ることがあります。
-
-v4.2から更新する場合は、パッケージをインポートし、対象のアバターを選択して「Tools > PocketMiner > 選択中のアバターに追加 (v4.3)」の「2. 選択中のアバターに追加 / 更新する」を実行してください。
 
 ![タブレットのグリップの位置と、VR・デスクトップでの置き方](Release/tablet_place_v4_3.png)
 
@@ -55,7 +65,7 @@ v4.2から更新する場合は、パッケージをインポートし、対象�
 
 下の5つのタブで画面を切り替え、右側のボタンで操作します。「採掘」では時空結晶と序盤の鉱石を図鑑形式で紹介します。「設備」と「研究」では各ボタンに強化対象を表示します。
 
-## v4.3 現在の主な仕様
+## v4.4 現在の主な仕様
 - **1,000時間超プレイ対応 `$1 → 100桁` グーゴル経済** (`GameDesign/v3_balance.json`, `Simulation/sim_1000h.py`)
   - 序盤15分の立ち上がりから数時間で初惑星移転（転生）、数十時間で第3階層「★次元超越」、800〜1,200時間で100桁の資金 到達を想定したロングカーブ設計。
 - **多層転生 ＆ 全7設備シナジー**
@@ -74,7 +84,7 @@ v4.2から更新する場合は、パッケージをインポートし、対象�
 # 1,000時間経済シミュレータ
 python -I Simulation/sim_1000h.py
 
-# 全 Python 回帰テスト（8本）
+# 全 Python 回帰テスト（9本）
 python -I Tests/test_v3_1000h.py
 python -I Tests/check_generator.py
 python -I Tests/check_purchase_generator.py
@@ -83,6 +93,7 @@ python -I Tests/test_phase2.py
 python -I Tests/test_endless.py
 python -I Tests/test_evolution.py
 python -I Tests/test_expeditions.py
+python -I Tests/test_package_upgrade.py
 
 # テクスチャ／FBX／UnityPackage 再ビルド
 python -I Tools/textures/build_v3_ui_and_vfx.py

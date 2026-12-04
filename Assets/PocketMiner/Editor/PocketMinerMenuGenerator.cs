@@ -184,7 +184,7 @@ namespace PocketMiner.Editor
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log($"[PocketMiner] v4.3 日本語 Expressions Menu ({allMenus.Length}ページ) を生成しました: {MenuAssetPath}");
+            Debug.Log($"[PocketMiner] {PocketMinerAvatarSetup.ProductVersion} 日本語 Expressions Menu ({allMenus.Length}ページ) を生成しました: {MenuAssetPath}");
             return top;
         }
 

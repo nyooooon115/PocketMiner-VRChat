@@ -1,4 +1,5 @@
 import argparse
+from datetime import datetime, timezone
 import gzip
 import hashlib
 import io
@@ -9,6 +10,11 @@ import tempfile
 from pathlib import Path
 
 GUID_RE = re.compile(r"(?m)^guid:\s*([0-9a-f]{32})\s*$")
+
+# A stable release time keeps rebuilds reproducible. Unity uses the extracted
+# members' mtimes when deciding whether to reimport and recompile an upgrade.
+RELEASE_VERSION = "4.4"
+RELEASE_MTIME = int(datetime(2026, 12, 4, 13, 0, tzinfo=timezone.utc).timestamp())
 
 SHIP_MODELS = {
     "Models/BoreTower.obj", "Models/WashPlant.obj", "Models/RelayArray.obj",
@@ -102,7 +108,7 @@ def add_tar_bytes(tar: tarfile.TarFile, arcname: str, data: bytes) -> None:
     ti = tarfile.TarInfo(name=arcname)
     ti.size = len(data)
     ti.mode = 0o644
-    ti.mtime = 0
+    ti.mtime = RELEASE_MTIME
     tar.addfile(ti, io.BytesIO(data))
 
 
@@ -188,7 +194,7 @@ def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Build clean PocketMiner .unitypackage")
     parser.add_argument("--source", type=Path, default=repo_root / "Assets" / "PocketMiner")
-    parser.add_argument("--out", type=Path, default=repo_root / "Release" / "PocketMiner_v4.3.unitypackage")
+    parser.add_argument("--out", type=Path, default=repo_root / "Release" / f"PocketMiner_v{RELEASE_VERSION}.unitypackage")
     parser.add_argument("--prefix", type=str, default="Assets/PocketMiner")
     args = parser.parse_args()
     build_unitypackage(args.source, args.out, args.prefix)

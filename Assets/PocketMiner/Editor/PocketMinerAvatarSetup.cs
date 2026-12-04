@@ -18,7 +18,8 @@ namespace PocketMiner.Editor
     /// </summary>
     public class PocketMinerAvatarSetup : EditorWindow
     {
-        public const string ProductVersion = "v4.3";
+        public const string ProductVersion = "v4.4";
+        private const string WindowTitle = "PocketMiner 導入ツール " + ProductVersion;
         private const string RootName = "PocketMiner";
         private const string PcTabletPath = "Assets/PocketMiner/Models/PC/tablet_v5_PC.fbx";
         private const string PcFactoryPath = "Assets/PocketMiner/Models/PC/factory_v13_PC.fbx";
@@ -38,10 +39,11 @@ namespace PocketMiner.Editor
             "Quest (Android) 用軽量モデル (音声なし)"
         };
 
-        [MenuItem("Tools/PocketMiner/選択中のアバターに追加 (v4.3)", false, 100)]
+        [MenuItem("Tools/PocketMiner/選択中のアバターに追加 (" + ProductVersion + ")", false, 100)]
         public static void OpenWindow()
         {
-            var win = GetWindow<PocketMinerAvatarSetup>("PocketMiner 導入ツール " + ProductVersion);
+            var win = GetWindow<PocketMinerAvatarSetup>(WindowTitle);
+            win.titleContent = new GUIContent(WindowTitle);
             win.minSize = new Vector2(460, 440);
             win.DetectSelection();
             win.Show();
@@ -57,6 +59,11 @@ namespace PocketMiner.Editor
                 return;
             }
             InstallToAvatar(root, IsQuestBuildTarget(), interactive: true);
+        }
+
+        private void OnEnable()
+        {
+            titleContent = new GUIContent(WindowTitle);
         }
 
         private void OnSelectionChange()
@@ -85,7 +92,7 @@ namespace PocketMiner.Editor
 
             EditorGUILayout.Space(4);
             EditorGUILayout.HelpBox(
-                "v4.3 主なコンテンツ:\n" +
+                ProductVersion + " 主なコンテンツ:\n" +
                 "・タブレット下のオレンジ色のグリップを握って移動し、手を開くとその場に固定\n" +
                 "・資金と収入を万・億・兆などの単位で表示\n" +
                 "・$1→100桁の資金 1000時間バランス＆3階層転生 (惑星→◆シャード→★次元超越)\n" +

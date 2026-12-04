@@ -222,7 +222,7 @@ def draw_chrome(d: ImageDraw.ImageDraw, active_tab: int):
     rr(d, [16, 10, W - 16, 102], fill=PANEL, outline=LINE, r=12, width=2)
 
     # Row 1 labels (open flat dark panel space behind every digit quad)
-    txt(d, 32, 34, "POCKET MINER  4.3", 19, CY, anchor="lm")
+    txt(d, 32, 34, "POCKET MINER  4.4", 19, CY, anchor="lm")
     d.line([236, 18, 236, 50], fill=DIVIDER, width=2)
 
     txt(d, 266, 34, "$", 28, GOLD, anchor="rm")
